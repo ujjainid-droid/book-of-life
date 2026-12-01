@@ -2000,6 +2000,7 @@ function getCampaignDomainName(camp) {
   if (t.includes('outfit') || t.includes('shoe') || t.includes('cloth') || t.includes('wardrobe') || t.includes('jewelry') || t.includes('style')) return 'Style';
   if (t.includes('food') || t.includes('meal') || t.includes('cook') || t.includes('kitchen') || t.includes('nutrition') || t.includes('recipe')) return 'Nutrition';
   if (t.includes('hair') || t.includes('skin') || t.includes('bag') || t.includes('face') || t.includes('makeup') || t.includes('care')) return 'Care';
+  if (t.includes('volunteer') || t.includes('community')) return 'Community';
   return 'Focus';
 }
 window.getCampaignDomainName = getCampaignDomainName;

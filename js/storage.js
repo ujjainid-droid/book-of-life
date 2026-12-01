@@ -608,6 +608,19 @@ class StorageManager {
               things: { query: 'Grocery & Meal Prep' },
               email: { emailQuery: 'Grocery Subscriptions' }
             }
+          },
+          {
+            id: 'camp-volunteer',
+            title: 'Volunteer',
+            status: 'NS',
+            theme: 'cat-community',
+            tools: {
+              margo: { label: 'Community & Volunteering' },
+              apple: { noteQuery: '# COMMUNITY 01_VOLUNTEER' },
+              google: { folder: 'Volunteer & Community' },
+              things: { query: 'Volunteer Opportunities' },
+              email: { emailQuery: 'Volunteer' }
+            }
           }
         ]
       },
@@ -3815,6 +3828,22 @@ class StorageManager {
       }
       this.data.coverCampaigns.later = this.data.coverCampaigns.later.filter(c => !isHomeDeclutter(c));
       this.data.coverFocusSeedV7 = true;
+      this.data.coverUpdatedAt = Date.now();
+      updated = true;
+    }
+
+    // Seed Volunteer into Later
+    if (!this.data.coverVolunteerSeedV1) {
+      const hasVolunteer = [...this.data.coverCampaigns.now, ...this.data.coverCampaigns.later].some(c =>
+        c && (c.id === 'camp-volunteer' || (c.title || '').toLowerCase().trim() === 'volunteer')
+      );
+      if (!hasVolunteer) {
+        const volunteerDefault = defaults.coverCampaigns.later.find(c => c && c.id === 'camp-volunteer');
+        if (volunteerDefault) {
+          this.data.coverCampaigns.later.push(JSON.parse(JSON.stringify(volunteerDefault)));
+        }
+      }
+      this.data.coverVolunteerSeedV1 = true;
       this.data.coverUpdatedAt = Date.now();
       updated = true;
     }

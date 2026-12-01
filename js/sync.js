@@ -721,6 +721,22 @@ class SyncManager {
         localWasRicher = true;
       }
     }
+    // Seed Volunteer into later once
+    if (!incoming.coverVolunteerSeedV1 && !storage.data.coverVolunteerSeedV1 && Array.isArray(mergedCampaigns.later)) {
+      const hasVolunteer = [...(mergedCampaigns.now || []), ...(mergedCampaigns.later || [])].some(c =>
+        c && (c.id === 'camp-volunteer' || (c.title || '').toLowerCase().trim() === 'volunteer')
+      );
+      if (!hasVolunteer) {
+        const defaults = (typeof storage !== 'undefined' && storage.getDefaultState) ? storage.getDefaultState() : null;
+        const volunteerDefault = defaults && defaults.coverCampaigns && defaults.coverCampaigns.later
+          ? defaults.coverCampaigns.later.find(c => c && c.id === 'camp-volunteer')
+          : null;
+        if (volunteerDefault) {
+          mergedCampaigns.later.push(JSON.parse(JSON.stringify(volunteerDefault)));
+          localWasRicher = true;
+        }
+      }
+    }
     const isNightstandTraySync = (item) => {
       if (!item) return false;
       const t = (item.title || item.text || '').toLowerCase().trim();
@@ -1114,6 +1130,7 @@ class SyncManager {
       coverUpdatedAt: mergedCoverUpdatedAt,
       coverFocusSeedV6: Boolean(incoming.coverFocusSeedV6 || (locCoverTime >= incCoverTime && storage.data.coverFocusSeedV6)),
       coverFocusSeedV7: Boolean(incoming.coverFocusSeedV7 || (locCoverTime >= incCoverTime && storage.data.coverFocusSeedV7)),
+      coverVolunteerSeedV1: Boolean(incoming.coverVolunteerSeedV1 || (locCoverTime >= incCoverTime && storage.data.coverVolunteerSeedV1)),
       points: mergedPoints,
       habits: mergedHabits,
       habitsState: mergedHabitsState,
