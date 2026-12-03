@@ -617,10 +617,10 @@ class SyncManager {
     const mergedZLogVersion = Math.max(Number(incoming.zlogSeedVersion) || 0, Number(storage.data.zlogSeedVersion) || 0, 29);
 
     let mergedTitration = incoming.titrationHistory;
-    let mergedTitVersion = Math.max(Number(incoming.titrationSeedVersion) || 0, Number(storage.data.titrationSeedVersion) || 0, 7);
-    if (!Array.isArray(mergedTitration) || mergedTitration.length < 35) {
+    let mergedTitVersion = Math.max(Number(incoming.titrationSeedVersion) || 0, Number(storage.data.titrationSeedVersion) || 0, 8);
+    if (!Array.isArray(mergedTitration) || mergedTitration.length < 36) {
       mergedTitration = (typeof DEFAULT_TITRATION_HISTORY !== 'undefined') ? JSON.parse(JSON.stringify(DEFAULT_TITRATION_HISTORY)) : [];
-      mergedTitVersion = 7;
+      mergedTitVersion = 8;
       localWasRicher = true;
     }
 

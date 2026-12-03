@@ -50,6 +50,7 @@ const ZHUB_MED_DEFS = [
   { key: 'z',   n: 'Zoloft',        fullName: 'Sertraline (Zoloft)', defaultDose: '75mg',      schedule: 'Morning daily',          prescriber: 'Dr. Barness', c: 'var(--blue)' },
   { key: 'g',   n: 'Guanfacine XR', fullName: 'Guanfacine XR',       defaultDose: '2mg',       schedule: 'Morning daily',          prescriber: 'Dr. Barness', c: 'var(--cyan)' },
   { key: 'rit', n: 'Ritalin',       fullName: 'Ritalin IR',          defaultDose: '15 + 10mg', schedule: '7:30 AM + 11:00 AM',     prescriber: 'Dr. Barness', c: 'var(--rose)' },
+  { key: 'dep', n: 'Depakote',      fullName: 'Depakote (Divalproex)', defaultDose: '125mg',   schedule: 'Once daily (starting 12/3)', prescriber: 'Dr. Barness', c: 'var(--violet)' },
   { key: 'mag', n: 'Magnesium',     fullName: 'Magnesium Glycinate', defaultDose: 'Daily',     schedule: 'Evening calming support', prescriber: 'Protocol',    c: 'var(--green)' },
   { key: 'mel', n: 'Melatonin',     fullName: 'Melatonin',           defaultDose: 'Bedtime',   schedule: 'Bedtime sleep support',   prescriber: 'Protocol',    c: 'var(--violet)' },
   { key: 'ris', n: 'Risperidone',   fullName: 'Risperdal (PRN)',     defaultDose: '0.25mg',    schedule: 'PRN / Stopped regular',   prescriber: 'Dr. Barness', c: 'var(--rose)' }
@@ -338,6 +339,7 @@ function getEntryMedsPills(entry) {
     const dVal = String(m.ritDose || (typeof m.rit === 'string' ? m.rit : '15 + 10mg'));
     list.push({ key: 'rit', n: 'Ritalin', d: dVal, c: 'var(--rose)' });
   }
+  if (m.dep) list.push({ key: 'dep', n: 'Depakote', d: String(m.depDose || '125mg'), c: 'var(--violet)' });
   if (m.mag) list.push({ key: 'mag', n: 'Magnesium', d: String(m.magDose || 'Daily'), c: 'var(--green)' });
   if (m.mel) list.push({ key: 'mel', n: 'Melatonin', d: String(m.melDose || 'Bedtime'), c: 'var(--violet)' });
   if (m.ris) list.push({ key: 'ris', n: 'Risperidone', d: String(m.risDose || '0.25mg'), c: 'var(--rose)' });
@@ -382,13 +384,13 @@ function renderZLogPage(targetSubTab) {
   // Structural lossless auto-repair check
   const currentStats = storage.getZLogStats();
   const currentTitration = storage.getTitrationHistory();
-  const hasTit35 = currentTitration.some(t => t && (t.id === 'tit-35' || (t.date === '2026-09-19' && t.medication && t.medication.includes('Risperdal'))));
+  const hasTit36 = currentTitration.some(t => t && (t.id === 'tit-36' || (t.date === '2026-12-03' && t.medication && t.medication.includes('Depakote'))));
   const isStaleCorrupted = !storage.data.zlogSeedVersion ||
     storage.data.zlogSeedVersion < 15 ||
     !storage.data.titrationSeedVersion ||
-    storage.data.titrationSeedVersion < 7 ||
-    currentTitration.length < 35 ||
-    !hasTit35 ||
+    storage.data.titrationSeedVersion < 8 ||
+    currentTitration.length < 36 ||
+    !hasTit36 ||
     currentStats.goodDays > 300 ||
     !storage.data.zlogEntries;
 
@@ -440,17 +442,17 @@ function renderZLogPage(targetSubTab) {
     }
     if (typeof DEFAULT_TITRATION_HISTORY !== 'undefined') {
       const existing = Array.isArray(storage.data.titrationHistory) ? storage.data.titrationHistory : [];
-      const tit35Exists = existing.some(t => t && (t.id === 'tit-35' || (t.date === '2026-09-19' && t.medication && t.medication.includes('Risperdal'))));
-      if (!tit35Exists) {
-        const tit35 = DEFAULT_TITRATION_HISTORY.find(t => t.id === 'tit-35');
-        if (tit35) {
-          existing.push(JSON.parse(JSON.stringify(tit35)));
+      const tit36Exists = existing.some(t => t && (t.id === 'tit-36' || (t.date === '2026-12-03' && t.medication && t.medication.includes('Depakote'))));
+      if (!tit36Exists) {
+        const tit36 = DEFAULT_TITRATION_HISTORY.find(t => t.id === 'tit-36');
+        if (tit36 && existing.length >= 35) {
+          existing.push(JSON.parse(JSON.stringify(tit36)));
           storage.data.titrationHistory = existing;
         } else {
           storage.data.titrationHistory = JSON.parse(JSON.stringify(DEFAULT_TITRATION_HISTORY));
         }
       }
-      storage.data.titrationSeedVersion = 7;
+      storage.data.titrationSeedVersion = 8;
     }
     storage.saveData();
     if (typeof syncManager !== 'undefined' && syncManager.isConfigured && syncManager.isConfigured()) {
@@ -656,6 +658,10 @@ function renderZLogPage(targetSubTab) {
                 <button type="button" id="zlog-btn-med-rit" class="zlog-med-pill pill-rose" onclick="toggleZLogMedButton('rit')" title="Tap to toggle taken/skipped">
                   <span class="med-p-name">Ritalin</span>
                   <span class="med-p-dose" id="zlog-disp-med-rit-dose">15mg</span>
+                </button>
+                <button type="button" id="zlog-btn-med-dep" class="zlog-med-pill pill-violet" onclick="toggleZLogMedButton('dep')" title="Tap to toggle taken/skipped">
+                  <span class="med-p-name">Depakote</span>
+                  <span class="med-p-dose" id="zlog-disp-med-dep-dose">125mg</span>
                 </button>
               </div>
 
@@ -1635,6 +1641,7 @@ function renderZLogTitration() {
                   <span class="mc" style="--c:var(--blue)"><b>Zoloft</b><span>75mg</span></span>
                   <span class="mc" style="--c:var(--cyan)"><b>Guanfacine XR</b><span>2mg</span></span>
                   <span class="mc" style="--c:var(--rose)"><b>Ritalin IR</b><span>15mg</span></span>
+                  <span class="mc" style="--c:var(--violet)"><b>Depakote</b><span>125mg · 1x/day (starts 12/3)</span></span>
                 </div>
               </div>
               <div class="regimen-row">
@@ -2292,7 +2299,7 @@ function loadZLogModalForDate(dateStr) {
 
   const entry = storage.getZLogEntry(dateStr);
   const meds = entry.meds || {};
-  const hasAnyMedLogged = !!(meds.z || meds.g || meds.rit || meds.mag || meds.mel || meds.ris);
+  const hasAnyMedLogged = !!(meds.z || meds.g || meds.rit || meds.dep || meds.mag || meds.mel || meds.ris);
   const isExistingEntry = !!(entry.rating || (entry.notes && entry.notes.trim()) || hasAnyMedLogged || (entry.attachments && entry.attachments.length));
 
   currentModalAttachments = Array.isArray(entry.attachments) ? [...entry.attachments] : [];
@@ -2400,10 +2407,11 @@ function loadZLogModalForDate(dateStr) {
     btn.classList.toggle('active', isAct);
   });
 
-  // Sync Routine Med Buttons (z, g, rit)
-  ['z', 'g', 'rit'].forEach(k => {
+  // Sync Routine Med Buttons (z, g, rit, dep)
+  ['z', 'g', 'rit', 'dep'].forEach(k => {
     const btn = document.getElementById(`zlog-btn-med-${k}`);
-    const isChecked = isExistingEntry ? !!meds[k] : true;
+    const defaultActive = (k === 'dep') ? (dateStr >= '2026-12-03') : true;
+    const isChecked = isExistingEntry ? !!meds[k] : defaultActive;
     if (btn) btn.classList.toggle('skipped', !isChecked);
     
     const chk = document.getElementById(`zlog-m-${k}`);
@@ -2414,7 +2422,8 @@ function loadZLogModalForDate(dateStr) {
       if (k === 'rit') {
         doseSpan.textContent = isExistingEntry ? String(meds.ritDose || (typeof meds.rit === 'string' && meds.rit ? meds.rit : '15mg')) : '15mg';
       } else {
-        doseSpan.textContent = isExistingEntry ? String(meds[k + 'Dose'] || (k === 'z' ? '75mg' : '2mg')) : (k === 'z' ? '75mg' : '2mg');
+        const fallbackDose = k === 'z' ? '75mg' : (k === 'dep' ? '125mg' : '2mg');
+        doseSpan.textContent = isExistingEntry ? String(meds[k + 'Dose'] || fallbackDose) : fallbackDose;
       }
     }
   });
@@ -2557,6 +2566,8 @@ function submitZLogEntryModal(event) {
   const gDose = (document.getElementById('zlog-m-g-dose')?.value || '2mg').trim();
   const ritChecked = !document.getElementById('zlog-btn-med-rit')?.classList.contains('skipped');
   const ritDose = (document.getElementById('zlog-m-rit-dose')?.value || '15mg').trim();
+  const depChecked = !document.getElementById('zlog-btn-med-dep')?.classList.contains('skipped');
+  const depDose = (document.getElementById('zlog-m-dep-dose')?.value || '125mg').trim();
 
   // Read drawer meds
   const magChecked = !!document.getElementById('zlog-m-mag')?.checked;
@@ -2584,6 +2595,8 @@ function submitZLogEntryModal(event) {
       gDose,
       rit: ritChecked ? ritDose : '',
       ritDose,
+      dep: depChecked,
+      depDose,
       mag: magChecked,
       magDose,
       mel: melChecked,
@@ -2902,7 +2915,7 @@ function forceSyncZLogDefaults() {
     if (existing.length < DEFAULT_TITRATION_HISTORY.length) {
       storage.data.titrationHistory = JSON.parse(JSON.stringify(DEFAULT_TITRATION_HISTORY));
     }
-    storage.data.titrationSeedVersion = 7;
+    storage.data.titrationSeedVersion = 8;
   }
   storage.saveData();
   syncSanctuaryLocalStorageMirror();
@@ -2974,6 +2987,7 @@ Overall Mix: ${goodPct}% Bright Days (${great} Great, ${almost} Almost Good) · 
 - Sertraline (Zoloft): 75 mg AM
 - Guanfacine XR: 2 mg XR AM
 - Methylphenidate (Ritalin IR): 15 mg AM + 10 mg 11:00 AM School Booster
+- Depakote (divalproex): 125 mg once daily (starting 12/3/2026)
 - Risperidone: Discontinued regular daily dose 9/19 (PRN only)
 
 2. KEY LONGITUDINAL PATTERNS:

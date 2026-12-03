@@ -6145,10 +6145,10 @@ dialog.zhub-dlg .dact .rm {
   font-weight: 800;
 }
 
-/* 3-Pill Routine Med Row (Direct Match to User Reference) */
+/* 4-Pill Routine Med Row (2x2 Symmetrical Grid) */
 .zlog-med-pill-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
 }
 
@@ -6193,6 +6193,16 @@ dialog.zhub-dlg .dact .rm {
 }
 .zlog-med-pill.pill-rose .med-p-name {
   color: var(--zlog-rose-text);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.zlog-med-pill.pill-violet {
+  background: var(--zlog-lavender-bg);
+  border-color: var(--zlog-lavender-border);
+}
+.zlog-med-pill.pill-violet .med-p-name {
+  color: var(--zlog-lavender-text);
   font-weight: 800;
   font-size: 13px;
 }

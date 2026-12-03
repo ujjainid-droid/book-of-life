@@ -54,6 +54,7 @@ const DEFAULT_ZLOG_MEDS = [
   { key: "z", name: "Zoloft", short: "Z", defaultDose: "75mg", color: "#4E8765", hasDoseInput: true },
   { key: "g", name: "Guanfacine XR", short: "G", defaultDose: "2mg", color: "#7979B8", hasDoseInput: true },
   { key: "rit", name: "Ritalin", short: "Rit", defaultDose: "15mg + 10mg", color: "#7C5CFC", hasDoseInput: true },
+  { key: "dep", name: "Depakote", short: "Dep", defaultDose: "125mg", color: "#8B5CF6", hasDoseInput: true },
   { key: "mag", name: "Magnesium", short: "Mag", defaultDose: "Daily", color: "#0D98BA", hasDoseInput: true },
   { key: "mel", name: "Melatonin", short: "Mel", defaultDose: "Bedtime", color: "#3E5C76", hasDoseInput: true },
   { key: "ris", name: "Risperidone", short: "Ris", defaultDose: "0.25mg", color: "#D97768", hasDoseInput: true }
@@ -409,6 +410,16 @@ const DEFAULT_TITRATION_HISTORY = [
     "notes": "stopped regular daily dosage; to be given on as needed basis only going forward",
     "prescriber": "Dr Barness",
     "snapshot": "AM - Z 75mg, G 2mg XR; optional - Rit 15mg IR; PM - none; Risperdal PRN"
+  },
+  {
+    "id": "tit-36",
+    "date": "2026-12-03",
+    "medication": "Depakote (divalproex)",
+    "dosage": "125 mg once daily",
+    "action": "Started",
+    "notes": "starting Depakote 125mg once a day per Dr Barness",
+    "prescriber": "Dr Barness",
+    "snapshot": "AM - Z 75mg, G 2mg XR, Depakote 125mg; optional - Rit 15mg IR; 11am school - Rit 10mg IR; PM - Magnesium, Melatonin; Risperdal PRN"
   }
 ];
 

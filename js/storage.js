@@ -3282,7 +3282,7 @@ class StorageManager {
         // Never return blank future template dates
         if (e.date > todayIso) {
           const hasNotes = !!(e.notes && e.notes.trim());
-          const hasMeds = e.meds && (e.meds.z || e.meds.g || e.meds.rit || e.meds.mag || e.meds.mel || e.meds.ris);
+          const hasMeds = e.meds && (e.meds.z || e.meds.g || e.meds.rit || e.meds.dep || e.meds.mag || e.meds.mel || e.meds.ris);
           if (!hasNotes && !hasMeds) return false;
         }
         return true;
@@ -3295,7 +3295,7 @@ class StorageManager {
     const totalWithData = entries.filter(e => {
       const hasRating = !!e.rating;
       const hasNotes = !!(e.notes && e.notes.trim());
-      const hasMeds = e.meds && (e.meds.z || e.meds.g || e.meds.rit || e.meds.mag || e.meds.mel || e.meds.ris);
+      const hasMeds = e.meds && (e.meds.z || e.meds.g || e.meds.rit || e.meds.dep || e.meds.mag || e.meds.mel || e.meds.ris);
       return hasRating || hasNotes || hasMeds;
     });
     const totalRated = entries.filter(e => e.rating);
@@ -3347,17 +3347,18 @@ class StorageManager {
   }
 
   exportZLogCSV() {
-    let csvContent = "data:text/csv;charset=utf-8,Date,Rating (1-5),Rating Label,Aggression Reported,Zoloft,Zoloft Dose,Guanfacine,Guanfacine Dose,Ritalin,Ritalin Dose,Magnesium,Magnesium Dose,Melatonin,Melatonin Dose,Risperidone,Risperidone Dose,Narrative Log\n";
+    let csvContent = "data:text/csv;charset=utf-8,Date,Rating (1-5),Rating Label,Aggression Reported,Zoloft,Zoloft Dose,Guanfacine,Guanfacine Dose,Ritalin,Ritalin Dose,Depakote,Depakote Dose,Magnesium,Magnesium Dose,Melatonin,Melatonin Dose,Risperidone,Risperidone Dose,Narrative Log\n";
     this.getAllZLogEntries().forEach(e => {
       const ratingLabel = (typeof ZLOG_RATINGS !== 'undefined' && ZLOG_RATINGS[e.rating]) ? ZLOG_RATINGS[e.rating].label : '';
       const m = e.meds || {};
       const zDose = m.zDose || (m.z ? '75mg' : '');
       const gDose = m.gDose || (m.g ? '2mg' : '');
       const ritDose = m.ritDose || (typeof m.rit === 'string' ? m.rit : (m.rit ? '5mg' : ''));
+      const depDose = m.depDose || (m.dep ? '125mg' : '');
       const magDose = m.magDose || (m.mag ? 'Daily' : '');
       const melDose = m.melDose || (m.mel ? 'Bedtime' : '');
       const risDose = m.risDose || (m.ris ? 'As needed' : '');
-      csvContent += `"${e.date}",${e.rating || ''},"${ratingLabel}","${e.aggression ? 'YES' : 'NO'}","${m.z ? 'YES' : 'NO'}","${zDose}","${m.g ? 'YES' : 'NO'}","${gDose}","${m.rit ? 'YES' : 'NO'}","${ritDose}","${m.mag ? 'YES' : 'NO'}","${magDose}","${m.mel ? 'YES' : 'NO'}","${melDose}","${m.ris ? 'YES' : 'NO'}","${risDose}","${(e.notes || '').replace(/"/g, '""')}"\n`;
+      csvContent += `"${e.date}",${e.rating || ''},"${ratingLabel}","${e.aggression ? 'YES' : 'NO'}","${m.z ? 'YES' : 'NO'}","${zDose}","${m.g ? 'YES' : 'NO'}","${gDose}","${m.rit ? 'YES' : 'NO'}","${ritDose}","${m.dep ? 'YES' : 'NO'}","${depDose}","${m.mag ? 'YES' : 'NO'}","${magDose}","${m.mel ? 'YES' : 'NO'}","${melDose}","${m.ris ? 'YES' : 'NO'}","${risDose}","${(e.notes || '').replace(/"/g, '""')}"\n`;
     });
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");

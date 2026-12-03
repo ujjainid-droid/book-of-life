@@ -1211,7 +1211,7 @@ function renderAuroraWhisperTracker(dateStr = activeTrackingDate) {
     (todayZLog.rating !== null && todayZLog.rating !== undefined) ||
     (todayZLog.notes && todayZLog.notes.trim().length > 0) ||
     (todayZLog.aggression) ||
-    (todayZLog.updatedAt && todayZLog.meds && (todayZLog.meds.z || todayZLog.meds.g || todayZLog.meds.rit || todayZLog.meds.mag || todayZLog.meds.mel || todayZLog.meds.ris))
+    (todayZLog.updatedAt && todayZLog.meds && (todayZLog.meds.z || todayZLog.meds.g || todayZLog.meds.rit || todayZLog.meds.dep || todayZLog.meds.mag || todayZLog.meds.mel || todayZLog.meds.ris))
   ));
   const zlogRatingObj = (todayZLog && todayZLog.rating && typeof ZLOG_RATINGS !== 'undefined')
     ? ZLOG_RATINGS[todayZLog.rating]
@@ -1526,7 +1526,7 @@ function renderDailySheet() {
     (todayZLog.rating !== null && todayZLog.rating !== undefined) ||
     (todayZLog.notes && todayZLog.notes.trim().length > 0) ||
     (todayZLog.aggression) ||
-    (todayZLog.updatedAt && todayZLog.meds && (todayZLog.meds.z || todayZLog.meds.g || todayZLog.meds.rit || todayZLog.meds.mag || todayZLog.meds.mel || todayZLog.meds.ris))
+    (todayZLog.updatedAt && todayZLog.meds && (todayZLog.meds.z || todayZLog.meds.g || todayZLog.meds.rit || todayZLog.meds.dep || todayZLog.meds.mag || todayZLog.meds.mel || todayZLog.meds.ris))
   ));
   const zlogRatingObj = (todayZLog && todayZLog.rating && typeof ZLOG_RATINGS !== 'undefined')
     ? ZLOG_RATINGS[todayZLog.rating]
