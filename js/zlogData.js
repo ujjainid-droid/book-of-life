@@ -2899,6 +2899,56 @@ const DEFAULT_ZLOG_ENTRIES = {
       "melDose": "2mg"
     }
   },
+  "2026-12-05": {
+    "date": "2026-12-05",
+    "rawDate": "Sat, 12 - 5- 26",
+    "rating": 4,
+    "ratingRaw": "Good Day",
+    "aggression": false,
+    "notes": "- Extremely hyper all morning to the point of being quite agitated, though not in a bad way\n- Went to martial arts class and did a really good job\n- Refused swim class again (has been refusing swim class for the last several weeks; unsure what is going on)\n- Afternoon: played around in the backyard quite a bit, had lunch, built his punching box with dad, and went bike riding briefly\n- Once home, wanted to go to the library, which we did\n- Pretty good evening: watched the first Harry Potter movie after dinner and went to bed around 8:30 PM",
+    "attachments": [],
+    "meds": {
+      "z": true,
+      "zDose": "75mg",
+      "g": true,
+      "gDose": "2mg",
+      "dep": true,
+      "depDose": "125mg",
+      "ris": false,
+      "risDose": "As needed",
+      "rit": "15mg + 10mg",
+      "ritDose": "15mg + 10mg",
+      "mag": true,
+      "magDose": "Daily",
+      "mel": true,
+      "melDose": "Bedtime"
+    }
+  },
+  "2026-12-04": {
+    "date": "2026-12-04",
+    "rawDate": "Fri, 12 - 4- 26",
+    "rating": 4,
+    "ratingRaw": "Good Day",
+    "aggression": false,
+    "notes": "- Good day at school followed by Kids Afternoon; dad picked him up and he was good on the car ride home\n- Good evening overall, though he had a hard time falling asleep and didn't fall asleep until almost 9:00 PM",
+    "attachments": [],
+    "meds": {
+      "z": true,
+      "zDose": "75mg",
+      "g": true,
+      "gDose": "2mg",
+      "dep": true,
+      "depDose": "125mg",
+      "ris": false,
+      "risDose": "As needed",
+      "rit": "15mg + 10mg",
+      "ritDose": "15mg + 10mg",
+      "mag": true,
+      "magDose": "Daily",
+      "mel": true,
+      "melDose": "Bedtime"
+    }
+  },
   "2026-11-25": {
     "date": "2026-11-25",
     "rawDate": "Wed, 11 -25- 26",
