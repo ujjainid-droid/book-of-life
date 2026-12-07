@@ -3,7 +3,7 @@
    ========================================================================== */
 
 const DEFAULT_FINANCE_DATA = {
-  "seedVersion": 18,
+  "seedVersion": 19,
   "monthlyTarget": 18200,
   "savingsTarget": 3000,
   "incomeTarget": 22000,
@@ -42,9 +42,14 @@ const DEFAULT_FINANCE_DATA = {
   },
   "monthlySummaries": [
     {
+      "month": "2026-12",
+      "income": 4255.9,
+      "outflow": 1654.05
+    },
+    {
       "month": "2026-11",
-      "income": 15155.39,
-      "outflow": 11575.14
+      "income": 21139.74,
+      "outflow": 11869.75
     },
     {
       "month": "2026-10",
@@ -643,12 +648,1211 @@ const DEFAULT_FINANCE_DATA = {
   ],
   "transactions": [
     {
+      "id": "262445340331364743",
+      "date": "2026-12-06",
+      "merchant": "Aldi",
+      "category": "Groceries",
+      "account": "U CFF (...2344) due 15th",
+      "amount": 98.4,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262445339906691436",
+      "date": "2026-12-06",
+      "merchant": "Target",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 16.79,
+      "isIncome": false,
+      "tags": "",
+      "isRefund": true
+    },
+    {
+      "id": "262445339906691434",
+      "date": "2026-12-06",
+      "merchant": "Target",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 16.79,
+      "isIncome": false,
+      "tags": "",
+      "isRefund": true
+    },
+    {
+      "id": "262461122490684336",
+      "date": "2026-12-05",
+      "merchant": "American Express",
+      "category": "Credit Card Payment",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 915.12,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262445339906691435",
+      "date": "2026-12-05",
+      "merchant": "Sephora",
+      "category": "Self care + Grooming",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 13.65,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262445338923127101",
+      "date": "2026-12-05",
+      "merchant": "Amazon Prime Video",
+      "category": "Entertainment & Recreation",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 5.32,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262430951934021885",
+      "date": "2026-12-05",
+      "merchant": "Carrie DiStefano",
+      "category": "Mocha",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 340.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262375327744414111",
+      "date": "2026-12-05",
+      "merchant": "Disney",
+      "category": "Subscriptions",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 23.45,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262375327744414110",
+      "date": "2026-12-05",
+      "merchant": "Walmart",
+      "category": "Groceries",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 126.14,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262359290790564798",
+      "date": "2026-12-04",
+      "merchant": "Dunkin' & Baskin-Robbins",
+      "category": "Eating out",
+      "account": "Costco Visa 3744 due 17th",
+      "amount": 2.56,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262354682682822717",
+      "date": "2026-12-04",
+      "merchant": "The Landmark",
+      "category": "Eating out",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 77.8,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262354682682822716",
+      "date": "2026-12-04",
+      "merchant": "Lands' End",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 45.56,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262312281607000375",
+      "date": "2026-12-04",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 620.34,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262312281607000374",
+      "date": "2026-12-04",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 620.34,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262312280497606875",
+      "date": "2026-12-04",
+      "merchant": "Plan Contribution",
+      "category": "Buy",
+      "account": "GOOGLE LLC 401(K) SAVINGS PLAN (Self-Managed) - **3926 (...3926)",
+      "amount": 2595.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262312280497606874",
+      "date": "2026-12-04",
+      "merchant": "Source to Source/Fund to Fund Transfer In",
+      "category": "Transfer",
+      "account": "GOOGLE LLC 401(K) SAVINGS PLAN (Self-Managed) - **3926 (...3926)",
+      "amount": 900.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262312280497606873",
+      "date": "2026-12-04",
+      "merchant": "Source to Source/Fund to Fund Transfer Out",
+      "category": "Transfer",
+      "account": "GOOGLE LLC 401(K) SAVINGS PLAN (Self-Managed) - **3926 (...3926)",
+      "amount": 900.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262312279968075974",
+      "date": "2026-12-04",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 30.87,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262312279968075973",
+      "date": "2026-12-04",
+      "merchant": "Sweep In",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 30.87,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262312279337881745",
+      "date": "2026-12-04",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 250.47,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262312279337881744",
+      "date": "2026-12-04",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 250.47,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262284042897478235",
+      "date": "2026-12-04",
+      "merchant": "Google",
+      "category": "Paychecks",
+      "account": "360 Performance Savings (...4275)",
+      "amount": 100.0,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262263434661875945",
+      "date": "2026-12-04",
+      "merchant": "FirstEnergy",
+      "category": "Gas & Electric",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 211.71,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262263434661875943",
+      "date": "2026-12-04",
+      "merchant": "Chewy",
+      "category": "Mocha",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 104.93,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262243718242259251",
+      "date": "2026-12-04",
+      "merchant": "Anthem",
+      "category": "Medical + Dentist",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 157.5,
+      "isIncome": false,
+      "tags": "",
+      "isRefund": true
+    },
+    {
+      "id": "262243718242259250",
+      "date": "2026-12-04",
+      "merchant": "Google",
+      "category": "Paychecks",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 4155.9,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262461122490684335",
+      "date": "2026-12-03",
+      "merchant": "American Express",
+      "category": "Subscriptions",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 4.0,
+      "isIncome": false,
+      "tags": "",
+      "isRefund": true
+    },
+    {
+      "id": "262224605161738457",
+      "date": "2026-12-03",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 356.39,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262224605161738456",
+      "date": "2026-12-03",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 356.39,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262224604755939507",
+      "date": "2026-12-03",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 1.19,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262224604755939506",
+      "date": "2026-12-03",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 1.19,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262224604755939505",
+      "date": "2026-12-03",
+      "merchant": "Sweep In",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 0.08,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262224604427735141",
+      "date": "2026-12-03",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****8042 (Self-Managed) (...8042)",
+      "amount": 53.17,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262224604427735140",
+      "date": "2026-12-03",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****8042 (Self-Managed) (...8042)",
+      "amount": 53.17,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262224604119453772",
+      "date": "2026-12-03",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 161.47,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262224604119453771",
+      "date": "2026-12-03",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 161.47,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262202145613828951",
+      "date": "2026-12-03",
+      "merchant": "The New York Times",
+      "category": "Subscriptions",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 4.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262167863965012242",
+      "date": "2026-12-03",
+      "merchant": "Mindsoother",
+      "category": "Medical + Dentist",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 225.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262332107075375171",
+      "date": "2026-12-02",
+      "merchant": "Walmart",
+      "category": "Groceries",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 13.81,
+      "isIncome": false,
+      "tags": "",
+      "isRefund": true
+    },
+    {
+      "id": "262263434661875944",
+      "date": "2026-12-02",
+      "merchant": "Chewy",
+      "category": "Mocha",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 5.0,
+      "isIncome": false,
+      "tags": "",
+      "isRefund": true
+    },
+    {
+      "id": "262263434661875942",
+      "date": "2026-12-02",
+      "merchant": "Target",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 19.85,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262263431928238786",
+      "date": "2026-12-02",
+      "merchant": "Amazon",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 91.06,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262158364362428672",
+      "date": "2026-12-02",
+      "merchant": "Walmart",
+      "category": "Groceries",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 13.81,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262145590623227969",
+      "date": "2026-12-02",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 2.34,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262145590623227968",
+      "date": "2026-12-02",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 0.08,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262145590623227967",
+      "date": "2026-12-02",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 2.34,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262061750362854362",
+      "date": "2026-12-02",
+      "merchant": "Venmo",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 25.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262061750362854361",
+      "date": "2026-12-02",
+      "merchant": "Target",
+      "category": "Credit Card Payment",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 158.84,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261980065596199014",
+      "date": "2026-12-02",
+      "merchant": "Harrison Garage Flash",
+      "category": "Transportation",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 18.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262167863965012243",
+      "date": "2026-12-01",
+      "merchant": "Harrison Garage Flash",
+      "category": "Transportation",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 18.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262115191811494453",
+      "date": "2026-12-01",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 3.99,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262115191811494452",
+      "date": "2026-12-01",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 3.99,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262073470938534733",
+      "date": "2026-12-01",
+      "merchant": "Mindful Medicine",
+      "category": "Medical + Dentist",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 300.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261984408210788824",
+      "date": "2026-12-01",
+      "merchant": "the YMCA",
+      "category": "Child Care",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 101.7,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261982935508865559",
+      "date": "2026-12-01",
+      "merchant": "Venmo",
+      "category": "Shopping",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 2.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262073470938534734",
+      "date": "2026-11-30",
+      "merchant": "Harrison Garage",
+      "category": "Transportation",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 18.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "262027708347208452",
+      "date": "2026-11-30",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 275.39,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262027708347208451",
+      "date": "2026-11-30",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 443.47,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262027708347208450",
+      "date": "2026-11-30",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 275.39,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262027708347208449",
+      "date": "2026-11-30",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 443.47,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262027708053607146",
+      "date": "2026-11-30",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 0.05,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262027708053607145",
+      "date": "2026-11-30",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 0.05,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262027707766297296",
+      "date": "2026-11-30",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****8042 (Self-Managed) (...8042)",
+      "amount": 1.82,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262027707766297295",
+      "date": "2026-11-30",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****8042 (Self-Managed) (...8042)",
+      "amount": 1.82,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262027707415024277",
+      "date": "2026-11-30",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 200.97,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262027707415024276",
+      "date": "2026-11-30",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 200.97,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262027707415024275",
+      "date": "2026-11-30",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 118.94,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262027707415024274",
+      "date": "2026-11-30",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 118.94,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262011803137495327",
+      "date": "2026-11-30",
+      "merchant": "Capital One",
+      "category": "Interest",
+      "account": "360 Checking (...5441)",
+      "amount": 0.09,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262011802525126864",
+      "date": "2026-11-30",
+      "merchant": "Capital One",
+      "category": "Interest",
+      "account": "360 Performance Savings (...4275)",
+      "amount": 600.44,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262011801494376710",
+      "date": "2026-11-30",
+      "merchant": "Capital One",
+      "category": "Interest",
+      "account": "Kids Savings Account (...8421)",
+      "amount": 0.29,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262002944769545039",
+      "date": "2026-11-30",
+      "merchant": "Interest Earned Cash (315994103) (Cash)",
+      "category": "Interest",
+      "account": "Joint WROS - TOD (...3919)",
+      "amount": 13.66,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "262002944769545038",
+      "date": "2026-11-30",
+      "merchant": "Reinvestment Cash (315994103) (Cash)",
+      "category": "Dividends & Capital Gains",
+      "account": "Joint WROS - TOD (...3919)",
+      "amount": 13.66,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "261982935508865560",
+      "date": "2026-11-30",
+      "merchant": "Charles Schwab",
+      "category": "Interest",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 0.15,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "261980065596199015",
+      "date": "2026-11-30",
+      "merchant": "Quince",
+      "category": "Clothing, Shoes, Jewelry",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 230.31,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261980065596199013",
+      "date": "2026-11-30",
+      "merchant": "The Newmark School",
+      "category": "School stuff + Education",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 28.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261896155832013626",
+      "date": "2026-11-30",
+      "merchant": "Apple",
+      "category": "Subscriptions",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 10.65,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261886783226663710",
+      "date": "2026-11-30",
+      "merchant": "Erco Lig",
+      "category": "Paychecks",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 5383.38,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "261886041863508617",
+      "date": "2026-11-30",
+      "merchant": "Amazon",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 45.58,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261886041863508616",
+      "date": "2026-11-30",
+      "merchant": "Amazon",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 14.27,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261886041863508615",
+      "date": "2026-11-30",
+      "merchant": "Amazon",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 38.29,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261880415698571806",
+      "date": "2026-11-30",
+      "merchant": "Restricted Stock Deposit",
+      "category": "Dividends & Capital Gains",
+      "account": "Google Equity Awards (...ards)",
+      "amount": 0.0,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "261880415698571805",
+      "date": "2026-11-30",
+      "merchant": "Restricted Stock Deposit",
+      "category": "Dividends & Capital Gains",
+      "account": "Google Equity Awards (...ards)",
+      "amount": 0.0,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "261880415698571804",
+      "date": "2026-11-30",
+      "merchant": "Restricted Stock Deposit",
+      "category": "Dividends & Capital Gains",
+      "account": "Google Equity Awards (...ards)",
+      "amount": 0.0,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "261852317496135735",
+      "date": "2026-11-30",
+      "merchant": "UGG",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 89.99,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261886042280841898",
+      "date": "2026-11-29",
+      "merchant": "Aldi",
+      "category": "Groceries",
+      "account": "U CFF (...2344) due 15th",
+      "amount": 33.19,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261795108654436856",
+      "date": "2026-11-29",
+      "merchant": "Amazon",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 161.06,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261795109958864948",
+      "date": "2026-11-28",
+      "merchant": "lake pajamas",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 66.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261795108654436857",
+      "date": "2026-11-28",
+      "merchant": "Kindle",
+      "category": "Subscriptions",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 14.83,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261795108654436855",
+      "date": "2026-11-28",
+      "merchant": "Kindle",
+      "category": "Subscriptions",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 26.84,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261795108654436854",
+      "date": "2026-11-28",
+      "merchant": "Kindle",
+      "category": "Subscriptions",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 13.15,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261795108654436853",
+      "date": "2026-11-28",
+      "merchant": "Kindle",
+      "category": "Subscriptions",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 6.36,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261766838365999693",
+      "date": "2026-11-28",
+      "merchant": "Pet Market",
+      "category": "Mocha",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 163.61,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261940087330722704",
+      "date": "2026-11-27",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****8042 (Self-Managed) (...8042)",
+      "amount": 44.59,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "261940087330722703",
+      "date": "2026-11-27",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****8042 (Self-Managed) (...8042)",
+      "amount": 44.59,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "261886040785572433",
+      "date": "2026-11-27",
+      "merchant": "Target",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 15.97,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261704436617335470",
+      "date": "2026-11-27",
+      "merchant": "Etsy",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 18.74,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261704436617335468",
+      "date": "2026-11-27",
+      "merchant": "Chewy",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 51.46,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261704436617335467",
+      "date": "2026-11-27",
+      "merchant": "Kim's Sushi",
+      "category": "Eating out",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 87.51,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261704436617335465",
+      "date": "2026-11-27",
+      "merchant": "Target",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 16.79,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261704436617335464",
+      "date": "2026-11-27",
+      "merchant": "Bombay Heritage",
+      "category": "Eating out",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 47.33,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261613422844072735",
+      "date": "2026-11-27",
+      "merchant": "Amazon",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 15.98,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261609774786302144",
+      "date": "2026-11-27",
+      "merchant": "Anthem",
+      "category": "Medical + Dentist",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 157.5,
+      "isIncome": false,
+      "tags": "",
+      "isRefund": true
+    },
+    {
+      "id": "261613422165644031",
+      "date": "2026-11-25",
+      "merchant": "Target",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 26.29,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261520862154871382",
+      "date": "2026-11-25",
+      "merchant": "Aldi",
+      "category": "Groceries",
+      "account": "U CFF (...2344) due 15th",
+      "amount": 13.56,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261520861678817796",
+      "date": "2026-11-25",
+      "merchant": "Excel Martial Arts",
+      "category": "Child Activities",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 49.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261520861678817795",
+      "date": "2026-11-25",
+      "merchant": "Cafe Zingara",
+      "category": "Eating out",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 55.25,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261434424963912575",
+      "date": "2026-11-25",
+      "merchant": "Charles Schwab",
+      "category": "School stuff + Education",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 45.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261429983535714450",
+      "date": "2026-11-24",
+      "merchant": "Target",
+      "category": "Shopping",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 53.66,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261335462101668531",
+      "date": "2026-11-24",
+      "merchant": "the YMCA",
+      "category": "Fitness",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 128.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261337956014903659",
+      "date": "2026-11-23",
+      "merchant": "Donut Basket",
+      "category": "Eating out",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 19.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261335462101668532",
+      "date": "2026-11-23",
+      "merchant": "Walmart",
+      "category": "Shopping",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 31.93,
+      "isIncome": false,
+      "tags": "",
+      "isRefund": true
+    },
+    {
+      "id": "261284564039127346",
+      "date": "2026-11-23",
+      "merchant": "Charles Schwab",
+      "category": "Transfer",
+      "account": "360 Performance Savings (...4275)",
+      "amount": 750.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261247859250712682",
+      "date": "2026-11-23",
+      "merchant": "Anthem",
+      "category": "Medical + Dentist",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 1260.0,
+      "isIncome": false,
+      "tags": "",
+      "isRefund": true
+    },
+    {
+      "id": "261247859250712681",
+      "date": "2026-11-23",
+      "merchant": "Chase",
+      "category": "Credit Card Payment",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 100.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261245907363188877",
+      "date": "2026-11-22",
+      "merchant": "Aldi",
+      "category": "Groceries",
+      "account": "U CFF (...2344) due 15th",
+      "amount": 140.37,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
       "id": "261064852729516632",
       "date": "2026-11-21",
       "merchant": "Dunkin'",
       "category": "Eating out",
       "account": "U CSP (...8373) due 15th",
       "amount": 7.66,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261300180166923133",
+      "date": "2026-11-20",
+      "merchant": "Plan Contribution",
+      "category": "Buy",
+      "account": "GOOGLE LLC 401(K) SAVINGS PLAN (Self-Managed) - **3926 (...3926)",
+      "amount": 2595.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261300180166923132",
+      "date": "2026-11-20",
+      "merchant": "Source to Source/Fund to Fund Transfer Out",
+      "category": "Transfer",
+      "account": "GOOGLE LLC 401(K) SAVINGS PLAN (Self-Managed) - **3926 (...3926)",
+      "amount": 900.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "261300180166923131",
+      "date": "2026-11-20",
+      "merchant": "Source to Source/Fund to Fund Transfer In",
+      "category": "Transfer",
+      "account": "GOOGLE LLC 401(K) SAVINGS PLAN (Self-Managed) - **3926 (...3926)",
+      "amount": 900.0,
       "isIncome": false,
       "tags": ""
     },
@@ -2777,7 +3981,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-10-19",
       "merchant": "MEYERDEPEW",
       "category": "Home maintenance",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 39.94,
       "isIncome": false,
       "tags": ""
@@ -2897,7 +4101,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-10-16",
       "merchant": "Bombay Heritage",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 118.25,
       "isIncome": false,
       "tags": ""
@@ -3107,7 +4311,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-10-15",
       "merchant": "Chase",
       "category": "Credit Card Payment",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 3134.29,
       "isIncome": false,
       "tags": ""
@@ -3207,7 +4411,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-10-13",
       "merchant": "Play It Again Sports",
       "category": "Shopping",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 30.89,
       "isIncome": false,
       "tags": ""
@@ -3217,7 +4421,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-10-13",
       "merchant": "Caputos Homemade Ice Cream",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 15.75,
       "isIncome": false,
       "tags": ""
@@ -3227,7 +4431,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-10-13",
       "merchant": "New Portugalo",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 17.06,
       "isIncome": false,
       "tags": ""
@@ -3237,7 +4441,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-10-13",
       "merchant": "Excel Martial Arts",
       "category": "Child Activities",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 40.0,
       "isIncome": false,
       "tags": ""
@@ -3267,7 +4471,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-10-13",
       "merchant": "McDonald's",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 22.55,
       "isIncome": false,
       "tags": ""
@@ -3397,7 +4601,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-10-10",
       "merchant": "Soft N' Yummy",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 16.89,
       "isIncome": false,
       "tags": ""
@@ -4201,7 +5405,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-10-03",
       "merchant": "Aldi",
       "category": "Groceries",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 7.3,
       "isIncome": false,
       "tags": ""
@@ -4241,7 +5445,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-10-02",
       "merchant": "Main Street Wine Cell",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 14.97,
       "isIncome": false,
       "tags": ""
@@ -4261,7 +5465,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-10-01",
       "merchant": "Industry Squares",
       "category": "Shopping",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 16.82,
       "isIncome": false,
       "tags": ""
@@ -4691,7 +5895,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-30",
       "merchant": "PM Pediatrics",
       "category": "Medical + Dentist",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 30.0,
       "isIncome": false,
       "tags": "",
@@ -4903,7 +6107,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-27",
       "merchant": "Monster Mini Golf",
       "category": "Entertainment & Recreation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 10.0,
       "isIncome": false,
       "tags": ""
@@ -4913,7 +6117,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-27",
       "merchant": "Monster Mini Golf",
       "category": "Entertainment & Recreation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 31.0,
       "isIncome": false,
       "tags": ""
@@ -4973,7 +6177,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-26",
       "merchant": "Bombay Heritage",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 110.81,
       "isIncome": false,
       "tags": ""
@@ -5123,7 +6327,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-24",
       "merchant": "Shake Shack",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 45.54,
       "isIncome": false,
       "tags": ""
@@ -5133,7 +6337,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-24",
       "merchant": "Shake Shack",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 15.79,
       "isIncome": false,
       "tags": ""
@@ -5425,7 +6629,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-20",
       "merchant": "Woofz Petcare",
       "category": "Shopping",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 6.93,
       "isIncome": false,
       "tags": ""
@@ -5435,7 +6639,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-20",
       "merchant": "Woofz Petcare",
       "category": "Shopping",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 9.79,
       "isIncome": false,
       "tags": ""
@@ -5625,7 +6829,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-18",
       "merchant": "Meyer Depew",
       "category": "Home maintenance",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 39.94,
       "isIncome": false,
       "tags": ""
@@ -5715,7 +6919,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-17",
       "merchant": "PM Pediatrics",
       "category": "Medical + Dentist",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 30.0,
       "isIncome": false,
       "tags": ""
@@ -5725,7 +6929,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-17",
       "merchant": "CVS",
       "category": "Medical + Dentist",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 22.38,
       "isIncome": false,
       "tags": ""
@@ -5855,7 +7059,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-16",
       "merchant": "Aldi",
       "category": "Groceries",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 27.86,
       "isIncome": false,
       "tags": ""
@@ -5905,7 +7109,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-15",
       "merchant": "Chase",
       "category": "Credit Card Payment",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 726.55,
       "isIncome": false,
       "tags": ""
@@ -6095,7 +7299,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-12",
       "merchant": "China Chalet",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 104.61,
       "isIncome": false,
       "tags": ""
@@ -6105,7 +7309,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-12",
       "merchant": "Turtle Back Zoo",
       "category": "Entertainment & Recreation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 26.0,
       "isIncome": false,
       "tags": ""
@@ -6115,7 +7319,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-12",
       "merchant": "McDonald's",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 15.55,
       "isIncome": false,
       "tags": ""
@@ -6125,7 +7329,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-12",
       "merchant": "The Milkshake Factor",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 24.5,
       "isIncome": false,
       "tags": ""
@@ -6165,7 +7369,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-11",
       "merchant": "Domino's",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 26.94,
       "isIncome": false,
       "tags": ""
@@ -6355,7 +7559,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-09",
       "merchant": "ShopRite",
       "category": "Groceries",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 25.13,
       "isIncome": false,
       "tags": ""
@@ -6626,7 +7830,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-06",
       "merchant": "Costco",
       "category": "Groceries",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 33.97,
       "isIncome": false,
       "tags": ""
@@ -6636,7 +7840,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-06",
       "merchant": "Target",
       "category": "Shopping",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 28.64,
       "isIncome": false,
       "tags": ""
@@ -6646,7 +7850,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-06",
       "merchant": "Dehart Garage",
       "category": "Transportation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 3.0,
       "isIncome": false,
       "tags": ""
@@ -6656,7 +7860,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-06",
       "merchant": "Costco",
       "category": "Groceries",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 1492.71,
       "isIncome": false,
       "tags": ""
@@ -6749,7 +7953,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-05",
       "merchant": "Dunkin'",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 8.39,
       "isIncome": false,
       "tags": ""
@@ -6809,7 +8013,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-04",
       "merchant": "Veterinary Medical Center",
       "category": "Mocha",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 87.49,
       "isIncome": false,
       "tags": ""
@@ -6819,7 +8023,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-04",
       "merchant": "Smile Perfection",
       "category": "Medical + Dentist",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 448.4,
       "isIncome": false,
       "tags": ""
@@ -7019,7 +8223,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-03",
       "merchant": "McDonald's",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 36.52,
       "isIncome": false,
       "tags": ""
@@ -7140,7 +8344,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-09-02",
       "merchant": "Dunkin'",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 5.84,
       "isIncome": false,
       "tags": ""
@@ -7531,7 +8735,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-30",
       "merchant": "Annual Hotel",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 100.0,
       "isIncome": false,
       "tags": "",
@@ -7712,7 +8916,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-28",
       "merchant": "BJ's Restaurant",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 40.78,
       "isIncome": false,
       "tags": ""
@@ -7722,7 +8926,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-28",
       "merchant": "Ford Motor Company",
       "category": "Transportation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 24.09,
       "isIncome": false,
       "tags": ""
@@ -7782,7 +8986,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-28",
       "merchant": "Stop & Shop",
       "category": "Groceries",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 4.49,
       "isIncome": false,
       "tags": ""
@@ -7792,7 +8996,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-28",
       "merchant": "Chase",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 251.85,
       "isIncome": false,
       "tags": ""
@@ -7862,7 +9066,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-27",
       "merchant": "Miga Sushi",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 101.25,
       "isIncome": false,
       "tags": ""
@@ -8042,7 +9246,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-23",
       "merchant": "AFC South",
       "category": "Medical + Dentist",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 30.0,
       "isIncome": false,
       "tags": ""
@@ -8052,7 +9256,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-23",
       "merchant": "CVS",
       "category": "Medical + Dentist",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 15.66,
       "isIncome": false,
       "tags": ""
@@ -8112,7 +9316,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-22",
       "merchant": "Play It Again Sports",
       "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 85.26,
       "isIncome": false,
       "tags": ""
@@ -8192,7 +9396,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-21",
       "merchant": "Staples",
       "category": "Shopping",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 5.67,
       "isIncome": false,
       "tags": ""
@@ -8262,7 +9466,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-20",
       "merchant": "Nayax",
       "category": "Transportation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 21.14,
       "isIncome": false,
       "tags": ""
@@ -8302,7 +9506,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-20",
       "merchant": "McDonald's",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 10.91,
       "isIncome": false,
       "tags": ""
@@ -8312,7 +9516,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-20",
       "merchant": "Dunkin'",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 18.83,
       "isIncome": false,
       "tags": ""
@@ -8322,7 +9526,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-20",
       "merchant": "Panera Bread",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 6.48,
       "isIncome": false,
       "tags": ""
@@ -8332,7 +9536,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-20",
       "merchant": "Seed Bagel Shop",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 47.24,
       "isIncome": false,
       "tags": ""
@@ -8352,7 +9556,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-19",
       "merchant": "Seven Presidents Park",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 30.0,
       "isIncome": false,
       "tags": ""
@@ -8433,7 +9637,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-18",
       "merchant": "Essex Golf",
       "category": "Entertainment & Recreation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 10.0,
       "isIncome": false,
       "tags": ""
@@ -8443,7 +9647,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-18",
       "merchant": "Meyerdpew",
       "category": "Home maintenance",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 39.9,
       "isIncome": false,
       "tags": ""
@@ -8453,7 +9657,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-18",
       "merchant": "ShopRite",
       "category": "Groceries",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 2.81,
       "isIncome": false,
       "tags": ""
@@ -8753,7 +9957,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-15",
       "merchant": "The Home Depot",
       "category": "Home maintenance",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 182.02,
       "isIncome": false,
       "tags": ""
@@ -8823,7 +10027,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-14",
       "merchant": "Chase",
       "category": "Credit Card Payment",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 1279.49,
       "isIncome": false,
       "tags": ""
@@ -9174,7 +10378,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-10",
       "merchant": "Livingston",
       "category": "Credit Card Payment",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 10.3,
       "isIncome": false,
       "tags": ""
@@ -9345,7 +10549,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-08",
       "merchant": "Known Traveler",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 120.0,
       "isIncome": false,
       "tags": "",
@@ -9356,7 +10560,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-08",
       "merchant": "CVS",
       "category": "Medical + Dentist",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 5.48,
       "isIncome": false,
       "tags": ""
@@ -9366,7 +10570,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-08",
       "merchant": "US Customs Trusted Traveler",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 120.0,
       "isIncome": false,
       "tags": ""
@@ -9376,7 +10580,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-08",
       "merchant": "Nordstrom Rack",
       "category": "Shopping",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 119.97,
       "isIncome": false,
       "tags": ""
@@ -9386,7 +10590,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-08",
       "merchant": "AFC South",
       "category": "Medical + Dentist",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 30.0,
       "isIncome": false,
       "tags": ""
@@ -9396,7 +10600,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-08",
       "merchant": "ON Inc",
       "category": "Shopping",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 115.0,
       "isIncome": false,
       "tags": "",
@@ -9407,7 +10611,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-08",
       "merchant": "Burlington",
       "category": "Shopping",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 49.99,
       "isIncome": false,
       "tags": ""
@@ -9508,7 +10712,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-07",
       "merchant": "Veterinary Medical Center",
       "category": "Mocha",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 98.79,
       "isIncome": false,
       "tags": ""
@@ -10012,7 +11216,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-08-01",
       "merchant": "Ike's Bagel Cafe",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 19.92,
       "isIncome": false,
       "tags": ""
@@ -10534,7 +11738,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-29",
       "merchant": "The Home Depot",
       "category": "Home maintenance",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 6.15,
       "isIncome": false,
       "tags": ""
@@ -10544,7 +11748,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-29",
       "merchant": "CityMD",
       "category": "Medical + Dentist",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 30.0,
       "isIncome": false,
       "tags": ""
@@ -10624,7 +11828,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-27",
       "merchant": "Walgreens",
       "category": "Medical + Dentist",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 10.12,
       "isIncome": false,
       "tags": ""
@@ -10717,7 +11921,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-26",
       "merchant": "The Home Depot",
       "category": "Home maintenance",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 21.94,
       "isIncome": false,
       "tags": ""
@@ -10830,7 +12034,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-25",
       "merchant": "Ike's Bagel Cafe",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 1.82,
       "isIncome": false,
       "tags": ""
@@ -10860,7 +12064,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-25",
       "merchant": "Aldi",
       "category": "Groceries",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 10.84,
       "isIncome": false,
       "tags": ""
@@ -11000,7 +12204,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-23",
       "merchant": "Swiggy",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 11.9,
       "isIncome": false,
       "tags": ""
@@ -11070,7 +12274,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-22",
       "merchant": "Swiggy",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 6.27,
       "isIncome": false,
       "tags": ""
@@ -11200,7 +12404,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-21",
       "merchant": "Swiggy",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 0.02,
       "isIncome": false,
       "tags": ""
@@ -11210,7 +12414,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-21",
       "merchant": "Swiggy",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 5.89,
       "isIncome": false,
       "tags": ""
@@ -11220,7 +12424,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-21",
       "merchant": "Swiggy",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 0.02,
       "isIncome": false,
       "tags": "",
@@ -11291,7 +12495,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-20",
       "merchant": "Meyer Depew",
       "category": "Home maintenance",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 39.94,
       "isIncome": false,
       "tags": ""
@@ -11301,7 +12505,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-20",
       "merchant": "Bombay Brassiere",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 55.49,
       "isIncome": false,
       "tags": ""
@@ -11731,7 +12935,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-16",
       "merchant": "Uber",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 2.34,
       "isIncome": false,
       "tags": ""
@@ -11741,7 +12945,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-16",
       "merchant": "Uber",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 2.88,
       "isIncome": false,
       "tags": ""
@@ -11801,7 +13005,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-15",
       "merchant": "Chase",
       "category": "Credit Card Payment",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 3666.65,
       "isIncome": false,
       "tags": ""
@@ -11851,7 +13055,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-14",
       "merchant": "VIOLOGIKO_CHORIO_MITRP",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 10.65,
       "isIncome": false,
       "tags": ""
@@ -11861,7 +13065,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-14",
       "merchant": "Homed ID Polyiatrio PC",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 114.47,
       "isIncome": false,
       "tags": ""
@@ -11871,7 +13075,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-14",
       "merchant": "Ssp Hellas",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 15.11,
       "isIncome": false,
       "tags": ""
@@ -11881,7 +13085,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-14",
       "merchant": "Filippeou F Co EE",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 108.75,
       "isIncome": false,
       "tags": ""
@@ -11891,7 +13095,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-14",
       "merchant": "Ergon Bake House",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 39.49,
       "isIncome": false,
       "tags": ""
@@ -11901,7 +13105,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-14",
       "merchant": "FARMakeio Konstantinou",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 16.94,
       "isIncome": false,
       "tags": ""
@@ -11911,7 +13115,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-14",
       "merchant": "Hercules Greek Sou",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 19.46,
       "isIncome": false,
       "tags": ""
@@ -11921,7 +13125,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-14",
       "merchant": "Uber",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 3.01,
       "isIncome": false,
       "tags": ""
@@ -11931,7 +13135,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-14",
       "merchant": "Uber",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 47.96,
       "isIncome": false,
       "tags": ""
@@ -11941,7 +13145,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-14",
       "merchant": "Uber",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 5.01,
       "isIncome": false,
       "tags": ""
@@ -11951,7 +13155,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-14",
       "merchant": "Uber",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 65.18,
       "isIncome": false,
       "tags": ""
@@ -12011,7 +13215,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-13",
       "merchant": "Detto Travel",
       "category": "Travel & Vacation",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 202.65,
       "isIncome": false,
       "tags": ""
@@ -12141,7 +13345,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-12",
       "merchant": "Jersey Reserve",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 7.76,
       "isIncome": false,
       "tags": ""
@@ -12361,7 +13565,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-10",
       "merchant": "The Milkshake Factor",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 35.38,
       "isIncome": false,
       "tags": ""
@@ -13052,7 +14256,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-05",
       "merchant": "The Home Depot",
       "category": "Home Improvement",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 17.28,
       "isIncome": false,
       "tags": ""
@@ -13203,7 +14407,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-04",
       "merchant": "ON Inc",
       "category": "Clothing, Shoes, Jewelry",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 115.0,
       "isIncome": false,
       "tags": ""
@@ -13303,7 +14507,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-03",
       "merchant": "ShopRite",
       "category": "Groceries",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 24.94,
       "isIncome": false,
       "tags": ""
@@ -13313,7 +14517,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-03",
       "merchant": "RIX POOLS AND SPA",
       "category": "Home maintenance",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 119.38,
       "isIncome": false,
       "tags": ""
@@ -13323,7 +14527,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-03",
       "merchant": "Bottle King",
       "category": "Groceries",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 12.78,
       "isIncome": false,
       "tags": ""
@@ -13414,7 +14618,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-02",
       "merchant": "Living Smiles Dentistry",
       "category": "Medical + Dentist",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 240.0,
       "isIncome": false,
       "tags": ""
@@ -13610,7 +14814,7 @@ const DEFAULT_FINANCE_DATA = {
       "date": "2026-07-01",
       "merchant": "Grill Hub",
       "category": "Eating out",
-      "account": "T CSP 5914 due 15th",
+      "account": "T CSP 5914 due 15th ",
       "amount": 84.16,
       "isIncome": false,
       "tags": ""
@@ -13630,22 +14834,58 @@ const DEFAULT_FINANCE_DATA = {
 
 const DEFAULT_REAL_CLAIMS = [
   {
+    "id": "claim-ms-2026-12-03",
+    "date": "2026-12-03",
+    "provider": "Mindsoother Therapy",
+    "patient": "Xavier Healy",
+    "amountPaid": 225.0,
+    "expectedRecovery": 157.5,
+    "reimbursedAmount": 157.5,
+    "submissionType": "provider",
+    "payoutMethod": "direct_deposit",
+    "superbillStatus": "have",
+    "stage": "settled",
+    "inPortal": true,
+    "inBank": true,
+    "claimNumber": "",
+    "nextAction": "Reconciled in bank ($157.50 deposited on 2026-12-04)",
+    "notes": "Therapy session. Paid $225 via U CSP ...8373 on 2026-12-03. Submitted by provider to Anthem. Settled with $157.50 direct deposit on 2026-12-04 (TRN*1*34292)."
+  },
+  {
+    "id": "claim-barness-2026-12-01",
+    "date": "2026-12-01",
+    "provider": "Mindful Medicine (Dr. Barness)",
+    "patient": "Xavier Healy",
+    "amountPaid": 300.0,
+    "expectedRecovery": 210.0,
+    "reimbursedAmount": 0.0,
+    "submissionType": "self",
+    "payoutMethod": "direct_deposit",
+    "superbillStatus": "have",
+    "stage": "ready_to_send",
+    "inPortal": false,
+    "inBank": false,
+    "claimNumber": "",
+    "nextAction": "Submit superbill to Anthem for $210.00 reimbursement",
+    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Paid $300.00 via U CSP ...8373 on 2026-12-01. Ready to submit to Anthem for 70% reimbursement ($210.00 expected)."
+  },
+  {
     "id": "claim-ms-2026-11-18",
     "date": "2026-11-18",
     "provider": "Mindsoother Therapy",
     "patient": "Xavier Healy",
     "amountPaid": 225.0,
     "expectedRecovery": 157.5,
-    "reimbursedAmount": 0.0,
+    "reimbursedAmount": 157.5,
     "submissionType": "provider",
     "payoutMethod": "direct_deposit",
     "superbillStatus": "have",
-    "stage": "submitted_by_provider",
+    "stage": "settled",
     "inPortal": true,
-    "inBank": false,
+    "inBank": true,
     "claimNumber": "",
-    "nextAction": "Awaiting Anthem direct deposit ($157.50 expected)",
-    "notes": "Therapy session. Paid $225 via U CSP ...8373 on 2026-11-18. Submitted by provider to Anthem for 70% reimbursement ($157.50 expected)."
+    "nextAction": "Reconciled in bank ($157.50 deposited on 2026-11-27)",
+    "notes": "Therapy session. Paid $225 via U CSP ...8373 on 2026-11-18. Submitted by provider to Anthem. Settled with $157.50 direct deposit on 2026-11-27 (TRN*1*34286)."
   },
   {
     "id": "claim-ms-2026-11-11",
@@ -13744,16 +14984,16 @@ const DEFAULT_REAL_CLAIMS = [
     "patient": "Xavier Healy",
     "amountPaid": 300.0,
     "expectedRecovery": 210.0,
-    "reimbursedAmount": 0.0,
+    "reimbursedAmount": 210.0,
     "submissionType": "self",
     "payoutMethod": "direct_deposit",
     "superbillStatus": "have",
-    "stage": "with_included_health",
+    "stage": "settled",
     "inPortal": true,
-    "inBank": false,
+    "inBank": true,
     "claimNumber": "",
-    "nextAction": "Submitted to Anthem with Receipt #005834 — in review ($210.00 expected)",
-    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement (Receipt #005834 attached)."
+    "nextAction": "Reconciled in bank ($210.00 part of $1,260.00 Anthem deposit on 2026-11-23)",
+    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement (Receipt #005834 attached). Settled as part of $1,260.00 lump-sum Anthem direct deposit (6 × $210.00) on 2026-11-23 (TRN*1*34282)."
   },
   {
     "id": "claim-barness-2026-08-21",
@@ -13762,16 +15002,16 @@ const DEFAULT_REAL_CLAIMS = [
     "patient": "Xavier Healy",
     "amountPaid": 300.0,
     "expectedRecovery": 210.0,
-    "reimbursedAmount": 0.0,
+    "reimbursedAmount": 210.0,
     "submissionType": "self",
     "payoutMethod": "direct_deposit",
     "superbillStatus": "have",
-    "stage": "with_included_health",
+    "stage": "settled",
     "inPortal": true,
-    "inBank": false,
+    "inBank": true,
     "claimNumber": "",
-    "nextAction": "Submitted to Anthem — in review ($210.00 expected)",
-    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement."
+    "nextAction": "Reconciled in bank ($210.00 part of $1,260.00 Anthem deposit on 2026-11-23)",
+    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement. Settled as part of $1,260.00 lump-sum Anthem direct deposit (6 × $210.00) on 2026-11-23 (TRN*1*34282)."
   },
   {
     "id": "claim-barness-2026-07-08",
@@ -13798,16 +15038,16 @@ const DEFAULT_REAL_CLAIMS = [
     "patient": "Xavier Healy",
     "amountPaid": 300.0,
     "expectedRecovery": 210.0,
-    "reimbursedAmount": 0.0,
+    "reimbursedAmount": 210.0,
     "submissionType": "self",
     "payoutMethod": "direct_deposit",
     "superbillStatus": "have",
-    "stage": "with_included_health",
+    "stage": "settled",
     "inPortal": true,
-    "inBank": false,
+    "inBank": true,
     "claimNumber": "",
-    "nextAction": "Submitted to Anthem — in review ($210.00 expected)",
-    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement."
+    "nextAction": "Reconciled in bank ($210.00 part of $1,260.00 Anthem deposit on 2026-11-23)",
+    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement. Settled as part of $1,260.00 lump-sum Anthem direct deposit (6 × $210.00) on 2026-11-23 (TRN*1*34282)."
   },
   {
     "id": "claim-barness-2026-05-04",
@@ -13816,16 +15056,16 @@ const DEFAULT_REAL_CLAIMS = [
     "patient": "Xavier Healy",
     "amountPaid": 300.0,
     "expectedRecovery": 210.0,
-    "reimbursedAmount": 0.0,
+    "reimbursedAmount": 210.0,
     "submissionType": "self",
     "payoutMethod": "direct_deposit",
     "superbillStatus": "have",
-    "stage": "with_included_health",
+    "stage": "settled",
     "inPortal": true,
-    "inBank": false,
+    "inBank": true,
     "claimNumber": "",
-    "nextAction": "Submitted to Anthem — in review ($210.00 expected)",
-    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement."
+    "nextAction": "Reconciled in bank ($210.00 part of $1,260.00 Anthem deposit on 2026-11-23)",
+    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement. Settled as part of $1,260.00 lump-sum Anthem direct deposit (6 × $210.00) on 2026-11-23 (TRN*1*34282)."
   },
   {
     "id": "claim-barness-2026-03-13",
@@ -13834,16 +15074,16 @@ const DEFAULT_REAL_CLAIMS = [
     "patient": "Xavier Healy",
     "amountPaid": 300.0,
     "expectedRecovery": 210.0,
-    "reimbursedAmount": 0.0,
+    "reimbursedAmount": 210.0,
     "submissionType": "self",
     "payoutMethod": "direct_deposit",
     "superbillStatus": "have",
-    "stage": "with_included_health",
+    "stage": "settled",
     "inPortal": true,
-    "inBank": false,
+    "inBank": true,
     "claimNumber": "",
-    "nextAction": "Submitted to Anthem — in review ($210.00 expected)",
-    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement."
+    "nextAction": "Reconciled in bank ($210.00 part of $1,260.00 Anthem deposit on 2026-11-23)",
+    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement. Settled as part of $1,260.00 lump-sum Anthem direct deposit (6 × $210.00) on 2026-11-23 (TRN*1*34282)."
   },
   {
     "id": "claim-barness-2026-03-02",
@@ -13852,16 +15092,16 @@ const DEFAULT_REAL_CLAIMS = [
     "patient": "Xavier Healy",
     "amountPaid": 300.0,
     "expectedRecovery": 210.0,
-    "reimbursedAmount": 0.0,
+    "reimbursedAmount": 210.0,
     "submissionType": "self",
     "payoutMethod": "direct_deposit",
     "superbillStatus": "have",
-    "stage": "with_included_health",
+    "stage": "settled",
     "inPortal": true,
-    "inBank": false,
+    "inBank": true,
     "claimNumber": "",
-    "nextAction": "Submitted to Anthem — in review ($210.00 expected)",
-    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement."
+    "nextAction": "Reconciled in bank ($210.00 part of $1,260.00 Anthem deposit on 2026-11-23)",
+    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement. Settled as part of $1,260.00 lump-sum Anthem direct deposit (6 × $210.00) on 2026-11-23 (TRN*1*34282)."
   },
   {
     "id": "claim-neuro-2025-10-15",
@@ -15193,7 +16433,7 @@ const DEFAULT_FINANCE_CARDS_ROI = [
     theme: 'violet',
     color: '#7C3AED',
     renewalMonth: 'October',
-    lastUpdated: '11/22/2026',
+    lastUpdated: '12/06/2026',
     benefits: [
       {
         id: 'amex-uber',
@@ -15218,12 +16458,12 @@ const DEFAULT_FINANCE_CARDS_ROI = [
         cadence: 'Monthly',
         notes: '$25/mo auto-pay',
         trackType: 'monthly',
-        periods: { Jan: true, Feb: true, Mar: true, Apr: true, May: true, Jun: true, Jul: true, Aug: true, Sep: false, Oct: true, Nov: true, Dec: false },
+        periods: { Jan: true, Feb: true, Mar: true, Apr: true, May: true, Jun: true, Jul: true, Aug: true, Sep: false, Oct: true, Nov: true, Dec: true },
         periodValues: { Jan: 25, Feb: 25, Mar: 25, Apr: 25, May: 25, Jun: 25, Jul: 25, Aug: 25, Sep: 25, Oct: 25, Nov: 25, Dec: 25 },
         realized: true,
-        realizedValue: 225,
+        realizedValue: 275,
         matchKeywords: ['disney', 'hulu', 'new york times', 'peacock', 'audible', 'espn'],
-        redemptions: []
+        redemptions: [{ date: '2026-12-03', amount: 25.00, note: 'NYTimes ($4.00 credit 12/3) + Disney+ ($23.45 on 12/5)' }]
       },
       {
         id: 'amex-walmart',
@@ -15233,12 +16473,12 @@ const DEFAULT_FINANCE_CARDS_ROI = [
         cadence: 'Monthly',
         notes: 'Covers membership fee',
         trackType: 'monthly',
-        periods: { Jan: true, Feb: true, Mar: true, Apr: true, May: true, Jun: true, Jul: true, Aug: true, Sep: false, Oct: true, Nov: true, Dec: false },
+        periods: { Jan: true, Feb: true, Mar: true, Apr: true, May: true, Jun: true, Jul: true, Aug: true, Sep: false, Oct: true, Nov: true, Dec: true },
         periodValues: { Jan: 12.95, Feb: 12.95, Mar: 12.95, Apr: 12.95, May: 12.95, Jun: 12.95, Jul: 12.95, Aug: 12.95, Sep: 12.95, Oct: 12.95, Nov: 12.95, Dec: 12.95 },
         realized: true,
-        realizedValue: 116.55,
+        realizedValue: 142.45,
         matchKeywords: ['walmart', 'walmart+'],
-        redemptions: []
+        redemptions: [{ date: '2026-12-02', amount: 13.81, note: 'Platinum Walmart+ Credit ($13.81)' }]
       },
       {
         id: 'amex-resy',
