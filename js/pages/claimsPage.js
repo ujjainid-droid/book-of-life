@@ -248,6 +248,92 @@ function renderClaimsPage(targetContainer) {
 
       </div>
 
+      <!-- 3b. Open Reimbursements Action Queue + Last Reconciled & Weekly Update Guide -->
+      ${(() => {
+        const openQueue = allClaims.filter(c => c.stage !== 'settled' || !c.inBank);
+        const qPaid = openQueue.reduce((s, c) => s + (parseFloat(c.amountPaid) || 0), 0);
+        const qExp = openQueue.reduce((s, c) => s + (parseFloat(c.expectedRecovery) || 0), 0);
+        const lastUpdatedLabel = 'Dec 13, 2026';
+        const formatAnthemStatus = (c) => {
+          if (c.anthemStatus) {
+            return escapeHtml(c.anthemStatus).replace(/(#[A-Z0-9]+)/g, '<code style="font-size:0.76rem;padding:1px 5px;border-radius:4px;background:rgba(109,40,217,0.08);color:#6D28D9;">$1</code>');
+          }
+          if (c.claimNumber) {
+            return `In Anthem <code style="font-size:0.76rem;padding:1px 5px;border-radius:4px;background:rgba(109,40,217,0.08);color:#6D28D9;">#${escapeHtml(c.claimNumber)}</code>`;
+          }
+          return c.stage === 'ready_to_send' ? 'Not submitted yet' : 'Not in Anthem yet';
+        };
+        return `
+      <div class="claims-controls-card" style="margin-bottom: 16px; padding: 16px 18px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <strong style="font-size:0.95rem; color:var(--text-primary);">Open Reimbursements Action Queue</strong>
+            <span style="font-size:0.76rem; font-weight:600; padding:3px 9px; border-radius:999px; background:rgba(109,40,217,0.10); color:#6D28D9;">
+              ${openQueue.length} Open &middot; $${qExp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            </span>
+          </div>
+          <span style="font-size:0.76rem; color:var(--text-secondary); display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; background:rgba(13,152,186,0.09); color:#0E7490; font-weight:500;">
+            <i data-lucide="calendar-check" style="width:12px;height:12px;"></i>
+            Last reconciled: ${lastUpdatedLabel} (Anthem + Monarch)
+          </span>
+        </div>
+
+        ${openQueue.length === 0 ? `
+          <div style="padding:14px; text-align:center; color:#0E7490; font-size:0.86rem; font-weight:500;">
+            All claims are reconciled and deposited in bank.
+          </div>
+        ` : `
+          <div style="overflow-x:auto; border:1px solid var(--border-subtle); border-radius:10px;">
+            <table style="width:100%; border-collapse:collapse; font-size:0.82rem; text-align:left;">
+              <thead>
+                <tr style="background:rgba(109,40,217,0.04); border-bottom:1px solid var(--border-subtle); color:var(--text-secondary); font-weight:600;">
+                  <th style="padding:9px 12px; white-space:nowrap;">Visit Date</th>
+                  <th style="padding:9px 12px; white-space:nowrap;">Provider</th>
+                  <th style="padding:9px 12px; text-align:right; white-space:nowrap;">Paid</th>
+                  <th style="padding:9px 12px; text-align:right; white-space:nowrap;">Expected</th>
+                  <th style="padding:9px 12px; white-space:nowrap;">Status in Anthem</th>
+                  <th style="padding:9px 12px;">Action Needed</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${openQueue.map(c => `
+                  <tr style="border-bottom:1px solid var(--border-subtle);">
+                    <td style="padding:9px 12px; font-weight:600; white-space:nowrap; color:var(--text-primary);">${formatDateShort(c.date)}</td>
+                    <td style="padding:9px 12px; white-space:nowrap; color:var(--text-primary);">${escapeHtml(c.provider)}</td>
+                    <td style="padding:9px 12px; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--text-secondary);">$${(parseFloat(c.amountPaid) || 0).toLocaleString('en-US', { maximumFractionDigits: 0 })}</td>
+                    <td style="padding:9px 12px; text-align:right; white-space:nowrap; font-weight:700; font-variant-numeric:tabular-nums; color:#6D28D9;">$${(parseFloat(c.expectedRecovery) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                    <td style="padding:9px 12px; color:var(--text-primary); font-weight:500;">${formatAnthemStatus(c)}</td>
+                    <td style="padding:9px 12px; color:var(--text-secondary);">${escapeHtml(c.nextAction || 'Follow up with provider / insurer')}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+              <tfoot>
+                <tr style="background:rgba(109,40,217,0.03); font-weight:700; color:var(--text-primary);">
+                  <td style="padding:9px 12px;" colspan="2">Total</td>
+                  <td style="padding:9px 12px; text-align:right; font-variant-numeric:tabular-nums;">$${qPaid.toLocaleString('en-US', { maximumFractionDigits: 0 })}</td>
+                  <td style="padding:9px 12px; text-align:right; font-variant-numeric:tabular-nums; color:#6D28D9;">$${qExp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                  <td colspan="2" style="padding:9px 12px; font-weight:500; font-size:0.76rem; color:var(--text-secondary);">Automatically updates when you mark a visit &ldquo;Received $&rdquo; below</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        `}
+
+        <details style="margin-top:12px; font-size:0.8rem; color:var(--text-secondary); background:rgba(13,152,186,0.05); border:1px solid rgba(13,152,186,0.16); border-radius:8px; padding:8px 12px;">
+          <summary style="cursor:pointer; font-weight:600; color:#0E7490; list-style:none; display:flex; align-items:center; gap:6px;">
+            <i data-lucide="refresh-cw" style="width:13px;height:13px;"></i>
+            <span>How to update weekly (2-minute Sunday routine)</span>
+          </summary>
+          <ol style="margin:8px 0 2px 18px; padding:0; line-height:1.55;">
+            <li><strong>Export 2 CSVs:</strong> Download latest transactions from <strong>Monarch Money</strong> (Transactions &rarr; Download CSV) and Xavier&rsquo;s claims from <strong>Anthem</strong> (<code>anthem.com</code> &rarr; Claims &rarr; Export CSV).</li>
+            <li><strong>Drop both into Antigravity:</strong> Attach the CSVs and ask <em>&ldquo;update money tab and reconcile claims in margo&rdquo;</em> &mdash; it will match new Anthem deposits, close settled visits, and flag any missing claims automatically.</li>
+            <li><strong>Or quick-update right here:</strong> Click <strong>Received $</strong> on any visit below once the Anthem deposit lands in checking (this table updates immediately).</li>
+          </ol>
+        </details>
+      </div>
+        `;
+      })()}
+
       <!-- 4. Two-Tier Filter Controls: Provider Filter & Payment Status Filter -->
       <div class="claims-controls-card">
         

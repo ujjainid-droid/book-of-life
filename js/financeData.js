@@ -15474,9 +15474,10 @@ const DEFAULT_REAL_CLAIMS = [
     "inPortal": false,
     "inBank": false,
     "claimNumber": "",
-    "nextAction": "Awaiting Anthem direct deposit ($157.50 expected)",
-    "notes": "Therapy session. Paid $225 via U CSP ...8373 on 2026-12-09. Submitted by provider to Anthem. Awaiting $157.50 direct deposit.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "nextAction": "Wait for provider filing",
+    "notes": "Therapy session ($225.00 paid via U CSP ...8373 on 2026-12-09). Not yet in Anthem portal — awaiting provider filing for $157.50 direct deposit.",
+    "updatedAt": "2026-12-13T22:15:00.000Z",
+    "anthemStatus": "Not in Anthem yet"
   },
   {
     "id": "claim-ms-2026-12-03",
@@ -15485,17 +15486,18 @@ const DEFAULT_REAL_CLAIMS = [
     "patient": "Xavier Healy",
     "amountPaid": 225.0,
     "expectedRecovery": 157.5,
-    "reimbursedAmount": 157.5,
+    "reimbursedAmount": 0.0,
     "submissionType": "provider",
     "payoutMethod": "direct_deposit",
     "superbillStatus": "have",
-    "stage": "settled",
-    "inPortal": true,
-    "inBank": true,
+    "stage": "with_included_health",
+    "inPortal": false,
+    "inBank": false,
     "claimNumber": "",
-    "nextAction": "Reconciled in bank ($157.50 deposited on 2026-12-04)",
-    "notes": "Therapy session. Paid $225 via U CSP ...8373 on 2026-12-03. Submitted by provider to Anthem. Settled with $157.50 direct deposit on 2026-12-04 (TRN*1*34292).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "nextAction": "Wait for provider filing (Dec 4's $157.50 deposit was for Nov 18)",
+    "notes": "Therapy session ($225.00 paid via U CSP ...8373 on 2026-12-03). Not yet in Anthem portal — awaiting provider filing for $157.50 direct deposit.",
+    "updatedAt": "2026-12-13T22:15:00.000Z",
+    "anthemStatus": "Not in Anthem yet"
   },
   {
     "id": "claim-barness-2026-12-01",
@@ -15508,13 +15510,14 @@ const DEFAULT_REAL_CLAIMS = [
     "submissionType": "self",
     "payoutMethod": "direct_deposit",
     "superbillStatus": "have",
-    "stage": "ready_to_send",
-    "inPortal": false,
+    "stage": "with_included_health",
+    "inPortal": true,
     "inBank": false,
-    "claimNumber": "",
-    "nextAction": "Submit superbill to Anthem for $210.00 reimbursement",
-    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Paid $300.00 via U CSP ...8373 on 2026-12-01. Ready to submit to Anthem for 70% reimbursement ($210.00 expected).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "claimNumber": "20263402A2036",
+    "nextAction": "None — watch for $210 deposit any day now",
+    "notes": "Medication Management (CPT: 99214). Paid $300.00 via U CSP ...8373 on 2026-12-01. Approved by Anthem on 2026-12-07 (Claim #20263402A2036); awaiting $210.00 direct deposit.",
+    "updatedAt": "2026-12-13T22:15:00.000Z",
+    "anthemStatus": "Approved Dec 7 (#20263402A2036)"
   },
   {
     "id": "claim-ms-2026-11-18",
@@ -15530,10 +15533,11 @@ const DEFAULT_REAL_CLAIMS = [
     "stage": "settled",
     "inPortal": true,
     "inBank": true,
-    "claimNumber": "",
-    "nextAction": "Reconciled in bank ($157.50 deposited on 2026-11-27)",
-    "notes": "Therapy session. Paid $225 via U CSP ...8373 on 2026-11-18. Submitted by provider to Anthem. Settled with $157.50 direct deposit on 2026-11-27 (TRN*1*34286).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "claimNumber": "2026333471739",
+    "nextAction": "Reconciled in bank ($157.50 deposited on 2026-12-04)",
+    "notes": "Therapy session ($225.00 paid on 2026-11-18). Approved by Anthem on 2026-11-30 (Claim #2026333471739) and deposited $157.50 on 2026-12-04 (TRN*1*34292).",
+    "updatedAt": "2026-12-13T22:15:00.000Z",
+    "anthemStatus": "Approved Nov 30 (#2026333471739)"
   },
   {
     "id": "claim-ms-2026-11-11",
@@ -15552,7 +15556,7 @@ const DEFAULT_REAL_CLAIMS = [
     "claimNumber": "",
     "nextAction": "Reconciled in bank ($157.50 deposited on 2026-11-13)",
     "notes": "Therapy session. Paid $225 via U CSP ...8373 on 2026-11-11. Submitted by provider to Anthem. Settled with $157.50 direct deposit on 2026-11-13 (TRN*1*34275).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-11-04",
@@ -15571,7 +15575,7 @@ const DEFAULT_REAL_CLAIMS = [
     "claimNumber": "",
     "nextAction": "Reconciled in bank ($157.50 deposited on 2026-11-12)",
     "notes": "Therapy session. Paid $225 via U CSP ...8373 on 2026-11-04. Submitted by provider to Anthem. Settled with $157.50 direct deposit on 2026-11-12 (TRN*1*34272).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-10-28",
@@ -15590,7 +15594,7 @@ const DEFAULT_REAL_CLAIMS = [
     "claimNumber": "",
     "nextAction": "Reconciled in bank (.50 deposited on 2026-10-29)",
     "notes": "Therapy session. Paid  via U CSP ...8373 on 2026-10-28. Submitted directly to Anthem for reimbursement. Settled with .50 direct deposit on 2026-10-29.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-10-14",
@@ -15609,7 +15613,7 @@ const DEFAULT_REAL_CLAIMS = [
     "claimNumber": "",
     "nextAction": "Reconciled in bank ($157.50 deposited on 2026-10-22)",
     "notes": "Therapy session. Paid $225 via U CSP ...8373 on 2026-10-14. Submitted directly to Anthem for reimbursement.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-barness-2026-10-13",
@@ -15618,17 +15622,18 @@ const DEFAULT_REAL_CLAIMS = [
     "patient": "Xavier Healy",
     "amountPaid": 300.0,
     "expectedRecovery": 210.0,
-    "reimbursedAmount": 210.0,
+    "reimbursedAmount": 0.0,
     "submissionType": "self",
     "payoutMethod": "direct_deposit",
     "superbillStatus": "have",
-    "stage": "settled",
-    "inPortal": true,
-    "inBank": true,
+    "stage": "ready_to_send",
+    "inPortal": false,
+    "inBank": false,
     "claimNumber": "",
-    "nextAction": "Reconciled in bank ($210.00 deposited on 2026-10-26)",
-    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement (Receipt #006190 attached).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "nextAction": "Check EOB for #20262902A1317 & submit missing visit",
+    "notes": "Medication Management ($300.00). 11 Dr. Barness visits paid in 2026 vs 10 reimbursed by Anthem ($2,100). Batch #20262902A1317 billed $2,100 (7 visits) and paid $1,260 (6 visits). Check EOB and submit missing visit.",
+    "updatedAt": "2026-12-13T22:15:00.000Z",
+    "anthemStatus": "Not reimbursed"
   },
   {
     "id": "claim-ms-2026-10-07",
@@ -15648,7 +15653,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 0.0,
     "nextAction": "Reconciled in bank ($157.50 deposited on 2026-10-07)",
     "notes": "Therapy session. Paid CC. Expected 70% recovery: $157.50.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-09-30",
@@ -15657,18 +15662,19 @@ const DEFAULT_REAL_CLAIMS = [
     "patient": "Xavier Healy",
     "amountPaid": 225.0,
     "expectedRecovery": 157.5,
-    "reimbursedAmount": 157.5,
+    "reimbursedAmount": 0.0,
     "submissionType": "provider",
     "payoutMethod": "direct_deposit",
     "superbillStatus": "have",
-    "stage": "settled",
+    "stage": "ready_to_send",
     "inPortal": false,
-    "inBank": true,
+    "inBank": false,
     "claimNumber": "",
     "eobPlanPaid": 0.0,
-    "nextAction": "Reconciled in bank ($157.50 deposited on 2026-10-06)",
-    "notes": "Therapy session. Paid CC. Expected 70% recovery: $157.50.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "nextAction": "Email Mindsoother to submit Sep 30 visit",
+    "notes": "Therapy session ($225.00 charged on 2026-09-30). Missing from Anthem portal export — email Mindsoother to submit claim for $157.50 recovery.",
+    "updatedAt": "2026-12-13T22:15:00.000Z",
+    "anthemStatus": "Missing from Anthem"
   },
   {
     "id": "claim-ms-2026-09-23",
@@ -15688,7 +15694,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited on 2026-09-28 via batch EFT TRN*1*34234)",
     "notes": "Therapy session. Paid CC. Expected 70% recovery: $157.50.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-09-16",
@@ -15708,7 +15714,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited on 2026-09-28 via batch EFT TRN*1*34234)",
     "notes": "Therapy session. Paid CC. Expected 70% recovery: $157.50.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-barness-2026-09-15",
@@ -15727,7 +15733,7 @@ const DEFAULT_REAL_CLAIMS = [
     "claimNumber": "",
     "nextAction": "Reconciled in bank ($210.00 part of $1,260.00 Anthem deposit on 2026-11-23)",
     "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement (Receipt #005834 attached). Settled as part of $1,260.00 lump-sum Anthem direct deposit (6 × $210.00) on 2026-11-23 (TRN*1*34282).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-09-14",
@@ -15747,7 +15753,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited on 2026-09-28 via batch EFT TRN*1*34234)",
     "notes": "Therapy session. Paid CC. Expected 70% recovery: $157.50.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-09-09",
@@ -15767,7 +15773,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-09-02",
@@ -15787,7 +15793,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-barness-2026-08-21",
@@ -15806,7 +15812,7 @@ const DEFAULT_REAL_CLAIMS = [
     "claimNumber": "",
     "nextAction": "Reconciled in bank ($210.00 part of $1,260.00 Anthem deposit on 2026-11-23)",
     "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement. Settled as part of $1,260.00 lump-sum Anthem direct deposit (6 × $210.00) on 2026-11-23 (TRN*1*34282).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-08-12",
@@ -15826,7 +15832,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-08-05",
@@ -15846,7 +15852,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-barness-2026-07-08",
@@ -15855,17 +15861,18 @@ const DEFAULT_REAL_CLAIMS = [
     "patient": "Xavier Healy",
     "amountPaid": 300.0,
     "expectedRecovery": 210.0,
-    "reimbursedAmount": 0.0,
+    "reimbursedAmount": 210.0,
     "submissionType": "self",
     "payoutMethod": "direct_deposit",
-    "superbillStatus": "need_superbill",
-    "stage": "ready_to_send",
-    "inPortal": false,
-    "inBank": false,
-    "claimNumber": "",
-    "nextAction": "Waiting for copy of invoice from Dr. Barness to submit to Anthem ($210.00 recovery)",
-    "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Waiting for copy of invoice so claim can be submitted to Anthem.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "superbillStatus": "have",
+    "stage": "settled",
+    "inPortal": true,
+    "inBank": true,
+    "claimNumber": "20262922A0165",
+    "nextAction": "Reconciled in bank ($210.00 deposited on 2026-10-26)",
+    "notes": "Medication Management (CPT: 99214). Paid $300.00. Approved by Anthem on 2026-10-19 (Claim #20262922A0165) and deposited $210.00 on 2026-10-26 (TRN*1*34258).",
+    "updatedAt": "2026-12-13T22:15:00.000Z",
+    "anthemStatus": "Approved Oct 19 (#20262922A0165)"
   },
   {
     "id": "claim-ms-2026-06-24",
@@ -15885,7 +15892,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-06-17",
@@ -15905,7 +15912,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-06-10",
@@ -15925,7 +15932,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-06-08",
@@ -15945,7 +15952,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-06-03",
@@ -15965,7 +15972,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-barness-2026-06-01",
@@ -15984,7 +15991,7 @@ const DEFAULT_REAL_CLAIMS = [
     "claimNumber": "",
     "nextAction": "Reconciled in bank ($210.00 part of $1,260.00 Anthem deposit on 2026-11-23)",
     "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement. Settled as part of $1,260.00 lump-sum Anthem direct deposit (6 × $210.00) on 2026-11-23 (TRN*1*34282).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-05-27",
@@ -16004,7 +16011,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-05-13",
@@ -16024,7 +16031,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-05-11",
@@ -16044,7 +16051,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-05-06",
@@ -16064,7 +16071,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-barness-2026-05-04",
@@ -16083,7 +16090,7 @@ const DEFAULT_REAL_CLAIMS = [
     "claimNumber": "",
     "nextAction": "Reconciled in bank ($210.00 part of $1,260.00 Anthem deposit on 2026-11-23)",
     "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement. Settled as part of $1,260.00 lump-sum Anthem direct deposit (6 × $210.00) on 2026-11-23 (TRN*1*34282).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-bock-2026-04-29",
@@ -16103,7 +16110,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 0.0,
     "nextAction": "Reconciled — applied 100% to annual out-of-network deductible",
     "notes": "Invoice S278565. Billed $245.00. Applied to deductible ($0 paid by plan).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-04-29",
@@ -16123,7 +16130,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-04-27",
@@ -16143,7 +16150,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-bock-2026-04-15",
@@ -16163,7 +16170,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 0.0,
     "nextAction": "Reconciled — applied 100% to annual out-of-network deductible",
     "notes": "Invoice S278565. Billed $245.00. Applied to deductible ($0 paid by plan).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-04-15",
@@ -16183,7 +16190,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-04-10",
@@ -16203,7 +16210,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-bock-2026-04-08",
@@ -16223,7 +16230,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 0.0,
     "nextAction": "Reconciled — applied 100% to annual out-of-network deductible",
     "notes": "Invoice S278565. Billed $275.00. Applied to deductible ($0 paid by plan).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-04-08",
@@ -16243,7 +16250,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-04-01",
@@ -16263,7 +16270,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-03-25",
@@ -16283,7 +16290,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-03-20",
@@ -16303,7 +16310,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-03-18",
@@ -16323,7 +16330,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-barness-2026-03-13",
@@ -16342,7 +16349,7 @@ const DEFAULT_REAL_CLAIMS = [
     "claimNumber": "",
     "nextAction": "Reconciled in bank ($210.00 part of $1,260.00 Anthem deposit on 2026-11-23)",
     "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement. Settled as part of $1,260.00 lump-sum Anthem direct deposit (6 × $210.00) on 2026-11-23 (TRN*1*34282).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-03-11",
@@ -16362,7 +16369,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-03-04",
@@ -16382,7 +16389,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-barness-2026-03-02",
@@ -16401,7 +16408,7 @@ const DEFAULT_REAL_CLAIMS = [
     "claimNumber": "",
     "nextAction": "Reconciled in bank ($210.00 part of $1,260.00 Anthem deposit on 2026-11-23)",
     "notes": "Medication Management (CPT: 99214, Diagnosis: F90.0). Billed Rate: $300.00. Submitted directly to Anthem for reimbursement. Settled as part of $1,260.00 lump-sum Anthem direct deposit (6 × $210.00) on 2026-11-23 (TRN*1*34282).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-02-25",
@@ -16421,7 +16428,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-02-18",
@@ -16441,7 +16448,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-02-11",
@@ -16461,7 +16468,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-02-04",
@@ -16481,7 +16488,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-barness-2026-02-02",
@@ -16502,7 +16509,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 210.0,
     "nextAction": "Reconciled in bank ($210.00 ACH deposited on 2026-03-05)",
     "notes": "Medication Management (CPT: 99214). Billed $300.00, Plan Paid $210.00 (Claim #20260462A0745). Reconciled against ACH direct deposit on 03/05/2026 (EFT Trace #3406481483).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2026-01-28",
@@ -16523,7 +16530,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 70.0,
     "nextAction": "Reconciled in bank ($70.00 deposited on 2026-10-23)",
     "notes": "Partial adjustment of $70 approved to meet $800 deductible cap. Filled out Anthem form re missing check ($70.00). Claim Tracking ID: 2026036ML5580.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-1788814585481-k2lff",
@@ -16542,7 +16549,7 @@ const DEFAULT_REAL_CLAIMS = [
     "claimNumber": "2026025MC5048",
     "nextAction": "Applied to  annual OON deductible (zsh.00 plan paid)",
     "notes": "Therapy session (.00). Approved by Anthem (Claim #2026025MC5048, processed 2026-01-26) — .00 applied to  annual OON deductible, zsh.00 plan paid.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-1788814493265-sxose",
@@ -16561,7 +16568,7 @@ const DEFAULT_REAL_CLAIMS = [
     "claimNumber": "2026018ME8980",
     "nextAction": "Applied to  annual OON deductible (zsh.00 plan paid)",
     "notes": "Therapy session (.00). Approved by Anthem (Claim #2026018ME8980, processed 2026-01-19) — .00 applied to  annual OON deductible, zsh.00 plan paid.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-1788814472982-5vn0x",
@@ -16580,7 +16587,7 @@ const DEFAULT_REAL_CLAIMS = [
     "claimNumber": "2026015MB5789",
     "nextAction": "Applied to  annual OON deductible (zsh.00 plan paid)",
     "notes": "Therapy session (.00). Approved by Anthem (Claim #2026015MB5789, processed 2026-01-15) — .00 applied to  annual OON deductible, zsh.00 plan paid.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-barness-2026-01-05",
@@ -16600,7 +16607,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 210.0,
     "nextAction": "Reconciled in bank ($210.00 deposited on 2026-03-05)",
     "notes": "Medication Management. Reimbursed $210.00 directly into primary checking.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2025-12-31",
@@ -16620,7 +16627,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-ms-2025-12-17",
@@ -16640,7 +16647,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 157.5,
     "nextAction": "Reconciled in bank ($157.50 deposited)",
     "notes": "Therapy session. Reimbursed at 70% ($157.50 deposited in checking).",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-barness-2025-12-08",
@@ -16660,7 +16667,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 328.88,
     "nextAction": "Reconciled in bank ($328.88 deposited on 2026-03-18)",
     "notes": "Medication Management. Reimbursed $328.88 directly into primary checking.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   },
   {
     "id": "claim-neuro-2025-10-15",
@@ -16681,7 +16688,7 @@ const DEFAULT_REAL_CLAIMS = [
     "eobPlanPaid": 1457.76,
     "nextAction": "Reconciled in bank ($1,457.76 deposited on 2026-10-23)",
     "notes": "Evaluation. Billed $5,000, Plan Paid $1,457.76. Filled out Anthem form re missing check ($1,457.76). Claim Tracking ID: 20253272A0969.",
-    "updatedAt": "2026-12-13T22:10:00.000Z"
+    "updatedAt": "2026-12-13T22:15:00.000Z"
   }
 ];
 

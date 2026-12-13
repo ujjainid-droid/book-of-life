@@ -150,12 +150,12 @@ class StorageManager {
   }
 
   applyCleanClaimsMigration() {
-    const marker = 'BOL_CLAIMS_FORCED_RECONCILE_V23';
+    const marker = 'BOL_CLAIMS_FORCED_RECONCILE_V24';
     try {
       if (typeof localStorage !== 'undefined' && !localStorage.getItem(marker)) {
         if (typeof DEFAULT_REAL_CLAIMS !== 'undefined' && Array.isArray(DEFAULT_REAL_CLAIMS)) {
           this.data.claims = JSON.parse(JSON.stringify(DEFAULT_REAL_CLAIMS));
-          this.data.claimsSeedVersion = 23;
+          this.data.claimsSeedVersion = 24;
           this.saveData();
         }
         try { localStorage.setItem(marker, 'true'); } catch (e) {}
