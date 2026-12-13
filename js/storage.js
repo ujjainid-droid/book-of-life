@@ -150,12 +150,12 @@ class StorageManager {
   }
 
   applyCleanClaimsMigration() {
-    const marker = 'BOL_CLAIMS_FORCED_RECONCILE_V24';
+    const marker = 'BOL_CLAIMS_FORCED_RECONCILE_V25';
     try {
       if (typeof localStorage !== 'undefined' && !localStorage.getItem(marker)) {
         if (typeof DEFAULT_REAL_CLAIMS !== 'undefined' && Array.isArray(DEFAULT_REAL_CLAIMS)) {
           this.data.claims = JSON.parse(JSON.stringify(DEFAULT_REAL_CLAIMS));
-          this.data.claimsSeedVersion = 24;
+          this.data.claimsSeedVersion = 25;
           this.saveData();
         }
         try { localStorage.setItem(marker, 'true'); } catch (e) {}
@@ -2964,7 +2964,8 @@ class StorageManager {
         c.reissueRequested = false;
         c.nextAction = 'Reconciled in bank ($70.00 deposited on 2026-10-23)';
       }
-      if (c.id === 'claim-barness-2026-10-13') {
+      if (c.id === 'claim-barness-2026-07-08') {
+        c.claimNumber = c.claimNumber || '20262922A0165';
         c.stage = 'settled';
         c.inBank = true;
         c.reimbursedAmount = 210.0;
