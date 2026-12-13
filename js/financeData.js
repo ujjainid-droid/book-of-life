@@ -15626,14 +15626,14 @@ const DEFAULT_REAL_CLAIMS = [
     "submissionType": "self",
     "payoutMethod": "direct_deposit",
     "superbillStatus": "have",
-    "stage": "ready_to_send",
+    "stage": "with_included_health",
     "inPortal": false,
     "inBank": false,
     "claimNumber": "",
-    "nextAction": "Check EOB for #20262902A1317 & submit missing visit",
-    "notes": "Medication Management ($300.00). 11 Dr. Barness visits paid in 2026 vs 10 reimbursed by Anthem ($2,100). Batch #20262902A1317 billed $2,100 (7 visits) and paid $1,260 (6 visits). Check EOB and submit missing visit.",
-    "updatedAt": "2026-12-13T22:15:00.000Z",
-    "anthemStatus": "Not reimbursed"
+    "nextAction": "Filed Dec 13 — awaiting Anthem approval & $210 deposit",
+    "notes": "Medication Management ($300.00). Claim filed on 2026-12-13 — awaiting Anthem processing and $210.00 direct deposit.",
+    "updatedAt": "2026-12-13T22:35:00.000Z",
+    "anthemStatus": "Filed Dec 13 — in processing"
   },
   {
     "id": "claim-ms-2026-10-07",
@@ -15671,10 +15671,10 @@ const DEFAULT_REAL_CLAIMS = [
     "inBank": false,
     "claimNumber": "",
     "eobPlanPaid": 0.0,
-    "nextAction": "Email Mindsoother to submit Sep 30 visit",
-    "notes": "Therapy session ($225.00 charged on 2026-09-30). Missing from Anthem portal export — email Mindsoother to submit claim for $157.50 recovery.",
-    "updatedAt": "2026-12-13T22:15:00.000Z",
-    "anthemStatus": "Missing from Anthem"
+    "nextAction": "Verify $225 CSP charge on Sep 30 (BBT 2 Graduation day) — session, late-cancel fee, or billing error",
+    "notes": "Charged $225.00 to U CSP ...8373 on 2026-09-30 (no Anthem claim). Check Mindsoother receipt: if session, request Anthem filing ($157.50); if billing error, request $225 refund; if late-cancel fee, close out ($0).",
+    "updatedAt": "2026-12-13T22:35:00.000Z",
+    "anthemStatus": "Missing from Anthem (verify charge)"
   },
   {
     "id": "claim-ms-2026-09-23",
