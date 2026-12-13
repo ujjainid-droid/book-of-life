@@ -15474,8 +15474,8 @@ const DEFAULT_REAL_CLAIMS = [
     "inPortal": false,
     "inBank": false,
     "claimNumber": "",
-    "nextAction": "Awaiting Anthem direct deposit (.50 expected)",
-    "notes": "Therapy session. Paid  via U CSP ...8373 on 2026-12-09. Submitted by provider to Anthem. Awaiting .50 direct deposit."
+    "nextAction": "Awaiting Anthem direct deposit ($157.50 expected)",
+    "notes": "Therapy session. Paid $225 via U CSP ...8373 on 2026-12-09. Submitted by provider to Anthem. Awaiting $157.50 direct deposit."
   },
   {
     "id": "claim-ms-2026-12-03",
