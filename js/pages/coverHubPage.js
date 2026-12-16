@@ -51,17 +51,18 @@ const COMPASS_PILLARS = [
 
 const COMPASS_MAIL_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>';
 
-function getCompassAvatarSvg(presetId = 'ghibli-anime', width = 68, height = 74) {
-  const pid = presetId || 'ghibli-anime';
+function getCompassAvatarSvg(presetId = 'img-renewed', width = 68, height = 74) {
+  const pid = presetId || 'img-renewed';
   if (pid.startsWith('img-')) {
     const map = {
+      'img-renewed': 'img/avatars/avatar-renewed.jpg',
       'img-ghibli': 'img/avatars/avatar-ghibli.jpg',
       'img-rubberhose': 'img/avatars/avatar-rubberhose.jpg',
       'img-kawaii': 'img/avatars/avatar-kawaii.jpg',
       'img-y2k': 'img/avatars/avatar-y2k.jpg'
     };
-    const src = map[pid] || 'img/avatars/avatar-ghibli.jpg';
-    return `<img src="${src}" alt="Compass Avatar" style="width:${width}px;height:${height}px;border-radius:18px;object-fit:cover;box-shadow:0 4px 14px rgba(124,58,237,0.18);border:2px solid rgba(124,58,237,0.25);">`;
+    const src = map[pid] || 'img/avatars/avatar-renewed.jpg';
+    return `<img src="${src}" alt="Compass Avatar" style="width:${width}px;height:${height}px;border-radius:18px;object-fit:cover;">`;
   }
 
   if (pid === 'ghibli-anime' || pid === 'ghibli' || pid === 'lofi') {
@@ -693,6 +694,31 @@ function getCompassAvatarSvg(presetId = 'ghibli-anime', width = 68, height = 74)
 }
 window.getCompassAvatarSvg = getCompassAvatarSvg;
 
+let compassActiveQuarterId = null;
+let compassChallengeFormOpen = false;
+let compassChallengeDraftTag = 'F';
+let compassChallengeDraftDuration = 14;
+
+function getCurrentCompassQuarterId() {
+  const m = new Date().getMonth(); // 0 = Jan ... 11 = Dec
+  if (m >= 1 && m <= 3) return 'q1'; // Feb - Apr
+  if (m >= 4 && m <= 6) return 'q2'; // May - Jul
+  if (m >= 7 && m <= 9) return 'q3'; // Aug - Oct
+  return 'q4'; // Nov - Jan
+}
+
+function getActiveCompassAvatarPreset() {
+  let preset = null;
+  try {
+    preset = localStorage.getItem('BOL_COMPASS_AVATAR_PRESET');
+  } catch (e) {}
+  if (!preset || preset === 'smirk' || preset === 'headphones' || preset === 'headphones-bob' || preset === 'ghibli-anime') {
+    preset = 'img-renewed';
+    try { localStorage.setItem('BOL_COMPASS_AVATAR_PRESET', 'img-renewed'); } catch (e) {}
+  }
+  return preset;
+}
+
 function renderCoverHubPage() {
   currentView = 'cover';
   try {
@@ -715,185 +741,245 @@ function renderCoverHubPage() {
   const container = document.getElementById('daily-sheet-container');
   if (!container) return;
 
-  const campaignsData = (typeof storage !== 'undefined' && typeof storage.getCoverCampaigns === 'function')
-    ? storage.getCoverCampaigns()
-    : { now: [], later: [] };
+  const cv = (typeof storage !== 'undefined' && typeof storage.getCompassV2 === 'function')
+    ? storage.getCompassV2()
+    : null;
+  if (!cv) return;
 
-  const habits = (typeof storage !== 'undefined' && typeof storage.getHabits === 'function')
-    ? storage.getHabits()
-    : [];
-
-  try {
-    if (localStorage.getItem('BOL_COVER_SEASON_FOCUS') === 'Calm Mastery, Health Baseline & Vitality') {
-      localStorage.removeItem('BOL_COVER_SEASON_FOCUS');
-    }
-  } catch (e) {}
-
-  const storedTheme = (typeof localStorage !== 'undefined' && localStorage.getItem('BOL_COVER_SEASON_FOCUS'));
-  const seasonTheme = (storedTheme && storedTheme !== 'Calm Mastery, Health Baseline & Vitality') ? storedTheme : '';
-  let avatarPreset = (typeof localStorage !== 'undefined' && localStorage.getItem('BOL_COMPASS_AVATAR_PRESET'));
-  if (!avatarPreset || avatarPreset === 'smirk' || avatarPreset === 'headphones' || avatarPreset === 'headphones-bob') {
-    avatarPreset = 'ghibli-anime';
-    try { localStorage.setItem('BOL_COMPASS_AVATAR_PRESET', 'ghibli-anime'); } catch(e) {}
+  const currentQuarterId = getCurrentCompassQuarterId();
+  if (!compassActiveQuarterId || !cv.quarters[compassActiveQuarterId]) {
+    compassActiveQuarterId = currentQuarterId;
   }
-  const activeLens = getCompassLens();
-  const fwOpen = isCompassFwOpen();
 
-  let standPresetDisabled = false;
-  try {
-    standPresetDisabled = localStorage.getItem('BOL_COMPASS_STAND_PRESET_OFF') === 'true';
-  } catch (e) {}
+  const quarterOrder = ['q1', 'q2', 'q3', 'q4'];
+  const activeQ = cv.quarters[compassActiveQuarterId] || cv.quarters.q4;
+  const steps = Array.isArray(activeQ.steps) ? activeQ.steps : [];
+  const doneSteps = steps.filter(s => s && s.done).length;
+  const firstUndoneIdx = steps.findIndex(s => !s || !s.done);
 
-  let isWorkflowWide = false;
-  try {
-    isWorkflowWide = localStorage.getItem('BOL_COMPASS_WF_WIDE') === 'true';
-  } catch (e) {}
+  const avatarPreset = getActiveCompassAvatarPreset();
+  const avatarImgSrc = avatarPreset === 'img-renewed'
+    ? 'img/avatars/avatar-renewed.jpg'
+    : (avatarPreset === 'img-ghibli' ? 'img/avatars/avatar-ghibli.jpg' : 'img/avatars/avatar-renewed.jpg');
 
-  const isMaintainCamp = (camp) => {
-    if (!camp) return false;
-    const isHc = (camp.id === 'camp-haircare' || (camp.title || '').toLowerCase().trim() === 'haircare');
-    const raw = String(camp.status || (isHc ? 'Maintain' : 'IP')).trim().toLowerCase();
-    return raw === 'maintain' || raw === 'review';
-  };
-  const nowPrimary = campaignsData.now.filter(c => !isMaintainCamp(c));
-  const nowMaintain = campaignsData.now.filter(c => isMaintainCamp(c));
+  const todayDate = new Date();
+  todayDate.setHours(12, 0, 0, 0);
+  const todayIso = formatDateIso(todayDate);
 
-  // Group Maintain items by category into smaller widgets
-  const maintainByCat = {};
-  nowMaintain.forEach(camp => {
-    const cat = getCampaignDomainName(camp);
-    if (!maintainByCat[cat]) maintainByCat[cat] = [];
-    maintainByCat[cat].push(camp);
-  });
+  const renderChallengeItem = (ch) => {
+    const start = parseDateIso(ch.start || todayIso);
+    const end = parseDateIso(ch.end || todayIso);
+    const totalDays = Math.max(1, Math.round((end - start) / 86400000) + 1);
+    const rawElapsed = Math.floor((todayDate - start) / 86400000) + 1;
+    const elapsed = Math.max(0, Math.min(totalDays, rawElapsed));
+    const pct = Math.round((elapsed / totalDays) * 100);
+    const durLabel = totalDays <= 7 ? '1 week' : totalDays <= 14 ? '2 weeks' : totalDays <= 31 ? '1 month' : `${totalDays} days`;
+    const tag = ['F', 'G', 'S'].includes(ch.tag) ? ch.tag : 'F';
+    const tagFull = tag === 'F' ? 'F · Fuel' : tag === 'G' ? 'G · Glow' : 'S · Spark';
 
-  const catOrder = ['Vitality', 'Nutrition', 'Health', 'Care', 'Education', 'Finance', 'Home', 'Style', 'Focus'];
-  const sortedMaintainCats = Object.keys(maintainByCat).sort((a, b) => {
-    let ia = catOrder.indexOf(a);
-    let ib = catOrder.indexOf(b);
-    if (ia === -1) ia = 99;
-    if (ib === -1) ib = 99;
-    return ia - ib;
-  });
-
-  const catMetaConfig = {
-    'Vitality': { label: 'Vitality', icon: 'zap', dot: '#7C3AED' },
-    'Nutrition': { label: 'Nutrition', icon: 'salad', dot: '#059669' },
-    'Care': { label: 'Care & Regimen', icon: 'sparkles', dot: '#8B5CF6' },
-    'Education': { label: 'Education', icon: 'graduation-cap', dot: '#7C3AED' },
-    'Finance': { label: 'Finance & Claims', icon: 'receipt', dot: '#0D98BA' },
-    'Health': { label: 'Health', icon: 'heart-pulse', dot: '#0284C7' },
-    'Home': { label: 'Home', icon: 'home', dot: '#4F46E5' },
-    'Style': { label: 'Style', icon: 'shirt', dot: '#9333EA' },
-    'Focus': { label: 'General', icon: 'compass', dot: '#6B6785' }
-  };
-
-  const getFocusIcon = (title) => {
-    const t = (title || '').toLowerCase();
-    if (t.includes('move') || t.includes('walk') || t.includes('step') || t.includes('activity')) return 'zap';
-    if (t.includes('food') || t.includes('meal') || t.includes('cook') || t.includes('nutrition')) return 'salad';
-    if (t.includes('surg') || t.includes('health') || t.includes('doctor') || t.includes('med')) return 'heart-pulse';
-    if (t.includes('school') || t.includes('iep')) return 'graduation-cap';
-    if (t.includes('oon') || t.includes('finance')) return 'receipt';
-    if (t.includes('outfit') || t.includes('style') || t.includes('wardrobe') || t.includes('cloth')) return 'shirt';
-    if (t.includes('home') || t.includes('declutter') || t.includes('room') || t.includes('house')) return 'home';
-    return 'sparkles';
-  };
-
-  const focusHtml = `
-    <div class="compass-focus-cards layout-square">
-      ${nowPrimary.map(camp => {
-        const iconName = getFocusIcon(camp.title);
-        return `
-          <div class="compass-focus-square-card" onclick="promptEditCampaignTitle('${camp.id}', '${escapeHtml(camp.title || '')}')" title="Tap to edit title">
-            <div class="focus-square-icon-wrap">
-              <i data-lucide="${iconName}"></i>
-            </div>
-            <span class="focus-square-title">${escapeHtml(camp.title || 'Focus item')}</span>
+    return `
+      <div class="cv2-ch-item">
+        <div class="cv2-ch-top">
+          <div class="cv2-ch-title">${escapeHtml(ch.title || 'Challenge')}</div>
+          <div class="cv2-ch-badges">
+            <span class="cv2-ch-badge tag-${tag}">${tag}</span>
+            <span class="cv2-ch-badge dur">${durLabel}</span>
           </div>
-        `;
-      }).join('')}
-    </div>
-  `;
+        </div>
+        <div class="cv2-progress-track">
+          <div class="cv2-progress-fill" style="width:${pct}%;"></div>
+        </div>
+        <div class="cv2-ch-foot">
+          <span>Day ${elapsed} of ${totalDays}</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span>${tagFull}</span>
+            <button type="button" class="cv2-ch-del" onclick="deleteCompassChallenge('${ch.id}')" title="Remove challenge" aria-label="Remove challenge">×</button>
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  const pillarConfigs = [
+    { key: 'fuel', name: 'Fuel', icon: 'coffee' },
+    { key: 'glow', name: 'Glow', icon: 'sparkles' },
+    { key: 'spark', name: 'Spark', icon: 'flame' }
+  ];
+
+  const statusOrder = ['focus', 'maintain', 'not_started', 'parked'];
+  const statusLabels = {
+    focus: 'In Focus',
+    maintain: 'Maintain',
+    not_started: 'Not Started',
+    parked: 'Parked'
+  };
+
+  const pillarsHtml = pillarConfigs.map(cfg => {
+    const items = Array.isArray(cv.pillars[cfg.key]) ? cv.pillars[cfg.key] : [];
+    const groupsHtml = statusOrder.map(stKey => {
+      const grouped = items.filter(it => (it.status || 'not_started') === stKey);
+      if (grouped.length === 0) return '';
+      const pillsHtml = grouped.map(it => {
+        if (stKey === 'focus') {
+          return `<button type="button" class="cv2-pill is-focus" onclick="openCompassPillModal('${cfg.key}', '${it.id}')">${escapeHtml(it.title)}</button>`;
+        }
+        if (stKey === 'maintain') {
+          return `<button type="button" class="cv2-pill is-maintain" onclick="openCompassPillModal('${cfg.key}', '${it.id}')"><span class="cv2-pill-dot"></span><span>${escapeHtml(it.title)}</span></button>`;
+        }
+        return `<button type="button" class="cv2-pill is-dashed" onclick="openCompassPillModal('${cfg.key}', '${it.id}')">${escapeHtml(it.title)}</button>`;
+      }).join('');
+
+      return `
+        <div class="cv2-status-group">
+          <div class="cv2-section-label">${statusLabels[stKey]}</div>
+          <div class="cv2-pills-row">${pillsHtml}</div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <section class="cv2-pillar-card pillar-${cfg.key}" aria-label="${cfg.name}">
+        <div class="cv2-pillar-head">
+          <div class="cv2-pillar-title-group">
+            <i data-lucide="${cfg.icon}" class="cv2-pillar-icon"></i>
+            <h2 class="cv2-pillar-name">${cfg.name}</h2>
+          </div>
+          <button type="button" class="cv2-pillar-add" onclick="promptAddCompassPill('${cfg.key}')">+ Add</button>
+        </div>
+        ${groupsHtml || `<div style="font-size:12.5px;color:var(--cv2-muted);">No items yet — tap + Add.</div>`}
+      </section>
+    `;
+  }).join('');
 
   container.innerHTML = `
-    <div class="margo-compass-wrap">
+    <div class="cv2-wrap">
 
-      <!-- Header with Sassy Cartoon Avatar -->
-      <header class="margo-compass-header">
-        <div class="compass-avatar-wrap" onclick="openCompassAvatarModal()" title="Tap to switch cartoon avatar" role="button" aria-label="Change cartoon avatar">
-          ${getCompassAvatarSvg(avatarPreset)}
-          <span class="compass-avatar-switch-hint">Switch</span>
+      <!-- Top Header + Prominent Rallying Headline -->
+      <header class="cv2-header">
+        <div class="cv2-header-top">
+          <img src="${avatarImgSrc}" alt="Compass Avatar" class="cv2-mini-avatar" onclick="openCompassAvatarModal()" title="Switch avatar" />
+          <span class="cv2-kicker">Compass</span>
         </div>
-        <div>
-          <h1>Compass</h1>
-          ${seasonTheme ? `<p onclick="promptEditSeasonFocus()" title="Tap to edit focus theme">${escapeHtml(seasonTheme)}</p>` : ''}
-        </div>
+        <h1 class="cv2-headline" onclick="promptEditCompassHeadline()" title="Tap to edit headline">
+          ${escapeHtml(cv.headline || 'I want to look Freaking Amazing!')}
+        </h1>
       </header>
 
-      <!-- 1. In focus Section (Minimal Square Widgets) -->
-      <section class="compass-sec" aria-label="In focus">
-        <div class="compass-sec-head">
-          <h2>In focus</h2>
-          <div class="sec-counter">
-            ${nowPrimary.map(() => '<span class="compass-dot-indicator"></span>').join('')}
-            <span>${nowPrimary.length} active</span>
+      <!-- 1. This Quarter Card -->
+      <section class="cv2-card" aria-label="This Quarter">
+        <div class="cv2-quarter-top">
+          <div class="cv2-quarter-left">
+            <span class="cv2-section-label">${compassActiveQuarterId === currentQuarterId ? 'This Quarter' : 'Quarter Plan'}</span>
+            <button type="button" class="cv2-word-btn" onclick="promptEditCompassQuarterField('word')" title="Tap to edit One Word">
+              ${escapeHtml(activeQ.word || 'Tap to set…')}
+            </button>
+            <div class="cv2-quarter-range">${escapeHtml(activeQ.label)}</div>
           </div>
+          <button type="button" class="cv2-portrait-btn" onclick="openCompassAvatarModal()" title="Tap to switch cartoon portrait" aria-label="Change cartoon portrait">
+            ${getCompassAvatarSvg(avatarPreset, 104, 104)}
+          </button>
         </div>
-        ${focusHtml}
+
+        <div class="cv2-quarter-pills">
+          ${quarterOrder.map(qk => {
+            const q = cv.quarters[qk];
+            const isActive = qk === compassActiveQuarterId;
+            return `<button type="button" class="cv2-q-pill ${isActive ? 'is-active' : ''}" onclick="selectCompassQuarter('${qk}')">${escapeHtml(q.label)}</button>`;
+          }).join('')}
+        </div>
       </section>
 
-      <!-- 2. Maintain Section (Grouped by Category with Smaller Widgets) -->
-      <section class="compass-sec" aria-label="Maintain">
-        <div class="compass-sec-head">
-          <h2>Maintain</h2>
-          <span class="sec-counter">${nowMaintain.length} steady across ${sortedMaintainCats.length} domains</span>
-        </div>
-        ${nowMaintain.length === 0 ? `
-          <div class="compass-maintain-empty">No steady items currently in Maintain.</div>
-        ` : `
-          <div class="compass-maintain-cat-grid">
-            ${sortedMaintainCats.map(catKey => {
-              const items = maintainByCat[catKey] || [];
-              const meta = catMetaConfig[catKey] || { label: catKey, icon: 'bookmark', dot: '#8B5CF6' };
-              return `
-                <div class="compass-maintain-cat-card">
-                  <div class="compass-maintain-cat-header">
-                    <div class="compass-maintain-cat-title-wrap">
-                      <i data-lucide="${meta.icon}" class="compass-maintain-cat-icon" style="width:13px;height:13px;color:${meta.dot};"></i>
-                      <span class="compass-maintain-cat-name">${escapeHtml(meta.label)}</span>
-                    </div>
-                    <span class="compass-maintain-cat-count">${items.length}</span>
-                  </div>
-                  <div class="compass-maintain-chips-grid">
-                    ${items.map(camp => `
-                      <div class="compass-maintain-chip" onclick="promptEditCampaignTitle('${camp.id}', '${escapeHtml(camp.title || '')}')" title="Tap to edit title">
-                        <span class="compass-chip-dot" style="background:${meta.dot}"></span>
-                        <span class="compass-chip-title">${escapeHtml(camp.title || 'Maintain item')}</span>
-                      </div>
-                    `).join('')}
-                  </div>
-                </div>
-              `;
-            }).join('')}
+      <!-- 2. Midnight Slate Focus Card + 4-Step Tracker -->
+      <section class="cv2-focus-card" aria-label="Quarter Focus">
+        <div class="cv2-focus-head">
+          <div style="min-width:0;flex:1;">
+            <div class="cv2-focus-kicker">Focus</div>
+            <button type="button" class="cv2-focus-title-btn" onclick="promptEditCompassQuarterField('focus')" title="Tap to edit Focus">
+              ${escapeHtml(activeQ.focus || 'Tap to set focus…')}
+            </button>
+            <button type="button" class="cv2-focus-sub-btn" onclick="promptEditCompassQuarterField('focusSub')" title="Tap to edit Focus plan">
+              ${escapeHtml(activeQ.focusSub || 'Tap to add formula or plan')}
+            </button>
           </div>
-        `}
+          <span class="cv2-focus-counter">${doneSteps} of ${steps.length}</span>
+        </div>
+
+        <div class="cv2-steps-grid">
+          ${steps.map((step, idx) => {
+            const isDone = Boolean(step && step.done);
+            const isCurrent = !isDone && idx === firstUndoneIdx;
+            return `
+              <button type="button" class="cv2-step-btn ${isDone ? 'is-done' : (isCurrent ? 'is-current' : '')}" onclick="toggleCompassFocusStep(${idx})" title="Tap to mark complete">
+                <span class="cv2-step-circle">${isDone ? '✓' : (idx + 1)}</span>
+                <span class="cv2-step-label">${escapeHtml((step && step.label) || ('Step ' + (idx + 1)))}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <button type="button" class="cv2-steps-edit-link" onclick="promptEditCompassFocusSteps()">Edit steps</button>
       </section>
 
-      <!-- 3. Later Section (Transparent Rows, No White Background) -->
-      <section class="compass-sec" aria-label="Later">
-        <div class="compass-sec-head">
-          <h2>Later</h2>
-          <span class="sec-counter">${(campaignsData.later || []).length} on deck</span>
+      <!-- 3. Personal Challenges Card -->
+      <section class="cv2-card" aria-label="Personal Challenges">
+        <div class="cv2-card-head">
+          <span class="cv2-section-label">Challenge</span>
+          <button type="button" class="cv2-add-btn" onclick="toggleCompassChallengeForm()">
+            ${compassChallengeFormOpen ? 'Close' : '+ Add'}
+          </button>
         </div>
-        <div class="compass-later-list">
-          ${(campaignsData.later || []).map(camp => `
-            <div class="compass-later-row" onclick="promptEditCampaignTitle('${camp.id}', '${escapeHtml(camp.title || '')}')" title="Tap to edit title">
-              <span class="compass-later-title">${escapeHtml(camp.title || 'Later item')}</span>
-              <span class="compass-later-tag">${escapeHtml(getCampaignDomainName(camp))}</span>
+
+        <form id="cv2-ch-form" class="cv2-ch-form ${compassChallengeFormOpen ? '' : 'is-hidden'}" onsubmit="submitCompassChallenge(event)">
+          <input id="cv2-ch-title" type="text" class="cv2-input" required placeholder="Challenge (e.g. 12k steps a day)" />
+          <div class="cv2-ch-row">
+            <span style="font-size:12px;color:var(--cv2-muted);font-weight:600;">Pillar tag</span>
+            <div style="display:flex;gap:6px;">
+              ${['F', 'G', 'S'].map(t => `
+                <button type="button" class="cv2-tag-btn ${compassChallengeDraftTag === t ? 'is-selected' : ''}" onclick="setCompassChallengeTag('${t}')">${t}</button>
+              `).join('')}
             </div>
+          </div>
+          <div class="cv2-ch-dates">
+            <div>
+              <label class="cv2-ch-field-label" for="cv2-ch-start">Start</label>
+              <input id="cv2-ch-start" type="date" class="cv2-input" value="${todayIso}" required onchange="syncCompassChallengeEndDate()" />
+            </div>
+            <div>
+              <label class="cv2-ch-field-label" for="cv2-ch-end">End</label>
+              <input id="cv2-ch-end" type="date" class="cv2-input" value="${formatDateIso(new Date(todayDate.getTime() + (compassChallengeDraftDuration - 1) * 86400000))}" required />
+            </div>
+          </div>
+          <div class="cv2-ch-row">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="cv2-dur-btn" onclick="applyCompassChallengeDuration(7)">1 week</button>
+              <button type="button" class="cv2-dur-btn" onclick="applyCompassChallengeDuration(14)">2 weeks</button>
+              <button type="button" class="cv2-dur-btn" onclick="applyCompassChallengeDuration(30)">1 month</button>
+            </div>
+            <button type="submit" class="cv2-save-btn">Save</button>
+          </div>
+        </form>
+
+        <div class="cv2-ch-list">
+          ${cv.challenges.length > 0
+            ? cv.challenges.map(renderChallengeItem).join('')
+            : `<div style="font-size:13px;color:var(--cv2-muted);">No active challenges yet — tap + Add to start one.</div>`}
+        </div>
+      </section>
+
+      <!-- 4. Mantras Strip -->
+      <section class="cv2-card" aria-label="Mantras">
+        <div class="cv2-card-head" style="margin-bottom:10px;">
+          <span class="cv2-section-label">Mantras</span>
+          <span style="font-size:11.5px;color:var(--cv2-muted);font-weight:600;">${cv.mantras.length} anchors</span>
+        </div>
+        <div class="cv2-mantras-wrap">
+          ${cv.mantras.map((m, idx) => `
+            <span class="cv2-mantra-chip" onclick="promptEditCompassMantra(${idx})" style="cursor:pointer;" title="Tap to edit mantra">${escapeHtml(m)}</span>
           `).join('')}
         </div>
       </section>
+
+      <!-- 5. Fuel · Glow · Spark Pillar Cards -->
+      ${pillarsHtml}
 
     </div>
   `;
@@ -903,6 +989,251 @@ function renderCoverHubPage() {
   }
 }
 window.renderCoverHubPage = renderCoverHubPage;
+
+function selectCompassQuarter(qId) {
+  compassActiveQuarterId = qId;
+  renderCoverHubPage();
+}
+window.selectCompassQuarter = selectCompassQuarter;
+
+function promptEditCompassHeadline() {
+  const cv = storage.getCompassV2();
+  const next = prompt('Edit Compass headline:', cv.headline || '');
+  if (next !== null && next.trim()) {
+    cv.headline = next.trim();
+    storage.saveCompassV2(cv);
+    renderCoverHubPage();
+  }
+}
+window.promptEditCompassHeadline = promptEditCompassHeadline;
+
+function promptEditCompassQuarterField(field) {
+  const cv = storage.getCompassV2();
+  const q = cv.quarters[compassActiveQuarterId];
+  if (!q) return;
+  const labels = { word: 'One Word', focus: 'One Focus', focusSub: 'Focus Subtitle / Plan' };
+  const next = prompt(`Edit ${labels[field] || field} (${q.label}):`, q[field] || '');
+  if (next !== null) {
+    q[field] = next.trim();
+    storage.saveCompassV2(cv);
+    renderCoverHubPage();
+  }
+}
+window.promptEditCompassQuarterField = promptEditCompassQuarterField;
+
+function toggleCompassFocusStep(idx) {
+  const cv = storage.getCompassV2();
+  const q = cv.quarters[compassActiveQuarterId];
+  if (!q || !Array.isArray(q.steps) || !q.steps[idx]) return;
+  q.steps[idx].done = !q.steps[idx].done;
+  storage.saveCompassV2(cv);
+  renderCoverHubPage();
+}
+window.toggleCompassFocusStep = toggleCompassFocusStep;
+
+function promptEditCompassFocusSteps() {
+  const cv = storage.getCompassV2();
+  const q = cv.quarters[compassActiveQuarterId];
+  if (!q) return;
+  const current = (q.steps || []).map(s => s.label).join(', ');
+  const next = prompt(`Edit the 4 steps for ${q.label} (comma-separated):`, current);
+  if (next !== null && next.trim()) {
+    const parts = next.split(',').map(s => s.trim()).filter(Boolean).slice(0, 4);
+    while (parts.length < 4) parts.push(`Step ${parts.length + 1}`);
+    q.steps = parts.map((label, i) => ({
+      label,
+      done: Boolean(q.steps && q.steps[i] && q.steps[i].done)
+    }));
+    storage.saveCompassV2(cv);
+    renderCoverHubPage();
+  }
+}
+window.promptEditCompassFocusSteps = promptEditCompassFocusSteps;
+
+function promptEditCompassMantra(idx) {
+  const cv = storage.getCompassV2();
+  if (!cv.mantras || cv.mantras[idx] === undefined) return;
+  const next = prompt('Edit mantra:', cv.mantras[idx]);
+  if (next !== null && next.trim()) {
+    cv.mantras[idx] = next.trim();
+    storage.saveCompassV2(cv);
+    renderCoverHubPage();
+  }
+}
+window.promptEditCompassMantra = promptEditCompassMantra;
+
+function toggleCompassChallengeForm() {
+  compassChallengeFormOpen = !compassChallengeFormOpen;
+  renderCoverHubPage();
+}
+window.toggleCompassChallengeForm = toggleCompassChallengeForm;
+
+function setCompassChallengeTag(tag) {
+  compassChallengeDraftTag = tag;
+  document.querySelectorAll('#cv2-ch-form .cv2-tag-btn').forEach(btn => {
+    btn.classList.toggle('is-selected', btn.textContent.trim() === tag);
+  });
+}
+window.setCompassChallengeTag = setCompassChallengeTag;
+
+function applyCompassChallengeDuration(days) {
+  compassChallengeDraftDuration = days;
+  const startEl = document.getElementById('cv2-ch-start');
+  const endEl = document.getElementById('cv2-ch-end');
+  if (!startEl || !endEl) return;
+  const base = startEl.value ? parseDateIso(startEl.value) : new Date();
+  const end = new Date(base.getTime());
+  end.setDate(end.getDate() + days - 1);
+  endEl.value = formatDateIso(end);
+}
+window.applyCompassChallengeDuration = applyCompassChallengeDuration;
+
+function syncCompassChallengeEndDate() {
+  if (compassChallengeDraftDuration) {
+    applyCompassChallengeDuration(compassChallengeDraftDuration);
+  }
+}
+window.syncCompassChallengeEndDate = syncCompassChallengeEndDate;
+
+function submitCompassChallenge(event) {
+  event.preventDefault();
+  const titleEl = document.getElementById('cv2-ch-title');
+  const startEl = document.getElementById('cv2-ch-start');
+  const endEl = document.getElementById('cv2-ch-end');
+  const title = titleEl ? titleEl.value.trim() : '';
+  const start = startEl ? startEl.value : '';
+  const end = endEl ? endEl.value : '';
+  if (!title || !start || !end) return;
+
+  const cv = storage.getCompassV2();
+  cv.challenges.unshift({
+    id: 'ch-' + Date.now(),
+    title,
+    tag: compassChallengeDraftTag,
+    start,
+    end
+  });
+  storage.saveCompassV2(cv);
+  compassChallengeFormOpen = false;
+  renderCoverHubPage();
+  if (typeof showToast === 'function') showToast('✓ Challenge added');
+}
+window.submitCompassChallenge = submitCompassChallenge;
+
+function deleteCompassChallenge(chId) {
+  const cv = storage.getCompassV2();
+  cv.challenges = cv.challenges.filter(c => c.id !== chId);
+  storage.saveCompassV2(cv);
+  renderCoverHubPage();
+}
+window.deleteCompassChallenge = deleteCompassChallenge;
+
+function promptAddCompassPill(pillarKey) {
+  const names = { fuel: 'Fuel', glow: 'Glow', spark: 'Spark' };
+  const title = prompt(`Add item to ${names[pillarKey] || pillarKey}:`);
+  if (!title || !title.trim()) return;
+  const cv = storage.getCompassV2();
+  if (!Array.isArray(cv.pillars[pillarKey])) cv.pillars[pillarKey] = [];
+  cv.pillars[pillarKey].push({
+    id: 'p-' + Date.now(),
+    title: title.trim(),
+    status: 'not_started'
+  });
+  storage.saveCompassV2(cv);
+  renderCoverHubPage();
+}
+window.promptAddCompassPill = promptAddCompassPill;
+
+function openCompassPillModal(pillarKey, itemId) {
+  const cv = storage.getCompassV2();
+  const list = cv.pillars[pillarKey] || [];
+  const item = list.find(i => i.id === itemId);
+  if (!item) return;
+
+  let modal = document.getElementById('modal-compass-pill');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'modal-overlay';
+    modal.id = 'modal-compass-pill';
+    modal.setAttribute('onclick', 'if(event.target === this) closeAllModals()');
+    document.body.appendChild(modal);
+  }
+
+  const statuses = [
+    { key: 'focus', label: 'In Focus' },
+    { key: 'maintain', label: 'Maintain' },
+    { key: 'not_started', label: 'Not Started' },
+    { key: 'parked', label: 'Parked' }
+  ];
+
+  modal.innerHTML = `
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-header">
+        <h3>${escapeHtml(item.title)}</h3>
+        <button class="icon-btn" onclick="closeAllModals()" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <label class="form-label">Status</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
+            ${statuses.map(st => `
+              <button type="button"
+                onclick="updateCompassPillStatus('${pillarKey}', '${itemId}', '${st.key}')"
+                class="btn ${item.status === st.key ? 'btn-primary' : 'btn-secondary'}"
+                style="justify-content:center;">
+                ${st.label}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border-light);">
+          <button type="button" class="btn btn-secondary" style="color:var(--danger);" onclick="deleteCompassPill('${pillarKey}', '${itemId}')">Delete</button>
+          <button type="button" class="btn btn-secondary" onclick="renameCompassPill('${pillarKey}', '${itemId}')">Rename</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  if (window.lucide) lucide.createIcons();
+  if (typeof openModal === 'function') openModal('modal-compass-pill');
+  else modal.classList.add('active');
+}
+window.openCompassPillModal = openCompassPillModal;
+
+function updateCompassPillStatus(pillarKey, itemId, nextStatus) {
+  const cv = storage.getCompassV2();
+  const item = (cv.pillars[pillarKey] || []).find(i => i.id === itemId);
+  if (item) {
+    item.status = nextStatus;
+    storage.saveCompassV2(cv);
+  }
+  if (typeof closeAllModals === 'function') closeAllModals();
+  renderCoverHubPage();
+}
+window.updateCompassPillStatus = updateCompassPillStatus;
+
+function renameCompassPill(pillarKey, itemId) {
+  const cv = storage.getCompassV2();
+  const item = (cv.pillars[pillarKey] || []).find(i => i.id === itemId);
+  if (!item) return;
+  const next = prompt('Rename item:', item.title);
+  if (next !== null && next.trim()) {
+    item.title = next.trim();
+    storage.saveCompassV2(cv);
+  }
+  if (typeof closeAllModals === 'function') closeAllModals();
+  renderCoverHubPage();
+}
+window.renameCompassPill = renameCompassPill;
+
+function deleteCompassPill(pillarKey, itemId) {
+  const cv = storage.getCompassV2();
+  cv.pillars[pillarKey] = (cv.pillars[pillarKey] || []).filter(i => i.id !== itemId);
+  storage.saveCompassV2(cv);
+  if (typeof closeAllModals === 'function') closeAllModals();
+  renderCoverHubPage();
+}
+window.deleteCompassPill = deleteCompassPill;
 
 function promptEditSeasonFocus() {
   const current = (typeof localStorage !== 'undefined' && localStorage.getItem('BOL_COVER_SEASON_FOCUS')) || '';
@@ -931,8 +1262,14 @@ function openCompassAvatarModal() {
     document.body.appendChild(modal);
   }
 
-  const currentPreset = (typeof localStorage !== 'undefined' && localStorage.getItem('BOL_COMPASS_AVATAR_PRESET')) || 'ghibli-anime';
+  const currentPreset = getActiveCompassAvatarPreset();
   const options = [
+    {
+      id: 'img-renewed',
+      title: 'Renewed (Custom Portrait)',
+      badge: 'Active · Quarter Focus Word',
+      desc: 'Hand-drawn watercolor portrait in a structured lavender blazer with misty eucalyptus morning light.'
+    },
     {
       id: 'ghibli-anime',
       title: 'Studio Ghibli / Lofi Anime',

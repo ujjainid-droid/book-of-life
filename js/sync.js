@@ -1122,6 +1122,10 @@ class SyncManager {
       todayParkingLot: mergedParking,
       kitchenData: mergedKitchen,
       kitchenUpdatedAt: mergedKitchenUpdatedAt,
+      compassV2: (Number(incoming.compassV2UpdatedAt) || 0) > (Number(storage.data.compassV2UpdatedAt) || 0) && incoming.compassV2
+        ? incoming.compassV2
+        : (storage.data.compassV2 || incoming.compassV2 || null),
+      compassV2UpdatedAt: Math.max(Number(storage.data.compassV2UpdatedAt) || 0, Number(incoming.compassV2UpdatedAt) || 0),
       finance: mergedFinance,
       coverTopMind: mergedTopMind,
       coverTopicAudits: mergedTopicAudits,
@@ -1186,6 +1190,12 @@ class SyncManager {
         localStorage.setItem('BOL_KITCHEN_DATA_V2', JSON.stringify({
           kitchenData: storage.data.kitchenData,
           kitchenUpdatedAt: storage.data.kitchenUpdatedAt || 0
+        }));
+      }
+      if (storage.data.compassV2) {
+        localStorage.setItem('BOL_COMPASS_V2', JSON.stringify({
+          compassV2: storage.data.compassV2,
+          compassV2UpdatedAt: storage.data.compassV2UpdatedAt || 0
         }));
       }
       if (storage.data.todayMinimumDays) {

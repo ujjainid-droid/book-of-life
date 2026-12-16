@@ -5780,6 +5780,148 @@ class StorageManager {
     this.saveData();
   }
 
+  getDefaultCompassV2() {
+    return {
+      headline: 'I want to look Freaking Amazing!',
+      mantras: [
+        'Make a plan',
+        'Put in the work',
+        'Follow the plan, not the mood',
+        'All or something',
+        'Miss once, never twice',
+        'Consistency over intensity'
+      ],
+      quarters: {
+        q1: {
+          id: 'q1',
+          label: 'Feb – Apr',
+          word: '',
+          focus: '',
+          focusSub: '',
+          steps: [
+            { label: 'Step 1', done: false },
+            { label: 'Step 2', done: false },
+            { label: 'Step 3', done: false },
+            { label: 'Step 4', done: false }
+          ]
+        },
+        q2: {
+          id: 'q2',
+          label: 'May – Jul',
+          word: '',
+          focus: '',
+          focusSub: '',
+          steps: [
+            { label: 'Step 1', done: false },
+            { label: 'Step 2', done: false },
+            { label: 'Step 3', done: false },
+            { label: 'Step 4', done: false }
+          ]
+        },
+        q3: {
+          id: 'q3',
+          label: 'Aug – Oct',
+          word: '',
+          focus: '',
+          focusSub: '',
+          steps: [
+            { label: 'Step 1', done: false },
+            { label: 'Step 2', done: false },
+            { label: 'Step 3', done: false },
+            { label: 'Step 4', done: false }
+          ]
+        },
+        q4: {
+          id: 'q4',
+          label: 'Nov – Jan',
+          word: 'Renewed',
+          focus: 'Outfit',
+          focusSub: 'Weather + mood formula',
+          steps: [
+            { label: 'Formula', done: false },
+            { label: 'Closet', done: false },
+            { label: 'Gaps', done: false },
+            { label: 'Buy', done: false }
+          ]
+        }
+      },
+      challenges: [
+        { id: 'ch-default-1', title: '12k steps a day', tag: 'F', start: '2026-12-11', end: '2026-12-24' }
+      ],
+      pillars: {
+        fuel: [
+          { id: 'p-move', title: 'Move', status: 'maintain' },
+          { id: 'p-water', title: 'Water', status: 'maintain' },
+          { id: 'p-eatwell', title: 'Eat well', status: 'not_started' },
+          { id: 'p-exercise', title: 'Exercise', status: 'not_started' },
+          { id: 'p-sleep', title: 'Sleep', status: 'not_started' }
+        ],
+        glow: [
+          { id: 'p-outfit', title: 'Outfit', status: 'focus' },
+          { id: 'p-skin', title: 'Skin', status: 'maintain' },
+          { id: 'p-hair', title: 'Hair', status: 'maintain' },
+          { id: 'p-undereye', title: 'Under eye bags', status: 'maintain' },
+          { id: 'p-makeup', title: 'Makeup', status: 'maintain' },
+          { id: 'p-shoes', title: 'Shoes', status: 'not_started' },
+          { id: 'p-jewelry', title: 'Jewelry', status: 'not_started' }
+        ],
+        spark: [
+          { id: 'p-hobbies', title: 'Hobbies', status: 'not_started' },
+          { id: 'p-kindness', title: 'Kindness', status: 'not_started' },
+          { id: 'p-volunteering', title: 'Volunteering', status: 'not_started' },
+          { id: 'p-friends', title: 'Friends', status: 'not_started' },
+          { id: 'p-passion', title: 'Passion + community', status: 'parked' }
+        ]
+      }
+    };
+  }
+
+  getCompassV2() {
+    if (!this.data.compassV2 || typeof this.data.compassV2 !== 'object') {
+      try {
+        const backup = localStorage.getItem('BOL_COMPASS_V2');
+        if (backup) {
+          const parsed = JSON.parse(backup);
+          if (parsed && parsed.compassV2 && typeof parsed.compassV2 === 'object') {
+            this.data.compassV2 = parsed.compassV2;
+            this.data.compassV2UpdatedAt = Number(parsed.compassV2UpdatedAt) || Date.now();
+          }
+        }
+      } catch (e) {}
+    }
+    if (!this.data.compassV2 || typeof this.data.compassV2 !== 'object') {
+      this.data.compassV2 = this.getDefaultCompassV2();
+      this.data.compassV2UpdatedAt = Date.now();
+      this.saveData();
+    }
+    const def = this.getDefaultCompassV2();
+    const cv = this.data.compassV2;
+    if (!cv.quarters || typeof cv.quarters !== 'object') cv.quarters = def.quarters;
+    ['q1', 'q2', 'q3', 'q4'].forEach(qk => {
+      if (!cv.quarters[qk]) cv.quarters[qk] = JSON.parse(JSON.stringify(def.quarters[qk]));
+      if (!Array.isArray(cv.quarters[qk].steps)) cv.quarters[qk].steps = JSON.parse(JSON.stringify(def.quarters[qk].steps));
+    });
+    if (!Array.isArray(cv.mantras)) cv.mantras = def.mantras;
+    if (!Array.isArray(cv.challenges)) cv.challenges = def.challenges;
+    if (!cv.pillars || typeof cv.pillars !== 'object') cv.pillars = def.pillars;
+    ['fuel', 'glow', 'spark'].forEach(pk => {
+      if (!Array.isArray(cv.pillars[pk])) cv.pillars[pk] = JSON.parse(JSON.stringify(def.pillars[pk]));
+    });
+    return cv;
+  }
+
+  saveCompassV2(compassV2) {
+    this.data.compassV2 = compassV2;
+    this.data.compassV2UpdatedAt = Date.now();
+    try {
+      localStorage.setItem('BOL_COMPASS_V2', JSON.stringify({
+        compassV2: this.data.compassV2,
+        compassV2UpdatedAt: this.data.compassV2UpdatedAt
+      }));
+    } catch (e) {}
+    this.saveData();
+  }
+
   resetToDefaults() {
     this.data = this.getDefaultState();
     this.saveData();
