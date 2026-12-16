@@ -352,7 +352,7 @@ function switchAppView(viewName, subViewName) {
     }
   };
   const isBudgetActive = currentView === 'finance' && (subViewName === 'budget' || (typeof activeFinanceSubTab !== 'undefined' && activeFinanceSubTab === 'budget'));
-  const isMoreActive = (currentView === 'finance' || currentView === 'hobby');
+  const isMoreActive = (currentView === 'zlog');
 
   updateNavBtn(todayBtn, currentView === 'sanctuary');
   updateNavBtn(coverBtn, currentView === 'cover');

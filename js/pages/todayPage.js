@@ -1075,7 +1075,7 @@ function updatePrimaryNavTodayState() {
     zhubBtn.classList.toggle('on', cur === 'zlog');
   }
   if (moreBtn) {
-    const isMoreActive = (cur === 'finance' || cur === 'hobby');
+    const isMoreActive = (cur === 'zlog');
     moreBtn.classList.toggle('active', isMoreActive);
     moreBtn.classList.toggle('on', isMoreActive);
   }
