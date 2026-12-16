@@ -55,13 +55,9 @@ function applyAppModeUI() {
       if (navCapsule.classList.contains('family-mode-nav')) {
         navCapsule.classList.remove('family-mode-nav');
         navCapsule.innerHTML = `
-          <a href="#today" id="nav-btn-today" class="aurora-nav-link on active" onclick="event.preventDefault(); switchAppView('sanctuary')" aria-current="page" title="Today: Daily Habits, Momentum & Reflections">Today</a>
-          <a href="#compass" id="nav-btn-cover" class="aurora-nav-link" onclick="event.preventDefault(); switchAppView('cover')" title="Compass: System Architecture, Life Focus & Long-term Index">Compass</a>
-          <a href="#hobby" id="nav-btn-hobby" class="aurora-nav-link" onclick="event.preventDefault(); switchAppView('hobby')" title="Hobby: Tasting Menu & Somatic Exploration">Hobby</a>
+          <a href="#compass" id="nav-btn-cover" class="aurora-nav-link on active" onclick="event.preventDefault(); switchAppView('cover')" aria-current="page" title="Compass: Fuel, Glow, Spark & Quarterly Focus">Compass</a>
           <a href="#zhub" id="nav-btn-zhub" class="aurora-nav-link" onclick="event.preventDefault(); switchAppView('zlog')" title="Z Hub: Care, Meds, Behavior & Insights">Z Hub</a>
-          <a href="#finance" id="nav-btn-finance" class="aurora-nav-link" onclick="event.preventDefault(); switchAppView('finance', 'burn')" title="Money: Burn, Subscriptions & Reimbursements">
-            <span>Money</span>
-          </a>
+          <button type="button" id="nav-btn-more" class="aurora-nav-link" onclick="toggleMoreNavSheet()" title="More: Money, Hobby, Settings">More</button>
         `;
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
           window.lucide.createIcons();
@@ -126,7 +122,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (!rawHash) {
-      const saved = localStorage.getItem('BOL_ACTIVE_VIEW') || 'sanctuary';
+      let saved = localStorage.getItem('BOL_ACTIVE_VIEW') || 'cover';
+      if (saved === 'sanctuary' || saved === 'today' || saved === 'kitchen') {
+        saved = 'cover';
+      }
       let sub = null;
       if (saved === 'finance' || saved === 'claims') {
         sub = localStorage.getItem('BOL_FINANCE_ACTIVE_SUBTAB') || 'burn';
