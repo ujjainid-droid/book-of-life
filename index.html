@@ -23,19 +23,19 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <!-- Modular Stylesheets with Cache Buster -->
-  <link rel="stylesheet" href="css/nordic-theme.css?v=9.9.105">
-  <link rel="stylesheet" href="css/layout.css?v=9.9.105">
-  <link rel="stylesheet" href="css/cover.css?v=9.9.105">
-  <link rel="stylesheet" href="css/today-simplified.css?v=9.9.105">
-  <link rel="stylesheet" href="css/habits.css?v=9.9.105">
-  <link rel="stylesheet" href="css/tasks.css?v=9.9.105">
-  <link rel="stylesheet" href="css/settings.css?v=9.9.105">
-  <link rel="stylesheet" href="css/claims.css?v=9.9.105">
-  <link rel="stylesheet" href="css/zlog.css?v=9.9.105">
-  <link rel="stylesheet" href="css/podcastAgent.css?v=9.9.105">
-  <link rel="stylesheet" href="css/finance.css?v=9.9.105">
-  <link rel="stylesheet" href="css/hobby.css?v=9.9.105">
-  <link rel="stylesheet" href="css/kitchen.css?v=9.9.105">
+  <link rel="stylesheet" href="css/nordic-theme.css?v=9.9.106">
+  <link rel="stylesheet" href="css/layout.css?v=9.9.106">
+  <link rel="stylesheet" href="css/cover.css?v=9.9.106">
+  <link rel="stylesheet" href="css/today-simplified.css?v=9.9.106">
+  <link rel="stylesheet" href="css/habits.css?v=9.9.106">
+  <link rel="stylesheet" href="css/tasks.css?v=9.9.106">
+  <link rel="stylesheet" href="css/settings.css?v=9.9.106">
+  <link rel="stylesheet" href="css/claims.css?v=9.9.106">
+  <link rel="stylesheet" href="css/zlog.css?v=9.9.106">
+  <link rel="stylesheet" href="css/podcastAgent.css?v=9.9.106">
+  <link rel="stylesheet" href="css/finance.css?v=9.9.106">
+  <link rel="stylesheet" href="css/hobby.css?v=9.9.106">
+  <link rel="stylesheet" href="css/kitchen.css?v=9.9.106">
 </head>
 <body>
 
@@ -63,8 +63,7 @@
     <nav class="aurora-primary-nav" aria-label="Primary">
       <div class="aurora-nav-pill" id="main-nav-capsule">
         <a href="#compass" id="nav-btn-cover" class="aurora-nav-link on active" onclick="event.preventDefault(); switchAppView('cover')" aria-current="page" title="Compass: Fuel, Glow, Spark &amp; Quarterly Focus">Compass</a>
-        <a href="#zhub" id="nav-btn-zhub" class="aurora-nav-link" onclick="event.preventDefault(); switchAppView('zlog')" title="Z Hub: Care, Meds, Behavior &amp; Insights">Z Hub</a>
-        <button type="button" id="nav-btn-more" class="aurora-nav-link" onclick="toggleMoreNavSheet()" title="More: Money, Hobby, Settings">More</button>
+        <button type="button" id="nav-btn-more" class="aurora-nav-link" onclick="toggleMoreNavSheet()" title="More: Money, Hobby, Settings, Archived">More</button>
       </div>
     </nav>
 
@@ -831,6 +830,15 @@
         <span class="margo-more-icon">🌓</span>
         <span>Switch Theme</span>
       </button>
+
+      <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--margo-muted, #6B6785); padding: 10px 6px 2px; border-top: 1px solid var(--border-light, rgba(124,58,237,0.12)); margin-top: 4px;">
+        Archived
+      </div>
+
+      <a href="#zhub" class="margo-more-item" style="opacity: 0.8;" onclick="event.preventDefault(); closeMoreNavSheet(); switchAppView('zlog');">
+        <span class="margo-more-icon">📦</span>
+        <span>Z Hub</span>
+      </a>
     </div>
   </div>
 
@@ -838,22 +846,22 @@
   <div class="toast-container" id="toast-container"></div>
 
   <!-- Application Scripts with Cache Buster -->
-  <script src="js/margoData.js?v=9.9.105"></script>
-  <script src="js/zlogData.js?v=9.9.105"></script>
-  <script src="js/financeData.js?v=9.9.105"></script>
-  <script src="js/podcastData.js?v=9.9.105"></script>
-  <script src="js/pdfStore.js?v=9.9.105"></script>
-  <script src="js/storage.js?v=9.9.105"></script>
-  <script src="js/sync.js?v=9.9.105"></script>
-  <script src="js/pages/coverPage.js?v=9.9.105"></script>
-  <script src="js/pages/todayPage.js?v=9.9.105"></script>
-  <script src="js/pages/coverHubPage.js?v=9.9.105"></script>
-  <script src="js/pages/claimsPage.js?v=9.9.105"></script>
-  <script src="js/pages/zlogPage.js?v=9.9.105"></script>
-  <script src="js/pages/financePage.js?v=9.9.105"></script>
-  <script src="js/pages/hobbyPage.js?v=9.9.105"></script>
-  <script src="js/pages/kitchenPage.js?v=9.9.105"></script>
-  <script src="js/podcastAgent.js?v=9.9.105"></script>
-  <script src="js/app.js?v=9.9.105"></script>
+  <script src="js/margoData.js?v=9.9.106"></script>
+  <script src="js/zlogData.js?v=9.9.106"></script>
+  <script src="js/financeData.js?v=9.9.106"></script>
+  <script src="js/podcastData.js?v=9.9.106"></script>
+  <script src="js/pdfStore.js?v=9.9.106"></script>
+  <script src="js/storage.js?v=9.9.106"></script>
+  <script src="js/sync.js?v=9.9.106"></script>
+  <script src="js/pages/coverPage.js?v=9.9.106"></script>
+  <script src="js/pages/todayPage.js?v=9.9.106"></script>
+  <script src="js/pages/coverHubPage.js?v=9.9.106"></script>
+  <script src="js/pages/claimsPage.js?v=9.9.106"></script>
+  <script src="js/pages/zlogPage.js?v=9.9.106"></script>
+  <script src="js/pages/financePage.js?v=9.9.106"></script>
+  <script src="js/pages/hobbyPage.js?v=9.9.106"></script>
+  <script src="js/pages/kitchenPage.js?v=9.9.106"></script>
+  <script src="js/podcastAgent.js?v=9.9.106"></script>
+  <script src="js/app.js?v=9.9.106"></script>
 </body>
 </html>

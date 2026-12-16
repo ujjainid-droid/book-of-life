@@ -56,8 +56,7 @@ function applyAppModeUI() {
         navCapsule.classList.remove('family-mode-nav');
         navCapsule.innerHTML = `
           <a href="#compass" id="nav-btn-cover" class="aurora-nav-link on active" onclick="event.preventDefault(); switchAppView('cover')" aria-current="page" title="Compass: Fuel, Glow, Spark & Quarterly Focus">Compass</a>
-          <a href="#zhub" id="nav-btn-zhub" class="aurora-nav-link" onclick="event.preventDefault(); switchAppView('zlog')" title="Z Hub: Care, Meds, Behavior & Insights">Z Hub</a>
-          <button type="button" id="nav-btn-more" class="aurora-nav-link" onclick="toggleMoreNavSheet()" title="More: Money, Hobby, Settings">More</button>
+          <button type="button" id="nav-btn-more" class="aurora-nav-link" onclick="toggleMoreNavSheet()" title="More: Money, Hobby, Settings, Archived">More</button>
         `;
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
           window.lucide.createIcons();
@@ -123,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!rawHash) {
       let saved = localStorage.getItem('BOL_ACTIVE_VIEW') || 'cover';
-      if (saved === 'sanctuary' || saved === 'today' || saved === 'kitchen') {
+      if (saved === 'sanctuary' || saved === 'today' || saved === 'kitchen' || saved === 'zlog' || saved === 'zhub') {
         saved = 'cover';
       }
       let sub = null;
