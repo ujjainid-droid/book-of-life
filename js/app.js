@@ -56,7 +56,9 @@ function applyAppModeUI() {
         navCapsule.classList.remove('family-mode-nav');
         navCapsule.innerHTML = `
           <a href="#compass" id="nav-btn-cover" class="aurora-nav-link on active" onclick="event.preventDefault(); switchAppView('cover')" aria-current="page" title="Compass: Fuel, Glow, Spark & Quarterly Focus">Compass</a>
-          <button type="button" id="nav-btn-more" class="aurora-nav-link" onclick="toggleMoreNavSheet()" title="More: Money, Hobby, Settings, Archived">More</button>
+          <a href="#finance" id="nav-btn-finance" class="aurora-nav-link" onclick="event.preventDefault(); switchAppView('finance', 'burn')" title="Money: Burn, Budget & Reimbursements">Money</a>
+          <a href="#hobby" id="nav-btn-hobby" class="aurora-nav-link" onclick="event.preventDefault(); switchAppView('hobby')" title="Hobbies: Exploration & Creative Spark">Hobbies</a>
+          <button type="button" id="nav-btn-more" class="aurora-nav-link" onclick="toggleMoreNavSheet()" title="More: Settings, Theme & Archived">More</button>
         `;
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
           window.lucide.createIcons();

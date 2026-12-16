@@ -732,11 +732,13 @@ function renderCoverHubPage() {
   const todayTab = document.getElementById('nav-btn-today');
   const zhubTab = document.getElementById('nav-btn-zhub');
   const financeTab = document.getElementById('nav-btn-finance');
+  const hobbyTab = document.getElementById('nav-btn-hobby');
 
   if (coverTab) { coverTab.classList.add('active', 'on'); coverTab.setAttribute('aria-current', 'page'); }
   if (todayTab) { todayTab.classList.remove('active', 'on'); todayTab.removeAttribute('aria-current'); }
   if (zhubTab) { zhubTab.classList.remove('active', 'on'); zhubTab.removeAttribute('aria-current'); }
   if (financeTab) { financeTab.classList.remove('active', 'on'); financeTab.removeAttribute('aria-current'); }
+  if (hobbyTab) { hobbyTab.classList.remove('active', 'on'); hobbyTab.removeAttribute('aria-current'); }
 
   const container = document.getElementById('daily-sheet-container');
   if (!container) return;
