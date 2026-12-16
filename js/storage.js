@@ -5867,8 +5867,7 @@ class StorageManager {
           { id: 'p-hobbies', title: 'Hobbies', status: 'not_started' },
           { id: 'p-kindness', title: 'Kindness', status: 'not_started' },
           { id: 'p-volunteering', title: 'Volunteering', status: 'not_started' },
-          { id: 'p-friends', title: 'Friends', status: 'not_started' },
-          { id: 'p-passion', title: 'Passion + community', status: 'parked' }
+          { id: 'p-friends', title: 'Friends', status: 'not_started' }
         ]
       }
     };
@@ -5914,6 +5913,15 @@ class StorageManager {
     ['fuel', 'glow', 'spark'].forEach(pk => {
       if (!Array.isArray(cv.pillars[pk])) cv.pillars[pk] = JSON.parse(JSON.stringify(def.pillars[pk]));
     });
+    if (!this.data.compassV2RemovedPassion) {
+      const hadPassion = cv.pillars.spark.some(i => i && (i.id === 'p-passion' || (i.title || '').toLowerCase().trim() === 'passion + community'));
+      if (hadPassion) {
+        cv.pillars.spark = cv.pillars.spark.filter(i => !i || (i.id !== 'p-passion' && (i.title || '').toLowerCase().trim() !== 'passion + community'));
+        this.data.compassV2UpdatedAt = Date.now();
+      }
+      this.data.compassV2RemovedPassion = true;
+      this.saveData();
+    }
     return cv;
   }
 
