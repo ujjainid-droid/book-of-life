@@ -17440,15 +17440,18 @@ body:has(.margo-compass-wrap) {
 
   --cv2-fuel-bg: rgba(55, 48, 163, 0.20);
   --cv2-fuel-accent: #A5B4FC;
-  --cv2-fuel-border: rgba(165, 180, 252, 0.34);
+  --cv2-fuel-border: rgba(165, 180, 252, 0.38);
+  --cv2-fuel-card-border: rgba(165, 180, 252, 0.22);
 
   --cv2-glow-bg: rgba(109, 40, 217, 0.22);
   --cv2-glow-accent: #C4B5FD;
-  --cv2-glow-border: rgba(196, 181, 253, 0.34);
+  --cv2-glow-border: rgba(196, 181, 253, 0.38);
+  --cv2-glow-card-border: rgba(196, 181, 253, 0.22);
 
   --cv2-spark-bg: rgba(17, 94, 89, 0.24);
   --cv2-spark-accent: #5EEAD4;
-  --cv2-spark-border: rgba(94, 234, 212, 0.34);
+  --cv2-spark-border: rgba(94, 234, 212, 0.38);
+  --cv2-spark-card-border: rgba(94, 234, 212, 0.22);
 }
 
 :root[data-theme="light"],
@@ -17468,17 +17471,20 @@ body:has(.margo-compass-wrap) {
   --cv2-surface-sub: #F4F5FC;
   --cv2-pill-maintain-bg: #FFFFFF;
 
-  --cv2-fuel-bg: #EEF0F8;
+  --cv2-fuel-bg: #E2E7FA;
   --cv2-fuel-accent: #3730A3;
-  --cv2-fuel-border: rgba(55, 48, 163, 0.30);
+  --cv2-fuel-border: rgba(55, 48, 163, 0.42);
+  --cv2-fuel-card-border: rgba(55, 48, 163, 0.22);
 
-  --cv2-glow-bg: #F1ECFE;
+  --cv2-glow-bg: #EAE0FE;
   --cv2-glow-accent: #6D28D9;
-  --cv2-glow-border: rgba(109, 40, 217, 0.30);
+  --cv2-glow-border: rgba(109, 40, 217, 0.42);
+  --cv2-glow-card-border: rgba(109, 40, 217, 0.22);
 
-  --cv2-spark-bg: #E6F4F4;
+  --cv2-spark-bg: #D8F1EE;
   --cv2-spark-accent: #115E59;
-  --cv2-spark-border: rgba(17, 94, 89, 0.30);
+  --cv2-spark-border: rgba(17, 94, 89, 0.42);
+  --cv2-spark-card-border: rgba(17, 94, 89, 0.22);
 }
 
 .cv2-wrap {
@@ -18026,11 +18032,22 @@ body:has(.margo-compass-wrap) {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  border: 1.5px solid transparent;
+  box-shadow: 0 6px 20px rgba(30, 27, 75, 0.05);
 }
 
-.cv2-pillar-card.pillar-fuel { background: var(--cv2-fuel-bg); }
-.cv2-pillar-card.pillar-glow { background: var(--cv2-glow-bg); }
-.cv2-pillar-card.pillar-spark { background: var(--cv2-spark-bg); }
+.cv2-pillar-card.pillar-fuel {
+  background: var(--cv2-fuel-bg);
+  border-color: var(--cv2-fuel-card-border);
+}
+.cv2-pillar-card.pillar-glow {
+  background: var(--cv2-glow-bg);
+  border-color: var(--cv2-glow-card-border);
+}
+.cv2-pillar-card.pillar-spark {
+  background: var(--cv2-spark-bg);
+  border-color: var(--cv2-spark-card-border);
+}
 
 .cv2-pillar-head {
   display: flex;
