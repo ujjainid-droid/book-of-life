@@ -5845,9 +5845,7 @@ class StorageManager {
           ]
         }
       },
-      challenges: [
-        { id: 'ch-default-1', title: '12k steps a day', tag: 'F', start: '2026-12-11', end: '2026-12-24' }
-      ],
+      challenges: [],
       pillars: {
         fuel: [
           { id: 'p-move', title: 'Move', status: 'maintain' },
@@ -5902,7 +5900,16 @@ class StorageManager {
       if (!Array.isArray(cv.quarters[qk].steps)) cv.quarters[qk].steps = JSON.parse(JSON.stringify(def.quarters[qk].steps));
     });
     if (!Array.isArray(cv.mantras)) cv.mantras = def.mantras;
-    if (!Array.isArray(cv.challenges)) cv.challenges = def.challenges;
+    if (!Array.isArray(cv.challenges)) cv.challenges = [];
+    if (!this.data.compassV2ClearedDefaultChallenge) {
+      const hadDefault = cv.challenges.some(c => c && c.id === 'ch-default-1');
+      if (hadDefault) {
+        cv.challenges = cv.challenges.filter(c => !c || c.id !== 'ch-default-1');
+        this.data.compassV2UpdatedAt = Date.now();
+      }
+      this.data.compassV2ClearedDefaultChallenge = true;
+      this.saveData();
+    }
     if (!cv.pillars || typeof cv.pillars !== 'object') cv.pillars = def.pillars;
     ['fuel', 'glow', 'spark'].forEach(pk => {
       if (!Array.isArray(cv.pillars[pk])) cv.pillars[pk] = JSON.parse(JSON.stringify(def.pillars[pk]));
