@@ -7149,7 +7149,7 @@ body.dark-mode .finance-perf-table tfoot td {
   color: var(--fcov-bad-text);
 }
 
-/* Per-Benefit Breakout under Card ROI */
+/* Per-Card & Per-Benefit Breakout under Card ROI */
 .fcov-ledger-row-cc {
   border-bottom: none;
 }
@@ -7158,10 +7158,10 @@ body.dark-mode .finance-perf-table tfoot td {
   background: var(--fcov-surface-sub);
   border-top: 1px dashed var(--fcov-card-border);
   border-bottom: 1px solid var(--fcov-card-border);
-  padding: 12px 20px 16px;
+  padding: 14px 20px 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .fcov-cc-breakout-head {
@@ -7175,57 +7175,86 @@ body.dark-mode .finance-perf-table tfoot td {
   color: var(--fcov-muted);
 }
 
+.fcov-cc-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fcov-cc-group {
+  background: var(--fcov-card-bg);
+  border: 1px solid var(--fcov-card-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.fcov-cc-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--fcov-mist-bg);
+  border-bottom: 1px solid var(--fcov-card-border);
+  cursor: pointer;
+}
+
+.fcov-cc-group-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--fcov-text);
+  font-size: 13.5px;
+}
+
+.fcov-cc-group-meta {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--fcov-muted);
+}
+
 .fcov-cc-breakout-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
 }
 
 .fcov-benefit-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 9px 12px;
-  border-radius: 12px;
-  background: var(--fcov-card-bg);
-  border: 1px solid var(--fcov-card-border);
+  gap: 14px;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--fcov-card-border);
   cursor: pointer;
   text-align: left;
   font-family: inherit;
-  transition: border-color 0.14s ease, transform 0.12s ease;
+  transition: background 0.14s ease;
+}
+
+.fcov-benefit-row:last-child {
+  border-bottom: none;
 }
 
 .fcov-benefit-row:hover {
-  border-color: var(--fcov-accent);
-  transform: translateX(2px);
+  background: var(--fcov-surface-sub);
 }
 
-.fcov-benefit-left {
+.fcov-benefit-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fcov-benefit-title-line {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  min-width: 0;
-  flex: 1;
-}
-
-.fcov-benefit-card {
-  font-size: 11px;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.fcov-benefit-card.is-unmet {
-  background: var(--fcov-watch-bg);
-  color: var(--fcov-watch-text);
-}
-
-.fcov-benefit-card.is-met {
-  background: var(--fcov-mist-bg);
-  color: var(--fcov-mist-text);
+  gap: 7px;
 }
 
 .fcov-benefit-name {
@@ -7234,26 +7263,38 @@ body.dark-mode .finance-perf-table tfoot td {
   color: var(--fcov-text);
 }
 
-.fcov-benefit-cadence {
-  font-size: 11.5px;
+.fcov-benefit-cadence-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--fcov-surface-sub);
+  border: 1px solid var(--fcov-card-border);
   color: var(--fcov-muted);
 }
 
-.fcov-benefit-right {
+.fcov-benefit-note {
+  font-size: 11.5px;
+  color: var(--fcov-muted);
+  line-height: 1.35;
+}
+
+.fcov-benefit-nums {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
   flex-shrink: 0;
 }
 
 .fcov-benefit-rem {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 800;
-  color: var(--fcov-accent);
+  color: var(--fcov-watch-text);
 }
 
-.fcov-benefit-arrow {
-  font-size: 12px;
+.fcov-benefit-used {
+  font-size: 11px;
   color: var(--fcov-muted);
 }
 

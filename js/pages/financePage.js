@@ -393,7 +393,14 @@ function renderFinanceCover() {
       totalRedeemed += val;
       const rem = Math.max(0, maxVal - val);
       if (rem >= 5) {
-        unclaimed.push({ name: b.name || 'Benefit', rem, cadence: b.cadence || b.category || '' });
+        unclaimed.push({
+          name: b.name || 'Benefit',
+          rem,
+          used: val,
+          maxVal,
+          cadence: b.cadence || b.category || '',
+          notes: b.notes || ''
+        });
       }
     });
 
@@ -403,6 +410,7 @@ function renderFinanceCover() {
     return {
       id: c.id,
       name: c.shortName || c.name || 'Card',
+      renewalMonth: c.renewalMonth || '',
       fee,
       redeemed,
       net,
@@ -412,25 +420,12 @@ function renderFinanceCover() {
     };
   });
 
-  // Flatten all benefits that still need to be used up (unmet cards first, then highest $ remaining)
-  const allUnclaimedBenefits = [];
-  cardSummaries.forEach(c => {
-    (c.unclaimed || []).forEach(u => {
-      allUnclaimedBenefits.push({
-        cardId: c.id,
-        cardName: c.name,
-        cardMet: c.met,
-        cardNet: c.net,
-        benefitName: u.name,
-        cadence: u.cadence,
-        rem: u.rem
-      });
-    });
-  });
-  allUnclaimedBenefits.sort((a, b) => {
-    if (a.cardMet !== b.cardMet) return a.cardMet ? 1 : -1;
-    return b.rem - a.rem;
-  });
+  // Sort cards for the per-card benefit breakout: unmet ROI cards first, then met cards
+  const cardsWithUnclaimed = cardSummaries
+    .filter(c => (c.unclaimed || []).length > 0)
+    .sort((a, b) => (a.met === b.met ? a.net - b.net : (a.met ? 1 : -1)));
+  const totalUnclaimedCount = cardsWithUnclaimed.reduce((s, c) => s + c.unclaimed.length, 0);
+  const totalUnclaimedVal = cardsWithUnclaimed.reduce((s, c) => s + c.unclaimed.reduce((uS, u) => uS + u.rem, 0), 0);
 
   const totalCcNet = totalRedeemed - totalFees;
   const metCards = cardSummaries.filter(c => c.met);
@@ -680,26 +675,43 @@ function renderFinanceCover() {
           </div>
         </div>
 
-        <!-- Card ROI Per-Benefit Breakout Sub-List -->
-        ${allUnclaimedBenefits.length > 0 ? `
+        <!-- Card ROI Per-Card & Per-Benefit Breakout -->
+        ${cardsWithUnclaimed.length > 0 ? `
           <div class="fcov-cc-breakout">
             <div class="fcov-cc-breakout-head">
-              <span>Benefits left to use (${allUnclaimedBenefits.length})</span>
-              <span class="num-mono">${fmtMoney(allUnclaimedBenefits.reduce((s, b) => s + b.rem, 0))} total unclaimed</span>
+              <span>Benefits to use up (${totalUnclaimedCount} across ${cardsWithUnclaimed.length} cards)</span>
+              <span class="num-mono">${fmtMoney(totalUnclaimedVal)} remaining</span>
             </div>
-            <div class="fcov-cc-breakout-list">
-              ${allUnclaimedBenefits.map(b => `
-                <button type="button" class="fcov-benefit-row" onclick="openFinanceCoverCardRoi('${b.cardId}')">
-                  <div class="fcov-benefit-left">
-                    <span class="fcov-benefit-card ${b.cardMet ? 'is-met' : 'is-unmet'}">${escapeHtml(b.cardName)}</span>
-                    <span class="fcov-benefit-name">${escapeHtml(b.benefitName)}</span>
-                    ${b.cadence ? `<span class="fcov-benefit-cadence">${escapeHtml(b.cadence)}</span>` : ''}
+            <div class="fcov-cc-groups">
+              ${cardsWithUnclaimed.map(card => `
+                <div class="fcov-cc-group">
+                  <div class="fcov-cc-group-head" onclick="openFinanceCoverCardRoi('${card.id}')" role="button" tabindex="0">
+                    <div class="fcov-cc-group-title">
+                      <strong>${escapeHtml(card.name)}</strong>
+                      <span class="fcov-cc-group-meta">Fee ${fmtMoney(card.fee)}${card.renewalMonth ? ` &middot; Renews ${escapeHtml(card.renewalMonth)}` : ''}</span>
+                    </div>
+                    <span class="fcov-pill ${card.met ? 'is-good' : 'is-watch'}">
+                      ${card.met ? `ROI Met ✓ (+${fmtMoney(card.net)})` : `Needs ${fmtMoney(card.net)}`}
+                    </span>
                   </div>
-                  <div class="fcov-benefit-right">
-                    <span class="fcov-benefit-rem num-mono">${fmtMoney(b.rem)} left</span>
-                    <span class="fcov-benefit-arrow">→</span>
+                  <div class="fcov-cc-breakout-list">
+                    ${card.unclaimed.map(u => `
+                      <button type="button" class="fcov-benefit-row" onclick="openFinanceCoverCardRoi('${card.id}')">
+                        <div class="fcov-benefit-main">
+                          <div class="fcov-benefit-title-line">
+                            <span class="fcov-benefit-name">${escapeHtml(u.name)}</span>
+                            ${u.cadence ? `<span class="fcov-benefit-cadence-pill">${escapeHtml(u.cadence)}</span>` : ''}
+                          </div>
+                          ${u.notes ? `<div class="fcov-benefit-note">${escapeHtml(u.notes)}</div>` : ''}
+                        </div>
+                        <div class="fcov-benefit-nums">
+                          <span class="fcov-benefit-rem num-mono">${fmtMoney(u.rem)} left</span>
+                          <span class="fcov-benefit-used num-mono">${fmtMoney(u.used)} / ${fmtMoney(u.maxVal)}</span>
+                        </div>
+                      </button>
+                    `).join('')}
                   </div>
-                </button>
+                </div>
               `).join('')}
             </div>
           </div>
