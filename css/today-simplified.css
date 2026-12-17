@@ -950,9 +950,16 @@ body:has(.margo-screen-wrap) .global-actions {
 
 .aurora-nav-link.active,
 .aurora-nav-link.on {
-  background: var(--margo-accent, #5B3FD9) !important;
+  background: #1E1B4B !important;
   color: #FFFFFF !important;
-  box-shadow: 0 2px 8px rgba(91, 63, 217, 0.25);
+  box-shadow: 0 2px 10px rgba(30, 27, 75, 0.30);
+}
+
+:root:not([data-theme="light"]) .aurora-nav-link.active,
+:root:not([data-theme="light"]) .aurora-nav-link.on {
+  background: #312E81 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 10px rgba(49, 46, 129, 0.45);
 }
 
 /* More Drawer / Menu */
