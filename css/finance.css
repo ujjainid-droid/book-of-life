@@ -6874,9 +6874,18 @@ body.dark-mode .finance-perf-table tfoot td {
   --fcov-bad-text: #DCEBFA;
   --fcov-mist-bg: rgba(68, 82, 138, 0.28);
   --fcov-mist-text: #C7D0F2;
-  --fcov-capone-bg: #1F364E;
-  --fcov-capone-border: rgba(147, 180, 216, 0.55);
+  --fcov-capone-bg: #1D344C;
+  --fcov-capone-border: rgba(147, 180, 216, 0.56);
   --fcov-capone-text: #DCEBFA;
+  --fcov-hyatt-bg: rgba(36, 92, 99, 0.34);
+  --fcov-hyatt-border: rgba(134, 210, 214, 0.40);
+  --fcov-hyatt-text: #9DE0E3;
+  --fcov-csp-bg: rgba(42, 74, 110, 0.38);
+  --fcov-csp-border: rgba(147, 184, 224, 0.40);
+  --fcov-csp-text: #C4DCF5;
+  --fcov-amex-bg: rgba(66, 76, 134, 0.36);
+  --fcov-amex-border: rgba(168, 178, 232, 0.40);
+  --fcov-amex-text: #CFD5FA;
 }
 
 :root[data-theme="light"],
@@ -6899,9 +6908,18 @@ body.dark-mode .finance-perf-table tfoot td {
   --fcov-bad-text: #162A40;
   --fcov-mist-bg: #E6E9F8;
   --fcov-mist-text: #3B4B7A;
-  --fcov-capone-bg: #C4D9EE;
-  --fcov-capone-border: #7EA4CC;
-  --fcov-capone-text: #14283D;
+  --fcov-capone-bg: #BDD3EB;
+  --fcov-capone-border: #749CC8;
+  --fcov-capone-text: #13263B;
+  --fcov-hyatt-bg: #D6ECEF;
+  --fcov-hyatt-border: #92C3CA;
+  --fcov-hyatt-text: #1D4F56;
+  --fcov-csp-bg: #DCE7F5;
+  --fcov-csp-border: #A6C1E1;
+  --fcov-csp-text: #214166;
+  --fcov-amex-bg: #E4E6F8;
+  --fcov-amex-border: #B4BBE6;
+  --fcov-amex-text: #353D73;
 }
 
 .fcov-wrap {
@@ -7044,10 +7062,25 @@ body.dark-mode .finance-perf-table tfoot td {
   background: var(--fcov-capone-bg);
   border-color: var(--fcov-capone-border);
 }
+.fcov-action-card.is-capone .fcov-action-kicker { color: var(--fcov-capone-text); }
 
-.fcov-action-card.is-capone .fcov-action-kicker {
-  color: var(--fcov-capone-text);
+.fcov-action-card.is-hyatt {
+  background: var(--fcov-hyatt-bg);
+  border-color: var(--fcov-hyatt-border);
 }
+.fcov-action-card.is-hyatt .fcov-action-kicker { color: var(--fcov-hyatt-text); }
+
+.fcov-action-card.is-csp {
+  background: var(--fcov-csp-bg);
+  border-color: var(--fcov-csp-border);
+}
+.fcov-action-card.is-csp .fcov-action-kicker { color: var(--fcov-csp-text); }
+
+.fcov-action-card.is-amex {
+  background: var(--fcov-amex-bg);
+  border-color: var(--fcov-amex-border);
+}
+.fcov-action-card.is-amex .fcov-action-kicker { color: var(--fcov-amex-text); }
 
 .fcov-action-card.is-mist {
   background: var(--fcov-mist-bg);
