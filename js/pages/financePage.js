@@ -525,13 +525,6 @@ function renderFinanceCover() {
   };
 
   cardsWithUnclaimed.forEach(card => {
-    const cid = (card.id || '').toLowerCase();
-    const cname = (card.name || '').toLowerCase();
-    let cardTone = 'watch';
-    if (cid.includes('amex') || cname.includes('amex')) cardTone = 'amex';
-    else if (cid.includes('csp') || cid.includes('sapphire') || cname.includes('sapphire')) cardTone = 'csp';
-    else if (cid.includes('hyatt') || cname.includes('hyatt')) cardTone = 'hyatt';
-
     (card.unclaimed || [])
       .filter(u => isWatchedBenefit(card, u.name))
       .forEach(u => {
@@ -543,7 +536,7 @@ function renderFinanceCover() {
             : (!card.met ? `Card needs ${fmtMoney(card.net)} to break even.` : `${fmtMoney(u.used)} of ${fmtMoney(u.maxVal)} used.`),
           tab: 'subscriptions',
           cardId: card.id,
-          tone: cardTone
+          tone: 'watch'
         });
       });
   });
