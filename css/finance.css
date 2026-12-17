@@ -6969,15 +6969,17 @@ body.dark-mode .finance-perf-table tfoot td {
 
 .fcov-action-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
   gap: 12px;
 }
 
 .fcov-action-card {
+  aspect-ratio: 1 / 1;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 16px 18px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px;
   border-radius: 18px;
   border: 1.5px solid transparent;
   text-align: left;
