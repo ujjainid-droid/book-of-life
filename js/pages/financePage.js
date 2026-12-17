@@ -395,16 +395,51 @@ function renderFinanceCover() {
     let redeemed = 0;
     const unclaimed = [];
 
+    const curMonthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const curMonthKey = curMonthNames[now.getMonth()];
+    const curQuarterKey = 'Q' + (Math.floor(now.getMonth() / 3) + 1);
+    const curHalfKeys = now.getMonth() < 6 ? ['H1', 'Jan-Jun'] : ['H2', 'Jul-Dec'];
+
+    const getCurrentPeriodPending = (b, maxVal, realizedVal) => {
+      const tt = (b.trackType || '').toLowerCase();
+      const cad = (b.cadence || b.category || '').toLowerCase();
+      const periods = b.periods && typeof b.periods === 'object' ? b.periods : null;
+      const pVals = b.periodValues && typeof b.periodValues === 'object' ? b.periodValues : null;
+
+      if ((tt === 'monthly' || cad === 'monthly') && periods && Object.prototype.hasOwnProperty.call(periods, curMonthKey)) {
+        if (periods[curMonthKey]) return { pending: 0, periodLabel: curMonthKey };
+        const amt = (pVals && parseFloat(pVals[curMonthKey])) || Math.round(maxVal / 12);
+        return { pending: amt, periodLabel: curMonthKey };
+      }
+      if ((tt === 'quarterly' || cad === 'quarterly') && periods && Object.prototype.hasOwnProperty.call(periods, curQuarterKey)) {
+        if (periods[curQuarterKey]) return { pending: 0, periodLabel: curQuarterKey };
+        const amt = (pVals && parseFloat(pVals[curQuarterKey])) || Math.round(maxVal / 4);
+        return { pending: amt, periodLabel: curQuarterKey };
+      }
+      if ((tt === 'semiannual' || cad === 'semi-annual') && periods) {
+        const matchKey = curHalfKeys.find(k => Object.prototype.hasOwnProperty.call(periods, k));
+        if (matchKey) {
+          if (periods[matchKey]) return { pending: 0, periodLabel: matchKey };
+          const amt = (pVals && parseFloat(pVals[matchKey])) || Math.round(maxVal / 2);
+          return { pending: amt, periodLabel: matchKey };
+        }
+      }
+      return { pending: Math.max(0, maxVal - realizedVal), periodLabel: '' };
+    };
+
     (c.benefits || []).forEach(b => {
       const maxVal = parseFloat(b.maxVal) || 0;
       const val = (b.realizedValue !== undefined) ? (parseFloat(b.realizedValue) || 0) : (b.realized ? maxVal : 0);
       redeemed += val;
       totalRedeemed += val;
       const rem = Math.max(0, maxVal - val);
-      if (rem >= 5) {
+      const curPeriod = getCurrentPeriodPending(b, maxVal, val);
+      if (rem >= 5 || curPeriod.pending >= 5) {
         unclaimed.push({
           name: b.name || 'Benefit',
           rem,
+          periodPending: curPeriod.pending,
+          periodLabel: curPeriod.periodLabel,
           used: val,
           maxVal,
           cadence: b.cadence || b.category || '',
@@ -544,12 +579,12 @@ function renderFinanceCover() {
 
   cardsWithUnclaimed.forEach(card => {
     (card.unclaimed || [])
-      .filter(u => isWatchedBenefit(card, u.name))
+      .filter(u => isWatchedBenefit(card, u.name) && (u.periodPending || 0) >= 5)
       .forEach(u => {
         actionWidgets.push({
           kicker: shortCardLabel(card.name),
-          title: fmtMoney(u.rem),
-          body: shortBenefitLabel(u.name),
+          title: fmtMoney(u.periodPending),
+          body: u.periodLabel ? `${shortBenefitLabel(u.name)} · ${u.periodLabel}` : shortBenefitLabel(u.name),
           tab: 'subscriptions',
           cardId: card.id,
           tone: 'watch'
