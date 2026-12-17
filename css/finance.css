@@ -6994,8 +6994,8 @@ body.dark-mode .finance-perf-table tfoot td {
 
 .fcov-action-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  gap: 10px;
 }
 
 .fcov-action-card {
@@ -7003,9 +7003,9 @@ body.dark-mode .finance-perf-table tfoot td {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
-  padding: 16px;
-  border-radius: 18px;
+  gap: 4px;
+  padding: 12px 13px;
+  border-radius: 16px;
   border: 1.5px solid transparent;
   text-align: left;
   cursor: pointer;
@@ -7093,25 +7093,31 @@ body.dark-mode .finance-perf-table tfoot td {
 }
 
 .fcov-action-kicker {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .fcov-action-card.is-watch .fcov-action-kicker { color: var(--fcov-watch-text); }
 .fcov-action-card.is-bad .fcov-action-kicker { color: var(--fcov-bad-text); }
 
 .fcov-action-title {
-  font-size: 16.5px;
+  font-size: 22px;
   font-weight: 800;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
   color: var(--fcov-text);
+  font-variant-numeric: tabular-nums;
 }
 
 .fcov-action-body {
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
   color: var(--fcov-muted);
 }
 

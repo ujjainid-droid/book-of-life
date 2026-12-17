@@ -461,9 +461,9 @@ function renderFinanceCover() {
 
   if (!isUnderIncome) {
     actionWidgets.push({
-      kicker: activeMonthLabel,
-      title: `Spending is ${fmtMoney(netCashFlow)} over income`,
-      body: `Spent ${fmtMoney(monthSpend)} vs ${fmtMoney(monthIncome)} income. Review outliers to pull back into surplus.`,
+      kicker: 'Cash Flow',
+      title: fmtMoney(netCashFlow),
+      body: 'over income',
       tab: 'burn',
       tone: 'bad'
     });
@@ -471,9 +471,9 @@ function renderFinanceCover() {
 
   if (!liquidOnTarget) {
     actionWidgets.push({
-      kicker: 'Capital One Savings',
-      title: `Build ${fmtMoney(liquidDelta)} to hit $250k`,
-      body: `360 Performance Savings is at ${fmtMoney(capOneSavingsTotal)} (${runwayMonths} mo).`,
+      kicker: 'Capital One',
+      title: fmtMoney(liquidDelta),
+      body: 'to $250k floor',
       tab: 'runway',
       tone: 'capone'
     });
@@ -481,11 +481,9 @@ function renderFinanceCover() {
 
   if (grocery.isOver || grocery.isWatch) {
     actionWidgets.push({
-      kicker: `Rest of ${shortMonthName}`,
-      title: grocery.isOver ? `Groceries over by ${fmtMoney(grocery.remaining)}` : `Hold groceries to ${fmtMoney(grocery.remaining)}`,
-      body: grocery.isOver
-        ? `Spent ${fmtMoney(grocery.actual)} of ${fmtMoney(grocery.budget)} budget.`
-        : `About ${fmtMoney(grocery.dailySafe)}/day. On pace for ${fmtMoney(grocery.onPace)}.`,
+      kicker: 'Groceries',
+      title: fmtMoney(grocery.remaining),
+      body: grocery.isOver ? 'over budget' : `left · ${fmtMoney(grocery.dailySafe)}/day`,
       tab: 'budget',
       tone: grocery.isOver ? 'bad' : 'watch'
     });
@@ -493,17 +491,15 @@ function renderFinanceCover() {
 
   if (eating.isOver || eating.isWatch) {
     actionWidgets.push({
-      kicker: `Rest of ${shortMonthName}`,
-      title: eating.isOver ? `Eating out over by ${fmtMoney(eating.remaining)}` : `Hold eating out to ${fmtMoney(eating.remaining)}`,
-      body: eating.isOver
-        ? `Spent ${fmtMoney(eating.actual)} of ${fmtMoney(eating.budget)} budget.`
-        : `About ${fmtMoney(eating.dailySafe)}/day. On pace for ${fmtMoney(eating.onPace)}.`,
+      kicker: 'Eating out',
+      title: fmtMoney(eating.remaining),
+      body: eating.isOver ? 'over budget' : `left · ${fmtMoney(eating.dailySafe)}/day`,
       tab: 'budget',
       tone: eating.isOver ? 'bad' : 'watch'
     });
   }
 
-  // Add one widget per curated pending card benefit:
+  // Add one compact square widget per curated pending card benefit:
   // AMEX: Uber Cash, Resy, Lululemon
   // CSP (both): Apple TV, Hotel credit, Global Entry
   // Hyatt: Anniversary Free Night
@@ -524,16 +520,36 @@ function renderFinanceCover() {
     return false;
   };
 
+  const shortCardLabel = (name) => {
+    const n = (name || '').toLowerCase();
+    if (n.includes('amex')) return 'Amex Plat';
+    if (n.includes('sapphire') && n.includes('(u)')) return 'CSP (U)';
+    if (n.includes('sapphire') && n.includes('(t)')) return 'CSP (T)';
+    if (n.includes('sapphire')) return 'CSP';
+    if (n.includes('hyatt')) return 'Hyatt';
+    return name || 'Card';
+  };
+
+  const shortBenefitLabel = (name) => {
+    const n = (name || '').toLowerCase();
+    if (n.includes('anniversary free night')) return 'Anniv Free Night';
+    if (n.includes('apple tv')) return 'Apple TV';
+    if (n.includes('hotel credit')) return 'Hotel Credit';
+    if (n.includes('global entry')) return 'Global Entry';
+    if (n.includes('resy')) return 'Resy';
+    if (n.includes('lululemon')) return 'Lululemon';
+    if (n.includes('uber cash')) return 'Uber Cash';
+    return name || 'Benefit';
+  };
+
   cardsWithUnclaimed.forEach(card => {
     (card.unclaimed || [])
       .filter(u => isWatchedBenefit(card, u.name))
       .forEach(u => {
         actionWidgets.push({
-          kicker: `${card.name}${u.cadence ? ` · ${u.cadence}` : ''}`,
-          title: `Use ${fmtMoney(u.rem)} ${u.name}`,
-          body: u.notes
-            ? `${u.notes}${!card.met ? ` · Needs ${fmtMoney(card.net)} to break even` : ''}`
-            : (!card.met ? `Card needs ${fmtMoney(card.net)} to break even.` : `${fmtMoney(u.used)} of ${fmtMoney(u.maxVal)} used.`),
+          kicker: shortCardLabel(card.name),
+          title: fmtMoney(u.rem),
+          body: shortBenefitLabel(u.name),
           tab: 'subscriptions',
           cardId: card.id,
           tone: 'watch'
