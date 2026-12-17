@@ -396,9 +396,10 @@ function renderFinanceCover() {
     const unclaimed = [];
 
     const curMonthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const curMonthKey = curMonthNames[now.getMonth()];
-    const curQuarterKey = 'Q' + (Math.floor(now.getMonth() / 3) + 1);
-    const curHalfKeys = now.getMonth() < 6 ? ['H1', 'Jan-Jun'] : ['H2', 'Jul-Dec'];
+    const refMonthIdx = (mNum >= 1 && mNum <= 12) ? (mNum - 1) : now.getMonth();
+    const curMonthKey = curMonthNames[refMonthIdx];
+    const curQuarterKey = 'Q' + (Math.floor(refMonthIdx / 3) + 1);
+    const curHalfKeys = refMonthIdx < 6 ? ['H1', 'Jan-Jun'] : ['H2', 'Jul-Dec'];
 
     const getCurrentPeriodPending = (b, maxVal, realizedVal) => {
       const tt = (b.trackType || '').toLowerCase();
@@ -424,7 +425,12 @@ function renderFinanceCover() {
           return { pending: amt, periodLabel: matchKey };
         }
       }
-      return { pending: Math.max(0, maxVal - realizedVal), periodLabel: '' };
+      // Annual / 4-Year / single-use perks: show ONLY if not used at all
+      const anyPeriodUsed = periods ? Object.values(periods).some(Boolean) : false;
+      if (b.realized === true || realizedVal > 0 || anyPeriodUsed) {
+        return { pending: 0, periodLabel: '' };
+      }
+      return { pending: maxVal, periodLabel: '' };
     };
 
     (c.benefits || []).forEach(b => {
