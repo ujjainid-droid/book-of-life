@@ -6851,18 +6851,23 @@ body.dark-mode .finance-perf-table tfoot td {
 }
 
 /* ==========================================================================
-   Money Cover Page (5 High-Value Goals — Midnight Slate & Nordic Teal)
+   Money Cover Page (Action Widgets + Clean Executive Ledger — Midnight Slate)
    ========================================================================== */
 :root {
-  --fcov-accent: #818CF8;
+  --fcov-accent: #A5B4FC;
   --fcov-card-bg: var(--card, #181A33);
   --fcov-card-border: var(--line, #2E3060);
   --fcov-surface-sub: var(--bg, #0F1020);
   --fcov-text: var(--text, #EDEEFF);
   --fcov-muted: var(--muted, #9496BC);
-  --fcov-good-bg: rgba(13, 152, 186, 0.18);
+
+  --fcov-good-bg: rgba(13, 152, 186, 0.20);
   --fcov-good-text: #5EEAD4;
-  --fcov-bad-bg: rgba(225, 29, 72, 0.18);
+  --fcov-watch-bg: rgba(124, 58, 237, 0.22);
+  --fcov-watch-border: rgba(167, 139, 250, 0.36);
+  --fcov-watch-text: #DDD6FE;
+  --fcov-bad-bg: rgba(225, 29, 72, 0.22);
+  --fcov-bad-border: rgba(251, 113, 133, 0.38);
   --fcov-bad-text: #FDA4AF;
 }
 
@@ -6870,47 +6875,49 @@ body.dark-mode .finance-perf-table tfoot td {
 [data-theme="light"] {
   --fcov-accent: #312E81;
   --fcov-card-bg: #FFFFFF;
-  --fcov-card-border: rgba(213, 216, 242, 0.9);
+  --fcov-card-border: rgba(203, 208, 238, 0.9);
   --fcov-surface-sub: #F4F5FC;
   --fcov-text: #1A1B3A;
   --fcov-muted: #5A5D88;
+
   --fcov-good-bg: rgba(13, 148, 136, 0.12);
   --fcov-good-text: #0F766E;
-  --fcov-bad-bg: rgba(225, 29, 72, 0.10);
+  --fcov-watch-bg: #F1ECFE;
+  --fcov-watch-border: rgba(109, 40, 217, 0.26);
+  --fcov-watch-text: #5B21B6;
+  --fcov-bad-bg: #FCECF3;
+  --fcov-bad-border: rgba(190, 24, 93, 0.28);
   --fcov-bad-text: #BE123C;
 }
 
 .fcov-wrap {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding-bottom: 32px;
+  gap: 20px;
+  padding-bottom: 36px;
 }
 
 .fcov-header {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 2px 2px 0;
-}
-
-.fcov-kicker {
-  display: block;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--fcov-muted);
 }
 
 .fcov-title {
-  margin: 2px 0 0;
-  font-size: 22px;
+  margin: 0;
+  font-size: clamp(22px, 4.5vw, 28px);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--fcov-text);
+}
+
+.fcov-summary-line {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--fcov-muted);
 }
 
 .fcov-month-select {
@@ -6925,477 +6932,232 @@ body.dark-mode .finance-perf-table tfoot td {
   cursor: pointer;
 }
 
-/* Goal 1 Midnight Slate Hero Card */
-.fcov-hero-card {
-  background: linear-gradient(135deg, #1E1B4B 0%, #312E81 58%, #4338CA 100%);
-  color: #FFFFFF;
-  border-radius: 22px;
-  padding: 22px;
-  box-shadow: 0 12px 30px rgba(30, 27, 75, 0.25);
+/* Top Action / Watch Widgets */
+.fcov-all-good-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--fcov-good-bg);
+  color: var(--fcov-good-text);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.fcov-action-section {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-.fcov-hero-card:hover {
-  transform: translateY(-1px);
-}
-
-.fcov-hero-heading {
-  margin: 4px 0 0;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #FFFFFF;
-}
-
-.fcov-hero-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.fcov-hero-sub {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.fcov-hero-val {
-  font-size: clamp(20px, 4.2vw, 26px);
-  font-weight: 800;
-  color: #FFFFFF;
-  margin-top: 2px;
-}
-
-.fcov-hero-bar-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.fcov-hero-bar-track {
-  width: 100%;
-  height: 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  overflow: hidden;
-}
-
-.fcov-hero-bar-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: #5EEAD4;
-  transition: width 0.25s ease;
-}
-
-.fcov-hero-bar-fill.is-over {
-  background: #FDA4AF;
-}
-
-.fcov-hero-bar-foot {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-/* Shared Cards & 2-Column Grid */
-.fcov-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-@media (max-width: 720px) {
-  .fcov-grid-2 {
-    grid-template-columns: 1fr;
-  }
-  .fcov-hero-metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.fcov-card {
-  background: var(--fcov-card-bg);
-  border: 1px solid var(--fcov-card-border);
-  border-radius: 22px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  box-shadow: 0 6px 22px rgba(30, 27, 75, 0.05);
-}
-
-.fcov-card[role="button"] {
-  cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-
-.fcov-card[role="button"]:hover {
-  transform: translateY(-1px);
-  border-color: var(--fcov-accent);
-}
-
-.fcov-card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
   gap: 10px;
 }
 
-.fcov-goal-num {
-  display: block;
-  font-size: 10.5px;
+.fcov-action-label {
+  font-size: 11.5px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.1em;
   color: var(--fcov-muted);
 }
 
-.fcov-goal-num.is-hero {
-  color: rgba(255, 255, 255, 0.72);
+.fcov-action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
 }
 
-.fcov-card-title {
-  margin: 3px 0 0;
-  font-size: 17px;
+.fcov-action-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1.5px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.14s ease, box-shadow 0.15s ease;
+}
+
+.fcov-action-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(30, 27, 75, 0.08);
+}
+
+.fcov-action-card.is-watch {
+  background: var(--fcov-watch-bg);
+  border-color: var(--fcov-watch-border);
+}
+
+.fcov-action-card.is-bad {
+  background: var(--fcov-bad-bg);
+  border-color: var(--fcov-bad-border);
+}
+
+.fcov-action-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.fcov-action-card.is-watch .fcov-action-kicker { color: var(--fcov-watch-text); }
+.fcov-action-card.is-bad .fcov-action-kicker { color: var(--fcov-bad-text); }
+
+.fcov-action-title {
+  font-size: 16.5px;
   font-weight: 800;
   letter-spacing: -0.015em;
   color: var(--fcov-text);
 }
 
-.fcov-status-pill {
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.fcov-status-pill.is-good {
-  background: var(--fcov-good-bg);
-  color: var(--fcov-good-text);
-}
-
-.fcov-status-pill.is-bad {
-  background: var(--fcov-bad-bg);
-  color: var(--fcov-bad-text);
-}
-
-.fcov-status-pill.is-hero-good {
-  background: rgba(94, 234, 212, 0.20);
-  color: #CCFBF1;
-}
-
-.fcov-status-pill.is-hero-bad {
-  background: rgba(253, 164, 175, 0.22);
-  color: #FFE4E6;
-}
-
-.fcov-muted {
+.fcov-action-body {
+  font-size: 12.5px;
+  line-height: 1.45;
   color: var(--fcov-muted);
 }
 
-/* Goal 2: Food Rows */
-.fcov-food-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.fcov-food-row {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.fcov-food-row-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 13.5px;
-}
-
-.fcov-food-name {
-  font-weight: 700;
-  color: var(--fcov-text);
-}
-
-.fcov-food-nums {
-  color: var(--fcov-text);
-  font-size: 13px;
-}
-
-.fcov-food-sub {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11.5px;
-  color: var(--fcov-muted);
-}
-
-.fcov-bar-track {
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--fcov-surface-sub);
+/* Clean Executive Ledger Table */
+.fcov-ledger-card {
+  background: var(--fcov-card-bg);
+  border: 1px solid var(--fcov-card-border);
+  border-radius: 22px;
   overflow: hidden;
+  box-shadow: 0 6px 24px rgba(30, 27, 75, 0.05);
 }
 
-.fcov-bar-fill {
-  height: 100%;
-  border-radius: 999px;
-  transition: width 0.25s ease;
+.fcov-ledger-head {
+  display: grid;
+  grid-template-columns: 1.35fr 1.05fr 0.85fr 1.75fr;
+  gap: 14px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--fcov-card-border);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--fcov-muted);
+  background: var(--fcov-surface-sub);
 }
 
-.fcov-bar-fill.is-violet { background: #6D28D9; }
-.fcov-bar-fill.is-teal { background: #0D98BA; }
-.fcov-bar-fill.is-bad { background: #E11D48; }
-
-/* Goal 3: $250k Liquid Cash */
-.fcov-big-num-row {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+.fcov-ledger-row {
+  display: grid;
+  grid-template-columns: 1.35fr 1.05fr 0.85fr 1.75fr;
+  gap: 14px;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--fcov-card-border);
+  cursor: pointer;
+  transition: background 0.14s ease;
 }
 
-.fcov-big-num {
-  font-size: clamp(26px, 5vw, 32px);
+.fcov-ledger-row:last-child {
+  border-bottom: none;
+}
+
+.fcov-ledger-row:hover {
+  background: var(--fcov-surface-sub);
+}
+
+.fcov-goal-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--fcov-text);
+  letter-spacing: -0.01em;
+}
+
+.fcov-goal-sub,
+.fcov-now-sub {
+  font-size: 12px;
+  color: var(--fcov-muted);
+  margin-top: 2px;
+}
+
+.fcov-now-val {
+  font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--fcov-text);
 }
 
-.fcov-big-sub {
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
-.fcov-text-good { color: var(--fcov-good-text); }
-.fcov-text-bad { color: var(--fcov-bad-text); }
-
-.fcov-cash-meta {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding-top: 4px;
-}
-
-.fcov-mini-stat {
-  background: var(--fcov-surface-sub);
-  border-radius: 14px;
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 13px;
-  color: var(--fcov-text);
-}
-
-.fcov-mini-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--fcov-muted);
-}
-
-/* Goal 4: CC ROI & Actionable To-Do */
-.fcov-cc-summary-row {
-  display: flex;
-  flex-wrap: wrap;
+.fcov-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  color: var(--fcov-muted);
-}
-
-.fcov-cc-summary-row strong {
-  color: var(--fcov-text);
-}
-
-.fcov-cc-pills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 8px;
-}
-
-.fcov-cc-pill {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 9px 12px;
-  border-radius: 14px;
-  border: 1px solid var(--fcov-card-border);
-  background: var(--fcov-surface-sub);
-  cursor: pointer;
-  font-family: inherit;
-  transition: border-color 0.15s ease;
-}
-
-.fcov-cc-pill:hover {
-  border-color: var(--fcov-accent);
-}
-
-.fcov-cc-pill-name {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--fcov-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.fcov-cc-pill-val {
-  font-size: 12px;
-  font-weight: 800;
-  flex-shrink: 0;
-}
-
-.fcov-cc-pill.is-pos .fcov-cc-pill-val { color: var(--fcov-good-text); }
-.fcov-cc-pill.is-neg .fcov-cc-pill-val { color: var(--fcov-bad-text); }
-
-.fcov-todo-block {
-  background: var(--fcov-surface-sub);
-  border-radius: 16px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.fcov-todo-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--fcov-text);
-}
-
-.fcov-todo-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.fcov-todo-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 11px;
-  border-radius: 12px;
-  border: 1px solid var(--fcov-card-border);
-  background: var(--fcov-card-bg);
-  cursor: pointer;
-  text-align: left;
-  font-family: inherit;
-  transition: border-color 0.15s ease;
-}
-
-.fcov-todo-row:hover {
-  border-color: var(--fcov-accent);
-}
-
-.fcov-todo-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  min-width: 0;
-  flex: 1;
-}
-
-.fcov-todo-card-tag {
-  font-size: 10.5px;
-  font-weight: 800;
-  padding: 2px 7px;
+  padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(67, 56, 202, 0.12);
-  color: var(--fcov-accent);
-  white-space: nowrap;
-}
-
-.fcov-todo-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--fcov-text);
-}
-
-.fcov-todo-cadence {
-  font-size: 11px;
-  color: var(--fcov-muted);
-}
-
-.fcov-todo-amt {
   font-size: 12px;
-  font-weight: 800;
-  color: var(--fcov-accent);
+  font-weight: 700;
   white-space: nowrap;
-  flex-shrink: 0;
 }
 
-.fcov-todo-empty {
-  font-size: 13px;
+.fcov-pill.is-good {
+  background: var(--fcov-good-bg);
   color: var(--fcov-good-text);
-  font-weight: 600;
 }
 
-/* Goal 5: Net Worth */
-.fcov-nw-body {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+.fcov-pill.is-watch {
+  background: var(--fcov-watch-bg);
+  color: var(--fcov-watch-text);
 }
 
-.fcov-nw-split {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  color: var(--fcov-muted);
-  margin-top: 6px;
+.fcov-pill.is-bad {
+  background: var(--fcov-bad-bg);
+  color: var(--fcov-bad-text);
 }
 
-.fcov-nw-split strong {
+.fcov-col-todo {
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--fcov-text);
 }
 
-.fcov-sparkline-box {
-  width: 240px;
-  max-width: 100%;
-  height: 52px;
-  flex-shrink: 0;
+/* Per-Card ROI Met/Unmet Chips inside Card ROI Row */
+.fcov-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
 }
 
-.fcov-sparkline {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.fcov-card-link,
-.fcov-card-link-btn {
-  margin-top: auto;
-  font-size: 12px;
+.fcov-mini-card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
   font-weight: 700;
-  color: var(--fcov-accent);
-  text-align: right;
-  background: none;
-  border: none;
-  padding: 0;
+  border: 1px solid transparent;
   cursor: pointer;
   font-family: inherit;
+}
+
+.fcov-mini-card-chip.is-met {
+  background: var(--fcov-good-bg);
+  color: var(--fcov-good-text);
+}
+
+.fcov-mini-card-chip.is-unmet {
+  background: var(--fcov-bad-bg);
+  color: var(--fcov-bad-text);
+}
+
+@media (max-width: 720px) {
+  .fcov-ledger-head {
+    display: none;
+  }
+  .fcov-ledger-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "goal status"
+      "now now"
+      "todo todo";
+    gap: 8px 12px;
+    padding: 16px;
+  }
+  .fcov-col-goal { grid-area: goal; }
+  .fcov-col-status { grid-area: status; align-self: start; }
+  .fcov-col-now { grid-area: now; }
+  .fcov-col-todo { grid-area: todo; font-size: 12.5px; color: var(--fcov-muted); }
 }
 
 

@@ -259,6 +259,13 @@ function renderFinanceCover() {
     ? storage.getFinanceCardsROI()
     : (fin.cardsROI || []);
 
+  const fmtMoney = (n) => '$' + Math.round(Math.abs(n || 0)).toLocaleString();
+  const fmtCompact = (n) => {
+    const abs = Math.abs(n || 0);
+    if (abs >= 1e6) return '$' + (abs / 1e6).toFixed(2) + 'M';
+    return '$' + Math.round(abs).toLocaleString();
+  };
+
   // Resolve active month
   const availableMonths = monthlySummaries.map(s => s.month).filter(Boolean).sort().reverse();
   if (!selectedFinanceMonth || (availableMonths.length > 0 && !availableMonths.includes(selectedFinanceMonth))) {
@@ -266,7 +273,18 @@ function renderFinanceCover() {
   }
   const activeMonth = selectedFinanceMonth;
   const activeMonthLabel = formatFinanceMonthLabel(activeMonth);
-  const activeSummary = monthlySummaries.find(s => s.month === activeMonth) || { income: 0, outflow: 0 };
+  const shortMonthName = activeMonthLabel.split(' ')[0] || activeMonth;
+  const activeIdx = monthlySummaries.findIndex(s => s.month === activeMonth);
+  const activeSummary = monthlySummaries[activeIdx] || { income: 0, outflow: 0 };
+  const prevSummary = (activeIdx >= 0 && monthlySummaries[activeIdx + 1]) ? monthlySummaries[activeIdx + 1] : null;
+
+  const [mYear, mNum] = activeMonth.split('-').map(Number);
+  const daysInMonth = new Date(mYear, mNum, 0).getDate();
+  const now = new Date();
+  const currentIsoMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const isCurrentMonth = activeMonth === currentIsoMonth;
+  const daysElapsed = isCurrentMonth ? Math.max(1, Math.min(daysInMonth, now.getDate())) : daysInMonth;
+  const daysRemaining = isCurrentMonth ? Math.max(1, daysInMonth - daysElapsed) : 0;
 
   // ------------------------------------------------------------------
   // 1. Spend Less Than What We Make
@@ -276,10 +294,11 @@ function renderFinanceCover() {
   const netCashFlow = monthIncome - monthSpend;
   const isUnderIncome = netCashFlow >= 0;
   const savingsRate = monthIncome > 0 ? Math.round((netCashFlow / monthIncome) * 100) : 0;
-  const spendRatioPct = monthIncome > 0 ? Math.min(100, Math.round((monthSpend / monthIncome) * 100)) : 0;
+  const prevNet = prevSummary ? ((parseFloat(prevSummary.income) || 0) - (parseFloat(prevSummary.outflow) || 0)) : null;
+  const prevMonthName = prevSummary ? (formatFinanceMonthLabel(prevSummary.month).split(' ')[0] || prevSummary.month) : '';
 
   // ------------------------------------------------------------------
-  // 2. Eating Out & Grocery Spends
+  // 2. Groceries & Eating Out
   // ------------------------------------------------------------------
   const transferCats = ['Credit Card Payment', 'Transfer', 'Buy', 'Sell', 'Payment', 'Balance Adjustment'];
   const catActuals = {};
@@ -303,86 +322,98 @@ function renderFinanceCover() {
     return match && parseFloat(match.budget) > 0 ? parseFloat(match.budget) : fallback;
   };
 
-  const eatingActual = Math.max(0, (catActuals['Eating out'] || 0) + (catActuals['Restaurants & Bars'] || 0) + (catActuals['Dining Out'] || 0));
   const groceryActual = Math.max(0, (catActuals['Groceries'] || 0) + (catActuals['Groceries & Nutrition'] || 0));
+  const eatingActual = Math.max(0, (catActuals['Eating out'] || 0) + (catActuals['Restaurants & Bars'] || 0) + (catActuals['Dining Out'] || 0));
+  const groceryBudget = findCatBudget(['groceries', 'groceries & nutrition'], 800);
   const eatingBudget = findCatBudget(['eating out', 'restaurants & bars', 'dining out'], 800);
-  const groceryBudget = findCatBudget(['groceries', 'groceries & nutrition'], 1000);
-  const eatingPct = eatingBudget > 0 ? Math.round((eatingActual / eatingBudget) * 100) : 0;
-  const groceryPct = groceryBudget > 0 ? Math.round((groceryActual / groceryBudget) * 100) : 0;
-  const foodTotalActual = eatingActual + groceryActual;
-  const foodTotalBudget = eatingBudget + groceryBudget;
-  const foodUnder = foodTotalActual <= foodTotalBudget;
+
+  const evalFoodMetric = (label, actual, budget) => {
+    const onPace = isCurrentMonth ? Math.round((actual / daysElapsed) * daysInMonth) : Math.round(actual);
+    const remaining = budget - actual;
+    const isOver = actual > budget;
+    const isWatch = !isOver && isCurrentMonth && onPace > budget * 1.05;
+    const dailySafe = daysRemaining > 0 ? Math.max(0, Math.round(remaining / daysRemaining)) : 0;
+    let status = 'On track';
+    let statusType = 'good';
+    let todo = '';
+
+    if (isOver) {
+      status = 'Over';
+      statusType = 'bad';
+      todo = `Over budget by ${fmtMoney(Math.abs(remaining))}. Pause extras for the rest of ${shortMonthName}.`;
+    } else if (isWatch) {
+      status = 'Watch';
+      statusType = 'watch';
+      todo = `Keep the rest of ${shortMonthName} under ${fmtMoney(remaining)} (about ${fmtMoney(dailySafe)}/day).`;
+    } else {
+      todo = isCurrentMonth
+        ? `${fmtMoney(remaining)} left for ${shortMonthName} (~${fmtMoney(dailySafe)}/day).`
+        : `Finished ${fmtMoney(remaining)} under budget.`;
+    }
+    return { label, actual, budget, onPace, remaining, isOver, isWatch, dailySafe, status, statusType, todo };
+  };
+
+  const grocery = evalFoodMetric('Groceries', groceryActual, groceryBudget);
+  const eating = evalFoodMetric('Eating out', eatingActual, eatingBudget);
 
   // ------------------------------------------------------------------
-  // 3. Keep $250k Liquid Cash (12 Months)
+  // 3. Keep $250k Liquid Cash (Capital One Savings ONLY)
   // ------------------------------------------------------------------
   const LIQUID_TARGET = 250000;
-  const liquidCash = parseFloat(nw.liquidCash) || 275755.25;
-  const liquidDelta = liquidCash - LIQUID_TARGET;
+  const accounts = Array.isArray(nw.accounts) ? nw.accounts : (fin.accounts || []);
+  const capOneSavingsAccs = accounts.filter(a => {
+    const inst = (a.institution || '').toLowerCase();
+    const name = (a.name || '').toLowerCase();
+    return inst.includes('capital one') && name.includes('savings') && !name.includes('kids');
+  });
+  const capOneSavingsTotal = capOneSavingsAccs.length > 0
+    ? capOneSavingsAccs.reduce((sum, a) => sum + (parseFloat(a.balance) || 0), 0)
+    : 217743.44;
+
+  const liquidDelta = capOneSavingsTotal - LIQUID_TARGET;
   const liquidOnTarget = liquidDelta >= 0;
-  const liquidPct = Math.min(100, Math.round((liquidCash / LIQUID_TARGET) * 100));
-  const targetMonthlyBurn = LIQUID_TARGET / 12; // ~$20,833/mo for 12-month target
-  const runwayMonthsAt250kPace = (liquidCash / targetMonthlyBurn).toFixed(1);
+  const runwayMonths = (capOneSavingsTotal / (LIQUID_TARGET / 12)).toFixed(1);
 
   // ------------------------------------------------------------------
-  // 4. CC ROI for Annual Fees & What I Need To Do
+  // 4. CC ROI for Annual Fees & Which Cards Met ROI
   // ------------------------------------------------------------------
   let totalFees = 0;
   let totalRedeemed = 0;
-  const actionItems = [];
 
   const cardSummaries = cards.map(c => {
     const fee = parseFloat(c.annualFee) || 0;
     totalFees += fee;
-    let cardRedeemed = 0;
-    const cardUnclaimed = [];
+    let redeemed = 0;
+    const unclaimed = [];
 
     (c.benefits || []).forEach(b => {
       const maxVal = parseFloat(b.maxVal) || 0;
       const val = (b.realizedValue !== undefined) ? (parseFloat(b.realizedValue) || 0) : (b.realized ? maxVal : 0);
-      cardRedeemed += val;
+      redeemed += val;
       totalRedeemed += val;
       const rem = Math.max(0, maxVal - val);
       if (rem >= 5) {
-        cardUnclaimed.push({
-          cardId: c.id,
-          cardName: c.shortName || c.name || 'Card',
-          benefitName: b.name || 'Benefit',
-          cadence: b.cadence || b.category || '',
-          remaining: rem,
-          maxVal,
-          realized: val
-        });
+        unclaimed.push({ name: b.name || 'Benefit', rem, cadence: b.cadence || b.category || '' });
       }
     });
 
-    const net = cardRedeemed - fee;
-    cardUnclaimed.forEach(item => {
-      actionItems.push({ ...item, cardNet: net });
-    });
-
+    unclaimed.sort((a, b) => b.rem - a.rem);
+    const net = redeemed - fee;
+    const met = redeemed >= fee;
     return {
       id: c.id,
       name: c.shortName || c.name || 'Card',
       fee,
-      redeemed: cardRedeemed,
+      redeemed,
       net,
-      pct: fee > 0 ? Math.round((cardRedeemed / fee) * 100) : 100
+      met,
+      topPerk: unclaimed[0] || null
     };
   });
 
-  // Sort action items: cards currently below breakeven first, then highest unclaimed $ value
-  actionItems.sort((a, b) => {
-    const aNeg = a.cardNet < 0 ? 1 : 0;
-    const bNeg = b.cardNet < 0 ? 1 : 0;
-    if (aNeg !== bNeg) return bNeg - aNeg;
-    return b.remaining - a.remaining;
-  });
-
   const totalCcNet = totalRedeemed - totalFees;
-  const totalCcPct = totalFees > 0 ? Math.round((totalRedeemed / totalFees) * 100) : 0;
-  const totalLeftOnTable = actionItems.reduce((sum, i) => sum + i.remaining, 0);
-  const topActions = actionItems.slice(0, 6);
+  const metCards = cardSummaries.filter(c => c.met);
+  const unmetCards = cardSummaries.filter(c => !c.met);
 
   // ------------------------------------------------------------------
   // 5. Net Worth
@@ -390,59 +421,108 @@ function renderFinanceCover() {
   const totalAssets = parseFloat(nw.totalAssets) || 6506243.67;
   const totalLiabilities = parseFloat(nw.totalLiabilities) || 290484.68;
   const netWorth = parseFloat(nw.netWorth) || (totalAssets - totalLiabilities);
-  const asOfDate = nw.asOfDate || '';
   const milestones = Array.isArray(nw.milestones) ? nw.milestones : [];
-
   let nwGain = 0;
   let nwGainPct = '0.0';
-  let sparklineSvg = '';
   if (milestones.length >= 2) {
     const firstM = milestones[0];
     const lastM = milestones[milestones.length - 1];
     nwGain = (lastM.netWorth || 0) - (firstM.netWorth || 0);
     nwGainPct = firstM.netWorth > 0 ? ((nwGain / firstM.netWorth) * 100).toFixed(1) : '0.0';
-
-    const vals = milestones.map(m => m.netWorth || 0);
-    const minV = Math.min(...vals);
-    const maxV = Math.max(...vals);
-    const span = Math.max(1, maxV - minV);
-    const w = 260;
-    const h = 52;
-    const padX = 6;
-    const padY = 8;
-    const pts = vals.map((v, idx) => {
-      const x = padX + (idx / (vals.length - 1)) * (w - padX * 2);
-      const y = h - padY - ((v - minV) / span) * (h - padY * 2);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    });
-    const lastPt = pts[pts.length - 1].split(',');
-    const areaPts = `${padX},${h - 2} ${pts.join(' ')} ${w - padX},${h - 2}`;
-
-    sparklineSvg = `
-      <svg class="fcov-sparkline" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="fcovNwGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4338CA" stop-opacity="0.24"/>
-            <stop offset="100%" stop-color="#4338CA" stop-opacity="0.0"/>
-          </linearGradient>
-        </defs>
-        <polygon points="${areaPts}" fill="url(#fcovNwGrad)"/>
-        <polyline points="${pts.join(' ')}" fill="none" stroke="var(--fcov-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3.6" fill="var(--fcov-accent)"/>
-      </svg>
-    `;
   }
 
-  const fmtMoney = (n) => '$' + Math.round(Math.abs(n || 0)).toLocaleString();
+  // ------------------------------------------------------------------
+  // Build Top "Things to Watch / Do" Widgets
+  // ------------------------------------------------------------------
+  const actionWidgets = [];
+
+  if (!isUnderIncome) {
+    actionWidgets.push({
+      kicker: activeMonthLabel,
+      title: `Spending is ${fmtMoney(netCashFlow)} over income`,
+      body: `Spent ${fmtMoney(monthSpend)} vs ${fmtMoney(monthIncome)} income. Review outliers to pull back into surplus.`,
+      tab: 'burn',
+      tone: 'bad'
+    });
+  }
+
+  if (unmetCards.length > 0) {
+    const topCard = unmetCards[0];
+    const extraCount = unmetCards.length - 1;
+    const perkHint = topCard.topPerk
+      ? `Use ${topCard.topPerk.name} (${fmtMoney(topCard.topPerk.rem)}) on ${topCard.name}`
+      : `Claim credits on ${topCard.name}`;
+    actionWidgets.push({
+      kicker: `Card ROI · ${metCards.length} of ${cardSummaries.length} met`,
+      title: `${unmetCards.length} card${unmetCards.length > 1 ? 's' : ''} below annual fee`,
+      body: `${perkHint}${extraCount > 0 ? ` — plus ${unmetCards.slice(1).map(c => c.name).join(', ')}` : ''}.`,
+      tab: 'subscriptions',
+      cardId: topCard.id,
+      tone: 'watch'
+    });
+  }
+
+  if (!liquidOnTarget) {
+    actionWidgets.push({
+      kicker: 'Capital One Savings',
+      title: `Build ${fmtMoney(liquidDelta)} to hit $250k`,
+      body: `360 Performance Savings is at ${fmtMoney(capOneSavingsTotal)} (${runwayMonths} mo). Transfer surplus cash to close the gap.`,
+      tab: 'runway',
+      tone: 'watch'
+    });
+  }
+
+  if (grocery.isOver || grocery.isWatch) {
+    actionWidgets.push({
+      kicker: `Rest of ${shortMonthName}`,
+      title: grocery.isOver ? `Groceries over by ${fmtMoney(grocery.remaining)}` : `Hold groceries to ${fmtMoney(grocery.remaining)}`,
+      body: grocery.isOver
+        ? `Spent ${fmtMoney(grocery.actual)} of ${fmtMoney(grocery.budget)} budget.`
+        : `About ${fmtMoney(grocery.dailySafe)}/day. At today's pace you'd finish at ${fmtMoney(grocery.onPace)}.`,
+      tab: 'budget',
+      tone: grocery.isOver ? 'bad' : 'watch'
+    });
+  }
+
+  if (eating.isOver || eating.isWatch) {
+    actionWidgets.push({
+      kicker: `Rest of ${shortMonthName}`,
+      title: eating.isOver ? `Eating out over by ${fmtMoney(eating.remaining)}` : `Hold eating out to ${fmtMoney(eating.remaining)}`,
+      body: eating.isOver
+        ? `Spent ${fmtMoney(eating.actual)} of ${fmtMoney(eating.budget)} budget.`
+        : `About ${fmtMoney(eating.dailySafe)}/day. At today's pace you'd finish at ${fmtMoney(eating.onPace)}.`,
+      tab: 'budget',
+      tone: eating.isOver ? 'bad' : 'watch'
+    });
+  }
+
+  // Summary sentence counts
+  const goalStatuses = [
+    { name: 'cash flow', ok: isUnderIncome },
+    { name: 'groceries', ok: !grocery.isOver && !grocery.isWatch },
+    { name: 'eating out', ok: !eating.isOver && !eating.isWatch },
+    { name: 'Capital One savings', ok: liquidOnTarget },
+    { name: 'card ROI', ok: unmetCards.length === 0 },
+    { name: 'net worth', ok: true }
+  ];
+  const onTrackCount = goalStatuses.filter(g => g.ok).length;
+  const needsLook = goalStatuses.filter(g => !g.ok).map(g => g.name);
+  const summaryLine = needsLook.length === 0
+    ? `All ${goalStatuses.length} goals are on track.`
+    : `${onTrackCount} goals on track, ${needsLook.length} need${needsLook.length === 1 ? 's' : ''} a look: ${needsLook.join(', ')}.`;
+
+  const ccTodoText = unmetCards.length === 0
+    ? `All ${cardSummaries.length} cards have met their annual fee.`
+    : unmetCards.map(c => c.topPerk ? `${c.name}: use ${c.topPerk.name} (${fmtMoney(c.topPerk.rem)})` : `${c.name}: needs ${fmtMoney(c.net)}`).join(' · ');
 
   container.innerHTML = `
     <div class="fcov-wrap">
 
-      <!-- Top Header & Month Selector -->
+      <!-- Clean Editorial Header -->
       <div class="fcov-header">
         <div>
-          <span class="fcov-kicker">Money Cover</span>
-          <h2 class="fcov-title">Your 5 Money Goals</h2>
+          <h2 class="fcov-title">Money &middot; ${escapeHtml(activeMonthLabel)}</h2>
+          <p class="fcov-summary-line">${escapeHtml(summaryLine)}</p>
         </div>
         ${availableMonths.length > 0 ? `
           <select class="fcov-month-select" onchange="setFinanceCoverMonth(this.value)" aria-label="Select month">
@@ -451,226 +531,151 @@ function renderFinanceCover() {
         ` : ''}
       </div>
 
-      <!-- 1. GOAL 1: SPEND LESS THAN WHAT WE MAKE (Midnight Slate Hero Card) -->
-      <section class="fcov-hero-card" onclick="switchFinanceSubTab('burn')" role="button" tabindex="0">
-        <div class="fcov-card-top">
-          <div>
-            <span class="fcov-goal-num is-hero">01 · Cash Flow</span>
-            <h3 class="fcov-hero-heading">Spend less than we make</h3>
-          </div>
-          <span class="fcov-status-pill ${isUnderIncome ? 'is-hero-good' : 'is-hero-bad'}">
-            ${isUnderIncome ? `+${fmtMoney(netCashFlow)} surplus` : `-${fmtMoney(netCashFlow)} over`}
-          </span>
+      <!-- TOP ACTION / WATCH WIDGETS -->
+      ${actionWidgets.length === 0 ? `
+        <div class="fcov-all-good-banner">
+          <span>✨</span>
+          <span>Everything is on track — nothing urgent to do right now.</span>
         </div>
-
-        <div class="fcov-hero-metrics">
-          <div>
-            <div class="fcov-hero-sub">Income (${activeMonthLabel})</div>
-            <div class="fcov-hero-val num-mono">${fmtMoney(monthIncome)}</div>
-          </div>
-          <div>
-            <div class="fcov-hero-sub">Total Spend</div>
-            <div class="fcov-hero-val num-mono">${fmtMoney(monthSpend)}</div>
-          </div>
-          <div>
-            <div class="fcov-hero-sub">Savings Rate</div>
-            <div class="fcov-hero-val num-mono">${savingsRate}%</div>
+      ` : `
+        <div class="fcov-action-section">
+          <div class="fcov-action-label">${actionWidgets.length} thing${actionWidgets.length === 1 ? '' : 's'} to watch or do</div>
+          <div class="fcov-action-grid">
+            ${actionWidgets.map(w => `
+              <button type="button" class="fcov-action-card is-${w.tone}"
+                onclick="${w.cardId ? `openFinanceCoverCardRoi('${w.cardId}')` : `switchFinanceSubTab('${w.tab}')`}">
+                <span class="fcov-action-kicker">${escapeHtml(w.kicker)}</span>
+                <span class="fcov-action-title">${escapeHtml(w.title)}</span>
+                <span class="fcov-action-body">${escapeHtml(w.body)}</span>
+              </button>
+            `).join('')}
           </div>
         </div>
+      `}
 
-        <div class="fcov-hero-bar-wrap">
-          <div class="fcov-hero-bar-track">
-            <div class="fcov-hero-bar-fill ${isUnderIncome ? '' : 'is-over'}" style="width:${spendRatioPct}%;"></div>
+      <!-- CLEAN EXECUTIVE TABLE VIEW (ALL GOALS) -->
+      <div class="fcov-ledger-card">
+        <div class="fcov-ledger-head">
+          <span>Goal</span>
+          <span>Now</span>
+          <span>Status</span>
+          <span>What to do</span>
+        </div>
+
+        <!-- Row 1: Spend less than we make -->
+        <div class="fcov-ledger-row" onclick="switchFinanceSubTab('burn')" role="button" tabindex="0">
+          <div class="fcov-col-goal">
+            <div class="fcov-goal-name">Spend less than we make</div>
+            <div class="fcov-goal-sub">${fmtMoney(monthIncome)} in &middot; ${fmtMoney(monthSpend)} out</div>
           </div>
-          <div class="fcov-hero-bar-foot">
-            <span>Spent ${spendRatioPct}% of income</span>
-            <span>Open Cash Flow →</span>
+          <div class="fcov-col-now">
+            <div class="fcov-now-val num-mono">${isUnderIncome ? '+' : '-'}${fmtMoney(netCashFlow)}</div>
+            <div class="fcov-now-sub">${shortMonthName} &middot; ${isUnderIncome ? `saved ${savingsRate}%` : 'over income'}</div>
+          </div>
+          <div class="fcov-col-status">
+            <span class="fcov-pill ${isUnderIncome ? 'is-good' : 'is-bad'}">${isUnderIncome ? 'On track' : 'Over'}</span>
+          </div>
+          <div class="fcov-col-todo">
+            ${isUnderIncome
+              ? `Nothing.${prevNet !== null ? ` ${prevMonthName} was ${prevNet >= 0 ? '+' : '-'}${fmtMoney(prevNet)}.` : ''}`
+              : `Trim ${fmtMoney(netCashFlow)} to finish in surplus.`}
           </div>
         </div>
-      </section>
 
-      <!-- 2-COLUMN GRID: GOAL 2 (Food) & GOAL 3 ($250k Liquid Cash) -->
-      <div class="fcov-grid-2">
+        <!-- Row 2: Groceries -->
+        <div class="fcov-ledger-row" onclick="switchFinanceSubTab('budget')" role="button" tabindex="0">
+          <div class="fcov-col-goal">
+            <div class="fcov-goal-name">Groceries</div>
+            <div class="fcov-goal-sub">Budget ${fmtMoney(grocery.budget)}</div>
+          </div>
+          <div class="fcov-col-now">
+            <div class="fcov-now-val num-mono">${fmtMoney(grocery.actual)}</div>
+            <div class="fcov-now-sub">${isCurrentMonth ? `On pace for ${fmtMoney(grocery.onPace)}` : `${Math.round((grocery.actual / grocery.budget) * 100)}% of budget`}</div>
+          </div>
+          <div class="fcov-col-status">
+            <span class="fcov-pill is-${grocery.statusType}">${grocery.status}</span>
+          </div>
+          <div class="fcov-col-todo">${escapeHtml(grocery.todo)}</div>
+        </div>
 
-        <!-- GOAL 2: EATING OUT & GROCERIES -->
-        <section class="fcov-card" onclick="switchFinanceSubTab('budget')" role="button" tabindex="0">
-          <div class="fcov-card-top">
-            <div>
-              <span class="fcov-goal-num">02 · Food Watch</span>
-              <h3 class="fcov-card-title">Eating Out &amp; Groceries</h3>
-            </div>
-            <span class="fcov-status-pill ${foodUnder ? 'is-good' : 'is-bad'}">
-              ${fmtMoney(foodTotalActual)} / ${fmtMoney(foodTotalBudget)}
+        <!-- Row 3: Eating out -->
+        <div class="fcov-ledger-row" onclick="switchFinanceSubTab('budget')" role="button" tabindex="0">
+          <div class="fcov-col-goal">
+            <div class="fcov-goal-name">Eating out</div>
+            <div class="fcov-goal-sub">Budget ${fmtMoney(eating.budget)}</div>
+          </div>
+          <div class="fcov-col-now">
+            <div class="fcov-now-val num-mono">${fmtMoney(eating.actual)}</div>
+            <div class="fcov-now-sub">${isCurrentMonth ? `On pace for ${fmtMoney(eating.onPace)}` : `${Math.round((eating.actual / eating.budget) * 100)}% of budget`}</div>
+          </div>
+          <div class="fcov-col-status">
+            <span class="fcov-pill is-${eating.statusType}">${eating.status}</span>
+          </div>
+          <div class="fcov-col-todo">${escapeHtml(eating.todo)}</div>
+        </div>
+
+        <!-- Row 4: Liquid cash (Capital One Savings only) -->
+        <div class="fcov-ledger-row" onclick="switchFinanceSubTab('runway')" role="button" tabindex="0">
+          <div class="fcov-col-goal">
+            <div class="fcov-goal-name">Liquid cash</div>
+            <div class="fcov-goal-sub">Capital One Savings &middot; Floor $250,000</div>
+          </div>
+          <div class="fcov-col-now">
+            <div class="fcov-now-val num-mono">${fmtMoney(capOneSavingsTotal)}</div>
+            <div class="fcov-now-sub">${runwayMonths} months covered</div>
+          </div>
+          <div class="fcov-col-status">
+            <span class="fcov-pill ${liquidOnTarget ? 'is-good' : 'is-watch'}">${liquidOnTarget ? 'On track' : 'Below floor'}</span>
+          </div>
+          <div class="fcov-col-todo">
+            ${liquidOnTarget ? `${fmtMoney(liquidDelta)} above the $250k floor.` : `${fmtMoney(liquidDelta)} below the $250k floor.`}
+          </div>
+        </div>
+
+        <!-- Row 5: Card ROI (with per-card met/unmet pills!) -->
+        <div class="fcov-ledger-row" onclick="switchFinanceSubTab('subscriptions')" role="button" tabindex="0">
+          <div class="fcov-col-goal">
+            <div class="fcov-goal-name">Card ROI</div>
+            <div class="fcov-goal-sub">Fees ${fmtMoney(totalFees)} &middot; ${metCards.length} of ${cardSummaries.length} met</div>
+          </div>
+          <div class="fcov-col-now">
+            <div class="fcov-now-val num-mono">${totalCcNet >= 0 ? '+' : '-'}${fmtMoney(totalCcNet)}</div>
+            <div class="fcov-now-sub">${fmtMoney(totalRedeemed)} value used</div>
+          </div>
+          <div class="fcov-col-status">
+            <span class="fcov-pill ${unmetCards.length === 0 ? 'is-good' : 'is-watch'}">
+              ${unmetCards.length === 0 ? 'All met ✓' : `${unmetCards.length} to go`}
             </span>
           </div>
-
-          <div class="fcov-food-rows">
-            <div class="fcov-food-row">
-              <div class="fcov-food-row-head">
-                <span class="fcov-food-name">🍽️ Eating out</span>
-                <span class="fcov-food-nums num-mono">
-                  <strong>${fmtMoney(eatingActual)}</strong>
-                  <span class="fcov-muted">/ ${fmtMoney(eatingBudget)}</span>
-                </span>
-              </div>
-              <div class="fcov-bar-track">
-                <div class="fcov-bar-fill ${eatingActual > eatingBudget ? 'is-bad' : 'is-violet'}" style="width:${Math.min(100, eatingPct)}%;"></div>
-              </div>
-              <div class="fcov-food-sub">
-                <span>${eatingPct}% used</span>
-                <span>${eatingActual <= eatingBudget ? `${fmtMoney(eatingBudget - eatingActual)} left` : `${fmtMoney(eatingActual - eatingBudget)} over`}</span>
-              </div>
-            </div>
-
-            <div class="fcov-food-row">
-              <div class="fcov-food-row-head">
-                <span class="fcov-food-name">🛒 Groceries</span>
-                <span class="fcov-food-nums num-mono">
-                  <strong>${fmtMoney(groceryActual)}</strong>
-                  <span class="fcov-muted">/ ${fmtMoney(groceryBudget)}</span>
-                </span>
-              </div>
-              <div class="fcov-bar-track">
-                <div class="fcov-bar-fill ${groceryActual > groceryBudget ? 'is-bad' : 'is-teal'}" style="width:${Math.min(100, groceryPct)}%;"></div>
-              </div>
-              <div class="fcov-food-sub">
-                <span>${groceryPct}% used</span>
-                <span>${groceryActual <= groceryBudget ? `${fmtMoney(groceryBudget - groceryActual)} left` : `${fmtMoney(groceryActual - groceryBudget)} over`}</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="fcov-card-link">Open Budget Guardrails →</div>
-        </section>
-
-        <!-- GOAL 3: $250K LIQUID CASH (12 MONTHS) -->
-        <section class="fcov-card" onclick="switchFinanceSubTab('runway')" role="button" tabindex="0">
-          <div class="fcov-card-top">
-            <div>
-              <span class="fcov-goal-num">03 · Safety Net</span>
-              <h3 class="fcov-card-title">$250k Liquid Cash</h3>
-            </div>
-            <span class="fcov-status-pill ${liquidOnTarget ? 'is-good' : 'is-bad'}">
-              ${liquidOnTarget ? 'On Target ✓' : `${fmtMoney(liquidDelta)} short`}
-            </span>
-          </div>
-
-          <div class="fcov-big-num-row">
-            <div class="fcov-big-num num-mono">${fmtMoney(liquidCash)}</div>
-            <div class="fcov-big-sub">
-              ${liquidOnTarget
-                ? `<span class="fcov-text-good">+${fmtMoney(liquidDelta)} above $250k floor</span>`
-                : `<span class="fcov-text-bad">${fmtMoney(liquidDelta)} below $250k floor</span>`}
-            </div>
-          </div>
-
-          <div class="fcov-bar-track" style="height: 10px;">
-            <div class="fcov-bar-fill ${liquidOnTarget ? 'is-teal' : 'is-bad'}" style="width:${liquidPct}%;"></div>
-          </div>
-
-          <div class="fcov-cash-meta">
-            <div class="fcov-mini-stat">
-              <span class="fcov-mini-label">Runway (at $250k/yr)</span>
-              <strong class="num-mono">${runwayMonthsAt250kPace} months</strong>
-            </div>
-            <div class="fcov-mini-stat">
-              <span class="fcov-mini-label">Target Floor</span>
-              <strong class="num-mono">$250,000 (12 mo)</strong>
-            </div>
-          </div>
-
-          <div class="fcov-card-link">Open Cash &amp; Runway →</div>
-        </section>
-      </div>
-
-      <!-- GOAL 4: CC ROI FOR ANNUAL FEES & WHAT I NEED TO DO -->
-      <section class="fcov-card">
-        <div class="fcov-card-top">
-          <div>
-            <span class="fcov-goal-num">04 · Card Annual Fees</span>
-            <h3 class="fcov-card-title">CC ROI &amp; What To Do</h3>
-          </div>
-          <span class="fcov-status-pill ${totalCcNet >= 0 ? 'is-good' : 'is-bad'}">
-            ${totalCcNet >= 0 ? `+${fmtMoney(totalCcNet)}` : `-${fmtMoney(totalCcNet)}`} Net (${totalCcPct}%)
-          </span>
-        </div>
-
-        <div class="fcov-cc-summary-row">
-          <span>Annual Fees: <strong class="num-mono">${fmtMoney(totalFees)}</strong></span>
-          <span>&bull;</span>
-          <span>Redeemed: <strong class="num-mono">${fmtMoney(totalRedeemed)}</strong></span>
-          <span>&bull;</span>
-          <span>Unclaimed left: <strong class="num-mono">${fmtMoney(totalLeftOnTable)}</strong></span>
-        </div>
-
-        <!-- 4 Per-Card Quick Pills -->
-        <div class="fcov-cc-pills">
-          ${cardSummaries.map(c => `
-            <button type="button" class="fcov-cc-pill ${c.net >= 0 ? 'is-pos' : 'is-neg'}" onclick="openFinanceCoverCardRoi('${c.id}')">
-              <span class="fcov-cc-pill-name">${escapeHtml(c.name)}</span>
-              <span class="fcov-cc-pill-val num-mono">${c.net >= 0 ? '+' : '-'}${fmtMoney(c.net)}</span>
-            </button>
-          `).join('')}
-        </div>
-
-        <!-- Actionable Checklist: What I Need To Do -->
-        <div class="fcov-todo-block">
-          <div class="fcov-todo-head">
-            <span>What I need to do next</span>
-            <span class="fcov-muted">${actionItems.length} unclaimed perk${actionItems.length === 1 ? '' : 's'}</span>
-          </div>
-          ${topActions.length === 0 ? `
-            <div class="fcov-todo-empty">All annual fee credits are claimed — great job!</div>
-          ` : `
-            <div class="fcov-todo-list">
-              ${topActions.map(item => `
-                <button type="button" class="fcov-todo-row" onclick="openFinanceCoverCardRoi('${item.cardId}')">
-                  <div class="fcov-todo-left">
-                    <span class="fcov-todo-card-tag">${escapeHtml(item.cardName)}</span>
-                    <span class="fcov-todo-name">${escapeHtml(item.benefitName)}</span>
-                    ${item.cadence ? `<span class="fcov-todo-cadence">${escapeHtml(item.cadence)}</span>` : ''}
-                  </div>
-                  <span class="fcov-todo-amt num-mono">${fmtMoney(item.remaining)} left →</span>
+          <div class="fcov-col-todo">
+            <div>${escapeHtml(ccTodoText)}</div>
+            <div class="fcov-card-chips" onclick="event.stopPropagation()">
+              ${cardSummaries.map(c => `
+                <button type="button" class="fcov-mini-card-chip ${c.met ? 'is-met' : 'is-unmet'}" onclick="openFinanceCoverCardRoi('${c.id}')">
+                  <span>${escapeHtml(c.name)}</span>
+                  <strong>${c.met ? '✓' : `-${fmtMoney(c.net)}`}</strong>
                 </button>
               `).join('')}
             </div>
-          `}
-        </div>
-
-        <button type="button" class="fcov-card-link-btn" onclick="switchFinanceSubTab('subscriptions')">
-          Manage all cards &amp; credits →
-        </button>
-      </section>
-
-      <!-- GOAL 5: NET WORTH -->
-      <section class="fcov-card" onclick="switchFinanceSubTab('runway')" role="button" tabindex="0">
-        <div class="fcov-card-top">
-          <div>
-            <span class="fcov-goal-num">05 · Long-Term Wealth</span>
-            <h3 class="fcov-card-title">Net Worth</h3>
           </div>
-          ${milestones.length >= 2 ? `
-            <span class="fcov-status-pill ${nwGain >= 0 ? 'is-good' : 'is-bad'}">
-              ${nwGain >= 0 ? '+' : '-'}${fmtMoney(nwGain)} (${nwGain >= 0 ? '+' : ''}${nwGainPct}%)
-            </span>
-          ` : ''}
         </div>
 
-        <div class="fcov-nw-body">
-          <div>
-            <div class="fcov-big-num num-mono">${fmtMoney(netWorth)}</div>
-            <div class="fcov-nw-split">
-              <span>Assets <strong class="num-mono">${fmtMoney(totalAssets)}</strong></span>
-              <span>&bull;</span>
-              <span>Liabilities <strong class="num-mono">${fmtMoney(totalLiabilities)}</strong></span>
-              ${asOfDate ? `<span>&bull; As of ${escapeHtml(asOfDate)}</span>` : ''}
-            </div>
+        <!-- Row 6: Net worth -->
+        <div class="fcov-ledger-row" onclick="switchFinanceSubTab('runway')" role="button" tabindex="0">
+          <div class="fcov-col-goal">
+            <div class="fcov-goal-name">Net worth</div>
+            <div class="fcov-goal-sub">Assets ${fmtCompact(totalAssets)} &middot; Debt ${fmtCompact(totalLiabilities)}</div>
           </div>
-          ${sparklineSvg ? `<div class="fcov-sparkline-box">${sparklineSvg}</div>` : ''}
+          <div class="fcov-col-now">
+            <div class="fcov-now-val num-mono">${fmtCompact(netWorth)}</div>
+            <div class="fcov-now-sub">${milestones.length >= 2 ? `${nwGain >= 0 ? '+' : '-'}${fmtMoney(nwGain)} since May` : 'Verified balances'}</div>
+          </div>
+          <div class="fcov-col-status">
+            <span class="fcov-pill is-good">${milestones.length >= 2 ? `${nwGain >= 0 ? 'Up' : 'Down'} ${Math.abs(parseFloat(nwGainPct))}%` : 'On track'}</span>
+          </div>
+          <div class="fcov-col-todo">Nothing.</div>
         </div>
-
-        <div class="fcov-card-link">Open Net Worth &amp; Investments →</div>
-      </section>
+      </div>
 
     </div>
   `;
