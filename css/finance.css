@@ -6851,43 +6851,51 @@ body.dark-mode .finance-perf-table tfoot td {
 }
 
 /* ==========================================================================
-   Money Cover Page (Action Widgets + Clean Executive Ledger — Midnight Slate)
+   Money Cover Page (Nordic Fjord Watercolor Palette — Pulled from Board)
+   - Fjord Navy: #1E354D   - Glacier Mist: #DCE7F5   - Fjord Teal: #2A656B
+   - Periwinkle: #DDE2F5   - Cranberry Berry: #9E3B37
    ========================================================================== */
 :root {
-  --fcov-accent: #A5B4FC;
+  --fcov-navy: #93B4D8;
+  --fcov-accent: #93B4D8;
   --fcov-card-bg: var(--card, #181A33);
   --fcov-card-border: var(--line, #2E3060);
-  --fcov-surface-sub: var(--bg, #0F1020);
+  --fcov-surface-sub: rgba(30, 53, 77, 0.28);
   --fcov-text: var(--text, #EDEEFF);
   --fcov-muted: var(--muted, #9496BC);
 
-  --fcov-good-bg: rgba(13, 152, 186, 0.20);
-  --fcov-good-text: #5EEAD4;
-  --fcov-watch-bg: rgba(124, 58, 237, 0.22);
-  --fcov-watch-border: rgba(167, 139, 250, 0.36);
-  --fcov-watch-text: #DDD6FE;
-  --fcov-bad-bg: rgba(225, 29, 72, 0.22);
-  --fcov-bad-border: rgba(251, 113, 133, 0.38);
-  --fcov-bad-text: #FDA4AF;
+  --fcov-good-bg: rgba(42, 101, 107, 0.28);
+  --fcov-good-text: #86D2D6;
+  --fcov-watch-bg: rgba(158, 59, 55, 0.22);
+  --fcov-watch-border: rgba(217, 130, 126, 0.36);
+  --fcov-watch-text: #F2B5B2;
+  --fcov-bad-bg: rgba(158, 59, 55, 0.30);
+  --fcov-bad-border: rgba(226, 138, 134, 0.48);
+  --fcov-bad-text: #FCA5A5;
+  --fcov-mist-bg: rgba(53, 92, 132, 0.26);
+  --fcov-mist-text: #BFD7F2;
 }
 
 :root[data-theme="light"],
 [data-theme="light"] {
-  --fcov-accent: #312E81;
+  --fcov-navy: #1E354D;
+  --fcov-accent: #284461;
   --fcov-card-bg: #FFFFFF;
-  --fcov-card-border: rgba(203, 208, 238, 0.9);
-  --fcov-surface-sub: #F4F5FC;
-  --fcov-text: #1A1B3A;
-  --fcov-muted: #5A5D88;
+  --fcov-card-border: #D4DFEC;
+  --fcov-surface-sub: #F2F6FA;
+  --fcov-text: #1E354D;
+  --fcov-muted: #566C82;
 
-  --fcov-good-bg: rgba(13, 148, 136, 0.12);
-  --fcov-good-text: #0F766E;
-  --fcov-watch-bg: #F1ECFE;
-  --fcov-watch-border: rgba(109, 40, 217, 0.26);
-  --fcov-watch-text: #5B21B6;
-  --fcov-bad-bg: #FCECF3;
-  --fcov-bad-border: rgba(190, 24, 93, 0.28);
-  --fcov-bad-text: #BE123C;
+  --fcov-good-bg: #DDEEEF;
+  --fcov-good-text: #22595F;
+  --fcov-watch-bg: #F8ECEB;
+  --fcov-watch-border: #E2BEBC;
+  --fcov-watch-text: #9E3B37;
+  --fcov-bad-bg: #F6DFDD;
+  --fcov-bad-border: #D9A29F;
+  --fcov-bad-text: #8C2F2B;
+  --fcov-mist-bg: #DCE7F5;
+  --fcov-mist-text: #284461;
 }
 
 .fcov-wrap {
@@ -7141,7 +7149,118 @@ body.dark-mode .finance-perf-table tfoot td {
   color: var(--fcov-bad-text);
 }
 
+/* Per-Benefit Breakout under Card ROI */
+.fcov-ledger-row-cc {
+  border-bottom: none;
+}
+
+.fcov-cc-breakout {
+  background: var(--fcov-surface-sub);
+  border-top: 1px dashed var(--fcov-card-border);
+  border-bottom: 1px solid var(--fcov-card-border);
+  padding: 12px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fcov-cc-breakout-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fcov-muted);
+}
+
+.fcov-cc-breakout-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fcov-benefit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--fcov-card-bg);
+  border: 1px solid var(--fcov-card-border);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+
+.fcov-benefit-row:hover {
+  border-color: var(--fcov-accent);
+  transform: translateX(2px);
+}
+
+.fcov-benefit-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.fcov-benefit-card {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.fcov-benefit-card.is-unmet {
+  background: var(--fcov-watch-bg);
+  color: var(--fcov-watch-text);
+}
+
+.fcov-benefit-card.is-met {
+  background: var(--fcov-mist-bg);
+  color: var(--fcov-mist-text);
+}
+
+.fcov-benefit-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fcov-text);
+}
+
+.fcov-benefit-cadence {
+  font-size: 11.5px;
+  color: var(--fcov-muted);
+}
+
+.fcov-benefit-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.fcov-benefit-rem {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--fcov-accent);
+}
+
+.fcov-benefit-arrow {
+  font-size: 12px;
+  color: var(--fcov-muted);
+}
+
 @media (max-width: 720px) {
+  .fcov-cc-breakout {
+    padding: 12px 14px 14px;
+  }
   .fcov-ledger-head {
     display: none;
   }

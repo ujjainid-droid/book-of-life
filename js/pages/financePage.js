@@ -407,8 +407,29 @@ function renderFinanceCover() {
       redeemed,
       net,
       met,
+      unclaimed,
       topPerk: unclaimed[0] || null
     };
+  });
+
+  // Flatten all benefits that still need to be used up (unmet cards first, then highest $ remaining)
+  const allUnclaimedBenefits = [];
+  cardSummaries.forEach(c => {
+    (c.unclaimed || []).forEach(u => {
+      allUnclaimedBenefits.push({
+        cardId: c.id,
+        cardName: c.name,
+        cardMet: c.met,
+        cardNet: c.net,
+        benefitName: u.name,
+        cadence: u.cadence,
+        rem: u.rem
+      });
+    });
+  });
+  allUnclaimedBenefits.sort((a, b) => {
+    if (a.cardMet !== b.cardMet) return a.cardMet ? 1 : -1;
+    return b.rem - a.rem;
   });
 
   const totalCcNet = totalRedeemed - totalFees;
@@ -632,8 +653,8 @@ function renderFinanceCover() {
           </div>
         </div>
 
-        <!-- Row 5: Card ROI (with per-card met/unmet pills!) -->
-        <div class="fcov-ledger-row" onclick="switchFinanceSubTab('subscriptions')" role="button" tabindex="0">
+        <!-- Row 5: Card ROI (with per-card met/unmet chips + per-benefit breakout) -->
+        <div class="fcov-ledger-row fcov-ledger-row-cc" onclick="switchFinanceSubTab('subscriptions')" role="button" tabindex="0">
           <div class="fcov-col-goal">
             <div class="fcov-goal-name">Card ROI</div>
             <div class="fcov-goal-sub">Fees ${fmtMoney(totalFees)} &middot; ${metCards.length} of ${cardSummaries.length} met</div>
@@ -648,8 +669,7 @@ function renderFinanceCover() {
             </span>
           </div>
           <div class="fcov-col-todo">
-            <div>${escapeHtml(ccTodoText)}</div>
-            <div class="fcov-card-chips" onclick="event.stopPropagation()">
+            <div class="fcov-card-chips" style="margin-top:0;" onclick="event.stopPropagation()">
               ${cardSummaries.map(c => `
                 <button type="button" class="fcov-mini-card-chip ${c.met ? 'is-met' : 'is-unmet'}" onclick="openFinanceCoverCardRoi('${c.id}')">
                   <span>${escapeHtml(c.name)}</span>
@@ -659,6 +679,31 @@ function renderFinanceCover() {
             </div>
           </div>
         </div>
+
+        <!-- Card ROI Per-Benefit Breakout Sub-List -->
+        ${allUnclaimedBenefits.length > 0 ? `
+          <div class="fcov-cc-breakout">
+            <div class="fcov-cc-breakout-head">
+              <span>Benefits left to use (${allUnclaimedBenefits.length})</span>
+              <span class="num-mono">${fmtMoney(allUnclaimedBenefits.reduce((s, b) => s + b.rem, 0))} total unclaimed</span>
+            </div>
+            <div class="fcov-cc-breakout-list">
+              ${allUnclaimedBenefits.map(b => `
+                <button type="button" class="fcov-benefit-row" onclick="openFinanceCoverCardRoi('${b.cardId}')">
+                  <div class="fcov-benefit-left">
+                    <span class="fcov-benefit-card ${b.cardMet ? 'is-met' : 'is-unmet'}">${escapeHtml(b.cardName)}</span>
+                    <span class="fcov-benefit-name">${escapeHtml(b.benefitName)}</span>
+                    ${b.cadence ? `<span class="fcov-benefit-cadence">${escapeHtml(b.cadence)}</span>` : ''}
+                  </div>
+                  <div class="fcov-benefit-right">
+                    <span class="fcov-benefit-rem num-mono">${fmtMoney(b.rem)} left</span>
+                    <span class="fcov-benefit-arrow">→</span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
 
         <!-- Row 6: Net worth -->
         <div class="fcov-ledger-row" onclick="switchFinanceSubTab('runway')" role="button" tabindex="0">
