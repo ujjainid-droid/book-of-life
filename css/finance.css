@@ -6866,14 +6866,14 @@ body.dark-mode .finance-perf-table tfoot td {
 
   --fcov-good-bg: rgba(42, 101, 107, 0.28);
   --fcov-good-text: #86D2D6;
-  --fcov-watch-bg: rgba(158, 59, 55, 0.22);
-  --fcov-watch-border: rgba(217, 130, 126, 0.36);
-  --fcov-watch-text: #F2B5B2;
-  --fcov-bad-bg: rgba(158, 59, 55, 0.30);
-  --fcov-bad-border: rgba(226, 138, 134, 0.48);
-  --fcov-bad-text: #FCA5A5;
-  --fcov-mist-bg: rgba(53, 92, 132, 0.26);
-  --fcov-mist-text: #BFD7F2;
+  --fcov-watch-bg: rgba(40, 68, 97, 0.38);
+  --fcov-watch-border: rgba(147, 180, 216, 0.38);
+  --fcov-watch-text: #BFD7F2;
+  --fcov-bad-bg: rgba(30, 53, 77, 0.52);
+  --fcov-bad-border: rgba(147, 180, 216, 0.52);
+  --fcov-bad-text: #DCEBFA;
+  --fcov-mist-bg: rgba(68, 82, 138, 0.28);
+  --fcov-mist-text: #C7D0F2;
 }
 
 :root[data-theme="light"],
@@ -6888,14 +6888,14 @@ body.dark-mode .finance-perf-table tfoot td {
 
   --fcov-good-bg: #DDEEEF;
   --fcov-good-text: #22595F;
-  --fcov-watch-bg: #F8ECEB;
-  --fcov-watch-border: #E2BEBC;
-  --fcov-watch-text: #9E3B37;
-  --fcov-bad-bg: #F6DFDD;
-  --fcov-bad-border: #D9A29F;
-  --fcov-bad-text: #8C2F2B;
-  --fcov-mist-bg: #DCE7F5;
-  --fcov-mist-text: #284461;
+  --fcov-watch-bg: #DCE7F5;
+  --fcov-watch-border: #AEC6E2;
+  --fcov-watch-text: #1E354D;
+  --fcov-bad-bg: #CFE0F5;
+  --fcov-bad-border: #8EB1D6;
+  --fcov-bad-text: #162A40;
+  --fcov-mist-bg: #E6E9F8;
+  --fcov-mist-text: #3B4B7A;
 }
 
 .fcov-wrap {
