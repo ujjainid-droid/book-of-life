@@ -56,7 +56,7 @@ function applyAppModeUI() {
         navCapsule.classList.remove('family-mode-nav');
         navCapsule.innerHTML = `
           <a href="#compass" id="nav-btn-cover" class="aurora-nav-link on active" onclick="event.preventDefault(); switchAppView('cover')" aria-current="page" title="Compass: Fuel, Glow, Spark & Quarterly Focus">Compass</a>
-          <a href="#finance" id="nav-btn-finance" class="aurora-nav-link" onclick="event.preventDefault(); switchAppView('finance', 'burn')" title="Money: Burn, Budget & Reimbursements">Money</a>
+          <a href="#finance" id="nav-btn-finance" class="aurora-nav-link" onclick="event.preventDefault(); switchAppView('finance', 'overview')" title="Money: Cover, Cash Flow, Budget & Reimbursements">Money</a>
           <a href="#hobby" id="nav-btn-hobby" class="aurora-nav-link" onclick="event.preventDefault(); switchAppView('hobby')" title="Hobbies: Exploration & Creative Spark">Hobbies</a>
           <button type="button" id="nav-btn-more" class="aurora-nav-link" onclick="toggleMoreNavSheet()" title="More: Settings, Theme & Archived">More</button>
         `;
@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       let sub = null;
       if (saved === 'finance' || saved === 'claims') {
-        sub = localStorage.getItem('BOL_FINANCE_ACTIVE_SUBTAB') || 'burn';
+        sub = localStorage.getItem('BOL_FINANCE_ACTIVE_SUBTAB') || 'overview';
       } else if (saved === 'zlog' || saved === 'zhub') {
         sub = localStorage.getItem('BOL_ZLOG_ACTIVE_SUBTAB') || 'timeline';
       }
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
       let sub = (parts.length > 1 && parts[1]) ? parts[1].replace('tab=', '') : (
         (rawHash.startsWith('quarterly') || rawHash.startsWith('quarter') || rawHash.startsWith('networth') || rawHash.startsWith('runway') || rawHash.startsWith('investment'))
           ? 'runway'
-          : (rawHash.startsWith('claims') ? 'claims' : (rawHash.startsWith('budget') ? 'budget' : 'burn'))
+          : (rawHash.startsWith('claims') ? 'claims' : (rawHash.startsWith('budget') ? 'budget' : 'overview'))
       );
       if (sub === 'cash') sub = 'burn';
       else if (sub === 'cards') sub = 'subscriptions';
@@ -288,10 +288,10 @@ function switchAppView(viewName, subViewName) {
       if (typeof activeZLogSubTab !== 'undefined') activeZLogSubTab = subViewName;
     }
   } else if (currentView === 'finance') {
-    const validTabs = ['burn', 'budget', 'subscriptions', 'runway', 'claims', 'cash', 'cards', 'worth', 'med', 'plan'];
-    const chosenSubTab = subViewName || 'burn';
+    const validTabs = ['overview', 'cover', 'burn', 'budget', 'subscriptions', 'runway', 'claims', 'cash', 'cards', 'worth', 'med', 'plan'];
+    const chosenSubTab = subViewName || 'overview';
     if (validTabs.includes(chosenSubTab)) {
-      const normalized = (chosenSubTab === 'cash' ? 'burn' : (chosenSubTab === 'cards' ? 'subscriptions' : (chosenSubTab === 'worth' ? 'runway' : (chosenSubTab === 'med' ? 'claims' : (chosenSubTab === 'plan' ? 'budget' : chosenSubTab)))));
+      const normalized = (chosenSubTab === 'cover' ? 'overview' : (chosenSubTab === 'cash' ? 'burn' : (chosenSubTab === 'cards' ? 'subscriptions' : (chosenSubTab === 'worth' ? 'runway' : (chosenSubTab === 'med' ? 'claims' : (chosenSubTab === 'plan' ? 'budget' : chosenSubTab))))));
       try { localStorage.setItem('BOL_FINANCE_ACTIVE_SUBTAB', normalized); } catch (e) {}
       if (typeof activeFinanceSubTab !== 'undefined') activeFinanceSubTab = normalized;
     }

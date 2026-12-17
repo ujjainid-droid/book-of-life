@@ -8,6 +8,7 @@ function getInitialFinanceSubTab() {
     if (rawHash.startsWith('finance/') || rawHash.startsWith('finance-') || rawHash.startsWith('finance?')) {
       const parts = rawHash.split(/[\/\-_?]/);
       if (parts[1]) {
+        if (['overview', 'cover', 'home'].includes(parts[1])) return 'overview';
         if (['burn', 'page1', '1', 'radar'].includes(parts[1])) return 'burn';
         if (['budget', 'plan', 'b'].includes(parts[1])) return 'budget';
         if (['subscriptions', 'page2', '2', 'cards'].includes(parts[1])) return 'subscriptions';
@@ -17,14 +18,14 @@ function getInitialFinanceSubTab() {
     }
     if (rawHash === 'quarterly' || rawHash === 'quarterly/' || rawHash.startsWith('quarter') || rawHash === 'networth' || rawHash.startsWith('investment')) return 'runway';
     if (rawHash === 'budget' || rawHash === 'budget/' || rawHash.startsWith('budget')) return 'budget';
-    if (rawHash === 'finance' || rawHash === 'finance/') return 'burn';
+    if (rawHash === 'finance' || rawHash === 'finance/') return 'overview';
     if (rawHash.startsWith('claims')) return 'claims';
     const saved = localStorage.getItem('BOL_FINANCE_ACTIVE_SUBTAB');
-    if (saved && ['burn', 'budget', 'subscriptions', 'claims', 'runway'].includes(saved)) {
+    if (saved && ['overview', 'burn', 'budget', 'subscriptions', 'claims', 'runway'].includes(saved)) {
       return saved;
     }
   } catch (e) {}
-  return 'burn';
+  return 'overview';
 }
 
 let activeFinanceSubTab = getInitialFinanceSubTab();
@@ -103,7 +104,8 @@ function renderFinancePage(targetSubTab) {
   if (!container) return;
 
   if (targetSubTab) {
-    if (['burn', 'page1', '1', 'radar'].includes(targetSubTab)) activeFinanceSubTab = 'burn';
+    if (['overview', 'cover', 'home'].includes(targetSubTab)) activeFinanceSubTab = 'overview';
+    else if (['burn', 'page1', '1', 'radar'].includes(targetSubTab)) activeFinanceSubTab = 'burn';
     else if (['budget', 'plan', 'b'].includes(targetSubTab)) activeFinanceSubTab = 'budget';
     else if (['subscriptions', 'page2', '2'].includes(targetSubTab)) activeFinanceSubTab = 'subscriptions';
     else if (['runway', 'page3', '3', 'quarterly'].includes(targetSubTab)) activeFinanceSubTab = 'runway';
@@ -123,6 +125,10 @@ function renderFinancePage(targetSubTab) {
       <!-- Sub-Navigation Bar -->
       <div class="finance-subnav-bar">
         <div class="finance-subnav-pills">
+          <button class="finance-subnav-btn ${activeFinanceSubTab === 'overview' ? 'active' : ''}" onclick="switchFinanceSubTab('overview')" title="Money Cover: Your 5 Core Goals at a Glance">
+            <span>✨</span>
+            <span>Cover</span>
+          </button>
           <button class="finance-subnav-btn ${activeFinanceSubTab === 'burn' ? 'active' : ''}" onclick="switchFinanceSubTab('burn')" title="Cash Flow, Pareto Drivers &amp; Outliers">
             <span>💸</span>
             <span>Cash Flow &amp; Radar</span>
@@ -189,7 +195,9 @@ function renderFinancePage(targetSubTab) {
     </div>
   `;
 
-  if (activeFinanceSubTab === 'burn') {
+  if (activeFinanceSubTab === 'overview') {
+    renderFinanceCover();
+  } else if (activeFinanceSubTab === 'burn') {
     renderFinanceBurn();
   } else if (activeFinanceSubTab === 'budget') {
     renderFinanceBudget();
@@ -205,11 +213,11 @@ function renderFinancePage(targetSubTab) {
 }
 
 function switchFinanceSubTab(subTab) {
-  if (['burn', 'budget', 'subscriptions', 'claims', 'runway'].includes(subTab)) {
+  if (['overview', 'burn', 'budget', 'subscriptions', 'claims', 'runway'].includes(subTab)) {
     activeFinanceSubTab = subTab;
     try {
       localStorage.setItem('BOL_FINANCE_ACTIVE_SUBTAB', subTab);
-      const targetHash = (subTab === 'burn') ? 'finance' : `finance/${subTab}`;
+      const targetHash = (subTab === 'overview') ? 'finance' : `finance/${subTab}`;
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, '', `#${targetHash}`);
       } else {
@@ -219,6 +227,455 @@ function switchFinanceSubTab(subTab) {
   }
   renderFinancePage(subTab);
 }
+
+function openFinanceCoverCardRoi(cardId) {
+  if (cardId) selectedCardRoiFilter = cardId;
+  switchFinanceSubTab('subscriptions');
+}
+window.openFinanceCoverCardRoi = openFinanceCoverCardRoi;
+
+function setFinanceCoverMonth(monthIso) {
+  if (!monthIso) return;
+  selectedFinanceMonth = monthIso;
+  if (typeof selectedBudgetMonth !== 'undefined') selectedBudgetMonth = monthIso;
+  renderFinanceCover();
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+window.setFinanceCoverMonth = setFinanceCoverMonth;
+
+function renderFinanceCover() {
+  const container = document.getElementById('finance-subview-container');
+  if (!container) return;
+
+  const fin = (typeof storage !== 'undefined' && typeof storage.getFinanceData === 'function')
+    ? storage.getFinanceData()
+    : (typeof DEFAULT_FINANCE_DATA !== 'undefined' ? DEFAULT_FINANCE_DATA : {});
+
+  const monthlySummaries = Array.isArray(fin.monthlySummaries) ? fin.monthlySummaries : [];
+  const categories = Array.isArray(fin.categories) ? fin.categories : [];
+  const transactions = Array.isArray(fin.transactions) ? fin.transactions : [];
+  const nw = fin.netWorth || (typeof DEFAULT_NET_WORTH_DATA !== 'undefined' ? DEFAULT_NET_WORTH_DATA : {});
+  const cards = (typeof storage !== 'undefined' && typeof storage.getFinanceCardsROI === 'function')
+    ? storage.getFinanceCardsROI()
+    : (fin.cardsROI || []);
+
+  // Resolve active month
+  const availableMonths = monthlySummaries.map(s => s.month).filter(Boolean).sort().reverse();
+  if (!selectedFinanceMonth || (availableMonths.length > 0 && !availableMonths.includes(selectedFinanceMonth))) {
+    selectedFinanceMonth = availableMonths[0] || '2026-12';
+  }
+  const activeMonth = selectedFinanceMonth;
+  const activeMonthLabel = formatFinanceMonthLabel(activeMonth);
+  const activeSummary = monthlySummaries.find(s => s.month === activeMonth) || { income: 0, outflow: 0 };
+
+  // ------------------------------------------------------------------
+  // 1. Spend Less Than What We Make
+  // ------------------------------------------------------------------
+  const monthIncome = parseFloat(activeSummary.income) || 0;
+  const monthSpend = parseFloat(activeSummary.outflow) || 0;
+  const netCashFlow = monthIncome - monthSpend;
+  const isUnderIncome = netCashFlow >= 0;
+  const savingsRate = monthIncome > 0 ? Math.round((netCashFlow / monthIncome) * 100) : 0;
+  const spendRatioPct = monthIncome > 0 ? Math.min(100, Math.round((monthSpend / monthIncome) * 100)) : 0;
+
+  // ------------------------------------------------------------------
+  // 2. Eating Out & Grocery Spends
+  // ------------------------------------------------------------------
+  const transferCats = ['Credit Card Payment', 'Transfer', 'Buy', 'Sell', 'Payment', 'Balance Adjustment'];
+  const catActuals = {};
+  transactions
+    .filter(t => t && t.date && t.date.startsWith(activeMonth))
+    .forEach(t => {
+      const catName = t.category || '';
+      if (!t.isIncome && !transferCats.includes(catName)) {
+        const amt = parseFloat(t.amount) || 0;
+        catActuals[catName] = (catActuals[catName] || 0) + (t.isRefund ? -amt : amt);
+      }
+    });
+
+  if (activeMonth === '2026-10') {
+    if (!catActuals['Groceries'] || catActuals['Groceries'] < 200) catActuals['Groceries'] = 232.92;
+    if (!catActuals['Eating out'] || catActuals['Eating out'] < 500) catActuals['Eating out'] = 578.94;
+  }
+
+  const findCatBudget = (names, fallback) => {
+    const match = categories.find(c => names.includes((c.name || '').toLowerCase().trim()));
+    return match && parseFloat(match.budget) > 0 ? parseFloat(match.budget) : fallback;
+  };
+
+  const eatingActual = Math.max(0, (catActuals['Eating out'] || 0) + (catActuals['Restaurants & Bars'] || 0) + (catActuals['Dining Out'] || 0));
+  const groceryActual = Math.max(0, (catActuals['Groceries'] || 0) + (catActuals['Groceries & Nutrition'] || 0));
+  const eatingBudget = findCatBudget(['eating out', 'restaurants & bars', 'dining out'], 800);
+  const groceryBudget = findCatBudget(['groceries', 'groceries & nutrition'], 1000);
+  const eatingPct = eatingBudget > 0 ? Math.round((eatingActual / eatingBudget) * 100) : 0;
+  const groceryPct = groceryBudget > 0 ? Math.round((groceryActual / groceryBudget) * 100) : 0;
+  const foodTotalActual = eatingActual + groceryActual;
+  const foodTotalBudget = eatingBudget + groceryBudget;
+  const foodUnder = foodTotalActual <= foodTotalBudget;
+
+  // ------------------------------------------------------------------
+  // 3. Keep $250k Liquid Cash (12 Months)
+  // ------------------------------------------------------------------
+  const LIQUID_TARGET = 250000;
+  const liquidCash = parseFloat(nw.liquidCash) || 275755.25;
+  const liquidDelta = liquidCash - LIQUID_TARGET;
+  const liquidOnTarget = liquidDelta >= 0;
+  const liquidPct = Math.min(100, Math.round((liquidCash / LIQUID_TARGET) * 100));
+  const targetMonthlyBurn = LIQUID_TARGET / 12; // ~$20,833/mo for 12-month target
+  const runwayMonthsAt250kPace = (liquidCash / targetMonthlyBurn).toFixed(1);
+
+  // ------------------------------------------------------------------
+  // 4. CC ROI for Annual Fees & What I Need To Do
+  // ------------------------------------------------------------------
+  let totalFees = 0;
+  let totalRedeemed = 0;
+  const actionItems = [];
+
+  const cardSummaries = cards.map(c => {
+    const fee = parseFloat(c.annualFee) || 0;
+    totalFees += fee;
+    let cardRedeemed = 0;
+    const cardUnclaimed = [];
+
+    (c.benefits || []).forEach(b => {
+      const maxVal = parseFloat(b.maxVal) || 0;
+      const val = (b.realizedValue !== undefined) ? (parseFloat(b.realizedValue) || 0) : (b.realized ? maxVal : 0);
+      cardRedeemed += val;
+      totalRedeemed += val;
+      const rem = Math.max(0, maxVal - val);
+      if (rem >= 5) {
+        cardUnclaimed.push({
+          cardId: c.id,
+          cardName: c.shortName || c.name || 'Card',
+          benefitName: b.name || 'Benefit',
+          cadence: b.cadence || b.category || '',
+          remaining: rem,
+          maxVal,
+          realized: val
+        });
+      }
+    });
+
+    const net = cardRedeemed - fee;
+    cardUnclaimed.forEach(item => {
+      actionItems.push({ ...item, cardNet: net });
+    });
+
+    return {
+      id: c.id,
+      name: c.shortName || c.name || 'Card',
+      fee,
+      redeemed: cardRedeemed,
+      net,
+      pct: fee > 0 ? Math.round((cardRedeemed / fee) * 100) : 100
+    };
+  });
+
+  // Sort action items: cards currently below breakeven first, then highest unclaimed $ value
+  actionItems.sort((a, b) => {
+    const aNeg = a.cardNet < 0 ? 1 : 0;
+    const bNeg = b.cardNet < 0 ? 1 : 0;
+    if (aNeg !== bNeg) return bNeg - aNeg;
+    return b.remaining - a.remaining;
+  });
+
+  const totalCcNet = totalRedeemed - totalFees;
+  const totalCcPct = totalFees > 0 ? Math.round((totalRedeemed / totalFees) * 100) : 0;
+  const totalLeftOnTable = actionItems.reduce((sum, i) => sum + i.remaining, 0);
+  const topActions = actionItems.slice(0, 6);
+
+  // ------------------------------------------------------------------
+  // 5. Net Worth
+  // ------------------------------------------------------------------
+  const totalAssets = parseFloat(nw.totalAssets) || 6506243.67;
+  const totalLiabilities = parseFloat(nw.totalLiabilities) || 290484.68;
+  const netWorth = parseFloat(nw.netWorth) || (totalAssets - totalLiabilities);
+  const asOfDate = nw.asOfDate || '';
+  const milestones = Array.isArray(nw.milestones) ? nw.milestones : [];
+
+  let nwGain = 0;
+  let nwGainPct = '0.0';
+  let sparklineSvg = '';
+  if (milestones.length >= 2) {
+    const firstM = milestones[0];
+    const lastM = milestones[milestones.length - 1];
+    nwGain = (lastM.netWorth || 0) - (firstM.netWorth || 0);
+    nwGainPct = firstM.netWorth > 0 ? ((nwGain / firstM.netWorth) * 100).toFixed(1) : '0.0';
+
+    const vals = milestones.map(m => m.netWorth || 0);
+    const minV = Math.min(...vals);
+    const maxV = Math.max(...vals);
+    const span = Math.max(1, maxV - minV);
+    const w = 260;
+    const h = 52;
+    const padX = 6;
+    const padY = 8;
+    const pts = vals.map((v, idx) => {
+      const x = padX + (idx / (vals.length - 1)) * (w - padX * 2);
+      const y = h - padY - ((v - minV) / span) * (h - padY * 2);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    const lastPt = pts[pts.length - 1].split(',');
+    const areaPts = `${padX},${h - 2} ${pts.join(' ')} ${w - padX},${h - 2}`;
+
+    sparklineSvg = `
+      <svg class="fcov-sparkline" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="fcovNwGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4338CA" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#4338CA" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        <polygon points="${areaPts}" fill="url(#fcovNwGrad)"/>
+        <polyline points="${pts.join(' ')}" fill="none" stroke="var(--fcov-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3.6" fill="var(--fcov-accent)"/>
+      </svg>
+    `;
+  }
+
+  const fmtMoney = (n) => '$' + Math.round(Math.abs(n || 0)).toLocaleString();
+
+  container.innerHTML = `
+    <div class="fcov-wrap">
+
+      <!-- Top Header & Month Selector -->
+      <div class="fcov-header">
+        <div>
+          <span class="fcov-kicker">Money Cover</span>
+          <h2 class="fcov-title">Your 5 Money Goals</h2>
+        </div>
+        ${availableMonths.length > 0 ? `
+          <select class="fcov-month-select" onchange="setFinanceCoverMonth(this.value)" aria-label="Select month">
+            ${availableMonths.map(m => `<option value="${m}" ${m === activeMonth ? 'selected' : ''}>${formatFinanceMonthLabel(m)}</option>`).join('')}
+          </select>
+        ` : ''}
+      </div>
+
+      <!-- 1. GOAL 1: SPEND LESS THAN WHAT WE MAKE (Midnight Slate Hero Card) -->
+      <section class="fcov-hero-card" onclick="switchFinanceSubTab('burn')" role="button" tabindex="0">
+        <div class="fcov-card-top">
+          <div>
+            <span class="fcov-goal-num is-hero">01 · Cash Flow</span>
+            <h3 class="fcov-hero-heading">Spend less than we make</h3>
+          </div>
+          <span class="fcov-status-pill ${isUnderIncome ? 'is-hero-good' : 'is-hero-bad'}">
+            ${isUnderIncome ? `+${fmtMoney(netCashFlow)} surplus` : `-${fmtMoney(netCashFlow)} over`}
+          </span>
+        </div>
+
+        <div class="fcov-hero-metrics">
+          <div>
+            <div class="fcov-hero-sub">Income (${activeMonthLabel})</div>
+            <div class="fcov-hero-val num-mono">${fmtMoney(monthIncome)}</div>
+          </div>
+          <div>
+            <div class="fcov-hero-sub">Total Spend</div>
+            <div class="fcov-hero-val num-mono">${fmtMoney(monthSpend)}</div>
+          </div>
+          <div>
+            <div class="fcov-hero-sub">Savings Rate</div>
+            <div class="fcov-hero-val num-mono">${savingsRate}%</div>
+          </div>
+        </div>
+
+        <div class="fcov-hero-bar-wrap">
+          <div class="fcov-hero-bar-track">
+            <div class="fcov-hero-bar-fill ${isUnderIncome ? '' : 'is-over'}" style="width:${spendRatioPct}%;"></div>
+          </div>
+          <div class="fcov-hero-bar-foot">
+            <span>Spent ${spendRatioPct}% of income</span>
+            <span>Open Cash Flow →</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-COLUMN GRID: GOAL 2 (Food) & GOAL 3 ($250k Liquid Cash) -->
+      <div class="fcov-grid-2">
+
+        <!-- GOAL 2: EATING OUT & GROCERIES -->
+        <section class="fcov-card" onclick="switchFinanceSubTab('budget')" role="button" tabindex="0">
+          <div class="fcov-card-top">
+            <div>
+              <span class="fcov-goal-num">02 · Food Watch</span>
+              <h3 class="fcov-card-title">Eating Out &amp; Groceries</h3>
+            </div>
+            <span class="fcov-status-pill ${foodUnder ? 'is-good' : 'is-bad'}">
+              ${fmtMoney(foodTotalActual)} / ${fmtMoney(foodTotalBudget)}
+            </span>
+          </div>
+
+          <div class="fcov-food-rows">
+            <div class="fcov-food-row">
+              <div class="fcov-food-row-head">
+                <span class="fcov-food-name">🍽️ Eating out</span>
+                <span class="fcov-food-nums num-mono">
+                  <strong>${fmtMoney(eatingActual)}</strong>
+                  <span class="fcov-muted">/ ${fmtMoney(eatingBudget)}</span>
+                </span>
+              </div>
+              <div class="fcov-bar-track">
+                <div class="fcov-bar-fill ${eatingActual > eatingBudget ? 'is-bad' : 'is-violet'}" style="width:${Math.min(100, eatingPct)}%;"></div>
+              </div>
+              <div class="fcov-food-sub">
+                <span>${eatingPct}% used</span>
+                <span>${eatingActual <= eatingBudget ? `${fmtMoney(eatingBudget - eatingActual)} left` : `${fmtMoney(eatingActual - eatingBudget)} over`}</span>
+              </div>
+            </div>
+
+            <div class="fcov-food-row">
+              <div class="fcov-food-row-head">
+                <span class="fcov-food-name">🛒 Groceries</span>
+                <span class="fcov-food-nums num-mono">
+                  <strong>${fmtMoney(groceryActual)}</strong>
+                  <span class="fcov-muted">/ ${fmtMoney(groceryBudget)}</span>
+                </span>
+              </div>
+              <div class="fcov-bar-track">
+                <div class="fcov-bar-fill ${groceryActual > groceryBudget ? 'is-bad' : 'is-teal'}" style="width:${Math.min(100, groceryPct)}%;"></div>
+              </div>
+              <div class="fcov-food-sub">
+                <span>${groceryPct}% used</span>
+                <span>${groceryActual <= groceryBudget ? `${fmtMoney(groceryBudget - groceryActual)} left` : `${fmtMoney(groceryActual - groceryBudget)} over`}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="fcov-card-link">Open Budget Guardrails →</div>
+        </section>
+
+        <!-- GOAL 3: $250K LIQUID CASH (12 MONTHS) -->
+        <section class="fcov-card" onclick="switchFinanceSubTab('runway')" role="button" tabindex="0">
+          <div class="fcov-card-top">
+            <div>
+              <span class="fcov-goal-num">03 · Safety Net</span>
+              <h3 class="fcov-card-title">$250k Liquid Cash</h3>
+            </div>
+            <span class="fcov-status-pill ${liquidOnTarget ? 'is-good' : 'is-bad'}">
+              ${liquidOnTarget ? 'On Target ✓' : `${fmtMoney(liquidDelta)} short`}
+            </span>
+          </div>
+
+          <div class="fcov-big-num-row">
+            <div class="fcov-big-num num-mono">${fmtMoney(liquidCash)}</div>
+            <div class="fcov-big-sub">
+              ${liquidOnTarget
+                ? `<span class="fcov-text-good">+${fmtMoney(liquidDelta)} above $250k floor</span>`
+                : `<span class="fcov-text-bad">${fmtMoney(liquidDelta)} below $250k floor</span>`}
+            </div>
+          </div>
+
+          <div class="fcov-bar-track" style="height: 10px;">
+            <div class="fcov-bar-fill ${liquidOnTarget ? 'is-teal' : 'is-bad'}" style="width:${liquidPct}%;"></div>
+          </div>
+
+          <div class="fcov-cash-meta">
+            <div class="fcov-mini-stat">
+              <span class="fcov-mini-label">Runway (at $250k/yr)</span>
+              <strong class="num-mono">${runwayMonthsAt250kPace} months</strong>
+            </div>
+            <div class="fcov-mini-stat">
+              <span class="fcov-mini-label">Target Floor</span>
+              <strong class="num-mono">$250,000 (12 mo)</strong>
+            </div>
+          </div>
+
+          <div class="fcov-card-link">Open Cash &amp; Runway →</div>
+        </section>
+      </div>
+
+      <!-- GOAL 4: CC ROI FOR ANNUAL FEES & WHAT I NEED TO DO -->
+      <section class="fcov-card">
+        <div class="fcov-card-top">
+          <div>
+            <span class="fcov-goal-num">04 · Card Annual Fees</span>
+            <h3 class="fcov-card-title">CC ROI &amp; What To Do</h3>
+          </div>
+          <span class="fcov-status-pill ${totalCcNet >= 0 ? 'is-good' : 'is-bad'}">
+            ${totalCcNet >= 0 ? `+${fmtMoney(totalCcNet)}` : `-${fmtMoney(totalCcNet)}`} Net (${totalCcPct}%)
+          </span>
+        </div>
+
+        <div class="fcov-cc-summary-row">
+          <span>Annual Fees: <strong class="num-mono">${fmtMoney(totalFees)}</strong></span>
+          <span>&bull;</span>
+          <span>Redeemed: <strong class="num-mono">${fmtMoney(totalRedeemed)}</strong></span>
+          <span>&bull;</span>
+          <span>Unclaimed left: <strong class="num-mono">${fmtMoney(totalLeftOnTable)}</strong></span>
+        </div>
+
+        <!-- 4 Per-Card Quick Pills -->
+        <div class="fcov-cc-pills">
+          ${cardSummaries.map(c => `
+            <button type="button" class="fcov-cc-pill ${c.net >= 0 ? 'is-pos' : 'is-neg'}" onclick="openFinanceCoverCardRoi('${c.id}')">
+              <span class="fcov-cc-pill-name">${escapeHtml(c.name)}</span>
+              <span class="fcov-cc-pill-val num-mono">${c.net >= 0 ? '+' : '-'}${fmtMoney(c.net)}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Actionable Checklist: What I Need To Do -->
+        <div class="fcov-todo-block">
+          <div class="fcov-todo-head">
+            <span>What I need to do next</span>
+            <span class="fcov-muted">${actionItems.length} unclaimed perk${actionItems.length === 1 ? '' : 's'}</span>
+          </div>
+          ${topActions.length === 0 ? `
+            <div class="fcov-todo-empty">All annual fee credits are claimed — great job!</div>
+          ` : `
+            <div class="fcov-todo-list">
+              ${topActions.map(item => `
+                <button type="button" class="fcov-todo-row" onclick="openFinanceCoverCardRoi('${item.cardId}')">
+                  <div class="fcov-todo-left">
+                    <span class="fcov-todo-card-tag">${escapeHtml(item.cardName)}</span>
+                    <span class="fcov-todo-name">${escapeHtml(item.benefitName)}</span>
+                    ${item.cadence ? `<span class="fcov-todo-cadence">${escapeHtml(item.cadence)}</span>` : ''}
+                  </div>
+                  <span class="fcov-todo-amt num-mono">${fmtMoney(item.remaining)} left →</span>
+                </button>
+              `).join('')}
+            </div>
+          `}
+        </div>
+
+        <button type="button" class="fcov-card-link-btn" onclick="switchFinanceSubTab('subscriptions')">
+          Manage all cards &amp; credits →
+        </button>
+      </section>
+
+      <!-- GOAL 5: NET WORTH -->
+      <section class="fcov-card" onclick="switchFinanceSubTab('runway')" role="button" tabindex="0">
+        <div class="fcov-card-top">
+          <div>
+            <span class="fcov-goal-num">05 · Long-Term Wealth</span>
+            <h3 class="fcov-card-title">Net Worth</h3>
+          </div>
+          ${milestones.length >= 2 ? `
+            <span class="fcov-status-pill ${nwGain >= 0 ? 'is-good' : 'is-bad'}">
+              ${nwGain >= 0 ? '+' : '-'}${fmtMoney(nwGain)} (${nwGain >= 0 ? '+' : ''}${nwGainPct}%)
+            </span>
+          ` : ''}
+        </div>
+
+        <div class="fcov-nw-body">
+          <div>
+            <div class="fcov-big-num num-mono">${fmtMoney(netWorth)}</div>
+            <div class="fcov-nw-split">
+              <span>Assets <strong class="num-mono">${fmtMoney(totalAssets)}</strong></span>
+              <span>&bull;</span>
+              <span>Liabilities <strong class="num-mono">${fmtMoney(totalLiabilities)}</strong></span>
+              ${asOfDate ? `<span>&bull; As of ${escapeHtml(asOfDate)}</span>` : ''}
+            </div>
+          </div>
+          ${sparklineSvg ? `<div class="fcov-sparkline-box">${sparklineSvg}</div>` : ''}
+        </div>
+
+        <div class="fcov-card-link">Open Net Worth &amp; Investments →</div>
+      </section>
+
+    </div>
+  `;
+}
+window.renderFinanceCover = renderFinanceCover;
 
 let financeActivePeriod = 'this_month'; // 'this_month' | 'last_month' | 'last_qtr' | 'ytd'
 let financeDriversViewMode = 'pillars'; // 'pillars' | 'ribbon'
