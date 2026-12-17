@@ -6996,9 +6996,49 @@ body.dark-mode .finance-perf-table tfoot td {
   border-color: var(--fcov-watch-border);
 }
 
+.fcov-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fcov-scope-pills {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.fcov-scope-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--fcov-card-border);
+  background: var(--fcov-card-bg);
+  color: var(--fcov-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.fcov-scope-btn.is-active {
+  background: var(--fcov-navy);
+  border-color: var(--fcov-navy);
+  color: #FFFFFF;
+}
+
 .fcov-action-card.is-bad {
   background: var(--fcov-bad-bg);
   border-color: var(--fcov-bad-border);
+}
+
+.fcov-action-card.is-mist {
+  background: var(--fcov-mist-bg);
+  border-color: var(--fcov-card-border);
+}
+
+.fcov-action-card.is-mist .fcov-action-kicker {
+  color: var(--fcov-mist-text);
 }
 
 .fcov-action-kicker {

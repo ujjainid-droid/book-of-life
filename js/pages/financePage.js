@@ -243,6 +243,15 @@ function setFinanceCoverMonth(monthIso) {
 }
 window.setFinanceCoverMonth = setFinanceCoverMonth;
 
+let financeCoverPerkScope = 'unmet'; // 'unmet' | 'all'
+
+function setFinanceCoverPerkScope(scope) {
+  financeCoverPerkScope = (scope === 'all') ? 'all' : 'unmet';
+  renderFinanceCover();
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+window.setFinanceCoverPerkScope = setFinanceCoverPerkScope;
+
 function renderFinanceCover() {
   const container = document.getElementById('finance-subview-container');
   if (!container) return;
@@ -447,9 +456,7 @@ function renderFinanceCover() {
     nwGainPct = firstM.netWorth > 0 ? ((nwGain / firstM.netWorth) * 100).toFixed(1) : '0.0';
   }
 
-  // ------------------------------------------------------------------
-  // Build Top "Things to Watch / Do" Widgets
-  // ------------------------------------------------------------------
+  // Build Top "Things to Watch / Do" Widgets — one widget per benefit that needs to be used up
   const actionWidgets = [];
 
   if (!isUnderIncome) {
@@ -462,27 +469,11 @@ function renderFinanceCover() {
     });
   }
 
-  if (unmetCards.length > 0) {
-    const topCard = unmetCards[0];
-    const extraCount = unmetCards.length - 1;
-    const perkHint = topCard.topPerk
-      ? `Use ${topCard.topPerk.name} (${fmtMoney(topCard.topPerk.rem)}) on ${topCard.name}`
-      : `Claim credits on ${topCard.name}`;
-    actionWidgets.push({
-      kicker: `Card ROI · ${metCards.length} of ${cardSummaries.length} met`,
-      title: `${unmetCards.length} card${unmetCards.length > 1 ? 's' : ''} below annual fee`,
-      body: `${perkHint}${extraCount > 0 ? ` — plus ${unmetCards.slice(1).map(c => c.name).join(', ')}` : ''}.`,
-      tab: 'subscriptions',
-      cardId: topCard.id,
-      tone: 'watch'
-    });
-  }
-
   if (!liquidOnTarget) {
     actionWidgets.push({
       kicker: 'Capital One Savings',
       title: `Build ${fmtMoney(liquidDelta)} to hit $250k`,
-      body: `360 Performance Savings is at ${fmtMoney(capOneSavingsTotal)} (${runwayMonths} mo). Transfer surplus cash to close the gap.`,
+      body: `360 Performance Savings is at ${fmtMoney(capOneSavingsTotal)} (${runwayMonths} mo).`,
       tab: 'runway',
       tone: 'watch'
     });
@@ -494,7 +485,7 @@ function renderFinanceCover() {
       title: grocery.isOver ? `Groceries over by ${fmtMoney(grocery.remaining)}` : `Hold groceries to ${fmtMoney(grocery.remaining)}`,
       body: grocery.isOver
         ? `Spent ${fmtMoney(grocery.actual)} of ${fmtMoney(grocery.budget)} budget.`
-        : `About ${fmtMoney(grocery.dailySafe)}/day. At today's pace you'd finish at ${fmtMoney(grocery.onPace)}.`,
+        : `About ${fmtMoney(grocery.dailySafe)}/day. On pace for ${fmtMoney(grocery.onPace)}.`,
       tab: 'budget',
       tone: grocery.isOver ? 'bad' : 'watch'
     });
@@ -506,11 +497,33 @@ function renderFinanceCover() {
       title: eating.isOver ? `Eating out over by ${fmtMoney(eating.remaining)}` : `Hold eating out to ${fmtMoney(eating.remaining)}`,
       body: eating.isOver
         ? `Spent ${fmtMoney(eating.actual)} of ${fmtMoney(eating.budget)} budget.`
-        : `About ${fmtMoney(eating.dailySafe)}/day. At today's pace you'd finish at ${fmtMoney(eating.onPace)}.`,
+        : `About ${fmtMoney(eating.dailySafe)}/day. On pace for ${fmtMoney(eating.onPace)}.`,
       tab: 'budget',
       tone: eating.isOver ? 'bad' : 'watch'
     });
   }
+
+  // Add one widget per unclaimed card benefit (filtered by Unmet ROI cards vs All cards)
+  const unmetBenefitCount = cardSummaries.filter(c => !c.met).reduce((s, c) => s + (c.unclaimed || []).length, 0);
+  const allBenefitCount = cardSummaries.reduce((s, c) => s + (c.unclaimed || []).length, 0);
+  const scopedCards = financeCoverPerkScope === 'all'
+    ? cardsWithUnclaimed
+    : cardsWithUnclaimed.filter(c => !c.met);
+
+  scopedCards.forEach(card => {
+    (card.unclaimed || []).forEach(u => {
+      actionWidgets.push({
+        kicker: `${card.name}${u.cadence ? ` · ${u.cadence}` : ''}`,
+        title: `Use ${fmtMoney(u.rem)} ${u.name}`,
+        body: u.notes
+          ? `${u.notes}${!card.met ? ` · Card needs ${fmtMoney(card.net)} to break even` : ''}`
+          : (!card.met ? `Card needs ${fmtMoney(card.net)} to break even.` : `${fmtMoney(u.used)} of ${fmtMoney(u.maxVal)} used.`),
+        tab: 'subscriptions',
+        cardId: card.id,
+        tone: card.met ? 'mist' : 'watch'
+      });
+    });
+  });
 
   // Summary sentence counts
   const goalStatuses = [
@@ -547,7 +560,7 @@ function renderFinanceCover() {
         ` : ''}
       </div>
 
-      <!-- TOP ACTION / WATCH WIDGETS -->
+      <!-- TOP ACTION / WATCH WIDGETS (1 widget per benefit + watch items) -->
       ${actionWidgets.length === 0 ? `
         <div class="fcov-all-good-banner">
           <span>✨</span>
@@ -555,7 +568,19 @@ function renderFinanceCover() {
         </div>
       ` : `
         <div class="fcov-action-section">
-          <div class="fcov-action-label">${actionWidgets.length} thing${actionWidgets.length === 1 ? '' : 's'} to watch or do</div>
+          <div class="fcov-action-bar">
+            <div class="fcov-action-label">${actionWidgets.length} thing${actionWidgets.length === 1 ? '' : 's'} to watch or do</div>
+            ${allBenefitCount > unmetBenefitCount ? `
+              <div class="fcov-scope-pills">
+                <button type="button" class="fcov-scope-btn ${financeCoverPerkScope === 'unmet' ? 'is-active' : ''}" onclick="setFinanceCoverPerkScope('unmet')">
+                  Unmet ROI cards (${unmetBenefitCount})
+                </button>
+                <button type="button" class="fcov-scope-btn ${financeCoverPerkScope === 'all' ? 'is-active' : ''}" onclick="setFinanceCoverPerkScope('all')">
+                  All perks (${allBenefitCount})
+                </button>
+              </div>
+            ` : ''}
+          </div>
           <div class="fcov-action-grid">
             ${actionWidgets.map(w => `
               <button type="button" class="fcov-action-card is-${w.tone}"
@@ -648,8 +673,8 @@ function renderFinanceCover() {
           </div>
         </div>
 
-        <!-- Row 5: Card ROI (with per-card met/unmet chips + per-benefit breakout) -->
-        <div class="fcov-ledger-row fcov-ledger-row-cc" onclick="switchFinanceSubTab('subscriptions')" role="button" tabindex="0">
+        <!-- Row 5: Card ROI (compact with per-card met/unmet chips) -->
+        <div class="fcov-ledger-row" onclick="switchFinanceSubTab('subscriptions')" role="button" tabindex="0">
           <div class="fcov-col-goal">
             <div class="fcov-goal-name">Card ROI</div>
             <div class="fcov-goal-sub">Fees ${fmtMoney(totalFees)} &middot; ${metCards.length} of ${cardSummaries.length} met</div>
@@ -674,48 +699,6 @@ function renderFinanceCover() {
             </div>
           </div>
         </div>
-
-        <!-- Card ROI Per-Card & Per-Benefit Breakout -->
-        ${cardsWithUnclaimed.length > 0 ? `
-          <div class="fcov-cc-breakout">
-            <div class="fcov-cc-breakout-head">
-              <span>Benefits to use up (${totalUnclaimedCount} across ${cardsWithUnclaimed.length} cards)</span>
-              <span class="num-mono">${fmtMoney(totalUnclaimedVal)} remaining</span>
-            </div>
-            <div class="fcov-cc-groups">
-              ${cardsWithUnclaimed.map(card => `
-                <div class="fcov-cc-group">
-                  <div class="fcov-cc-group-head" onclick="openFinanceCoverCardRoi('${card.id}')" role="button" tabindex="0">
-                    <div class="fcov-cc-group-title">
-                      <strong>${escapeHtml(card.name)}</strong>
-                      <span class="fcov-cc-group-meta">Fee ${fmtMoney(card.fee)}${card.renewalMonth ? ` &middot; Renews ${escapeHtml(card.renewalMonth)}` : ''}</span>
-                    </div>
-                    <span class="fcov-pill ${card.met ? 'is-good' : 'is-watch'}">
-                      ${card.met ? `ROI Met ✓ (+${fmtMoney(card.net)})` : `Needs ${fmtMoney(card.net)}`}
-                    </span>
-                  </div>
-                  <div class="fcov-cc-breakout-list">
-                    ${card.unclaimed.map(u => `
-                      <button type="button" class="fcov-benefit-row" onclick="openFinanceCoverCardRoi('${card.id}')">
-                        <div class="fcov-benefit-main">
-                          <div class="fcov-benefit-title-line">
-                            <span class="fcov-benefit-name">${escapeHtml(u.name)}</span>
-                            ${u.cadence ? `<span class="fcov-benefit-cadence-pill">${escapeHtml(u.cadence)}</span>` : ''}
-                          </div>
-                          ${u.notes ? `<div class="fcov-benefit-note">${escapeHtml(u.notes)}</div>` : ''}
-                        </div>
-                        <div class="fcov-benefit-nums">
-                          <span class="fcov-benefit-rem num-mono">${fmtMoney(u.rem)} left</span>
-                          <span class="fcov-benefit-used num-mono">${fmtMoney(u.used)} / ${fmtMoney(u.maxVal)}</span>
-                        </div>
-                      </button>
-                    `).join('')}
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        ` : ''}
 
         <!-- Row 6: Net worth -->
         <div class="fcov-ledger-row" onclick="switchFinanceSubTab('runway')" role="button" tabindex="0">
