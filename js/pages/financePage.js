@@ -475,7 +475,7 @@ function renderFinanceCover() {
       title: `Build ${fmtMoney(liquidDelta)} to hit $250k`,
       body: `360 Performance Savings is at ${fmtMoney(capOneSavingsTotal)} (${runwayMonths} mo).`,
       tab: 'runway',
-      tone: 'watch'
+      tone: 'capone'
     });
   }
 
@@ -503,26 +503,42 @@ function renderFinanceCover() {
     });
   }
 
-  // Add one widget per unclaimed card benefit (filtered by Unmet ROI cards vs All cards)
-  const unmetBenefitCount = cardSummaries.filter(c => !c.met).reduce((s, c) => s + (c.unclaimed || []).length, 0);
-  const allBenefitCount = cardSummaries.reduce((s, c) => s + (c.unclaimed || []).length, 0);
-  const scopedCards = financeCoverPerkScope === 'all'
-    ? cardsWithUnclaimed
-    : cardsWithUnclaimed.filter(c => !c.met);
+  // Add one widget per curated pending card benefit:
+  // AMEX: Uber Cash, Resy, Lululemon
+  // CSP (both): Apple TV, Hotel credit, Global Entry
+  // Hyatt: Anniversary Free Night
+  const isWatchedBenefit = (card, benefitName) => {
+    const cid = (card.id || '').toLowerCase();
+    const cname = (card.name || '').toLowerCase();
+    const bname = (benefitName || '').toLowerCase();
 
-  scopedCards.forEach(card => {
-    (card.unclaimed || []).forEach(u => {
-      actionWidgets.push({
-        kicker: `${card.name}${u.cadence ? ` · ${u.cadence}` : ''}`,
-        title: `Use ${fmtMoney(u.rem)} ${u.name}`,
-        body: u.notes
-          ? `${u.notes}${!card.met ? ` · Card needs ${fmtMoney(card.net)} to break even` : ''}`
-          : (!card.met ? `Card needs ${fmtMoney(card.net)} to break even.` : `${fmtMoney(u.used)} of ${fmtMoney(u.maxVal)} used.`),
-        tab: 'subscriptions',
-        cardId: card.id,
-        tone: card.met ? 'mist' : 'watch'
+    if (cid.includes('amex') || cname.includes('amex')) {
+      return bname.includes('uber cash') || bname.includes('resy') || bname.includes('lululemon');
+    }
+    if (cid.includes('csp') || cid.includes('sapphire') || cname.includes('sapphire')) {
+      return bname.includes('apple tv') || bname.includes('hotel credit') || bname.includes('global entry');
+    }
+    if (cid.includes('hyatt') || cname.includes('hyatt')) {
+      return bname.includes('anniversary free night') || bname.includes('anniv');
+    }
+    return false;
+  };
+
+  cardsWithUnclaimed.forEach(card => {
+    (card.unclaimed || [])
+      .filter(u => isWatchedBenefit(card, u.name))
+      .forEach(u => {
+        actionWidgets.push({
+          kicker: `${card.name}${u.cadence ? ` · ${u.cadence}` : ''}`,
+          title: `Use ${fmtMoney(u.rem)} ${u.name}`,
+          body: u.notes
+            ? `${u.notes}${!card.met ? ` · Needs ${fmtMoney(card.net)} to break even` : ''}`
+            : (!card.met ? `Card needs ${fmtMoney(card.net)} to break even.` : `${fmtMoney(u.used)} of ${fmtMoney(u.maxVal)} used.`),
+          tab: 'subscriptions',
+          cardId: card.id,
+          tone: 'watch'
+        });
       });
-    });
   });
 
   // Summary sentence counts
@@ -570,16 +586,6 @@ function renderFinanceCover() {
         <div class="fcov-action-section">
           <div class="fcov-action-bar">
             <div class="fcov-action-label">${actionWidgets.length} thing${actionWidgets.length === 1 ? '' : 's'} to watch or do</div>
-            ${allBenefitCount > unmetBenefitCount ? `
-              <div class="fcov-scope-pills">
-                <button type="button" class="fcov-scope-btn ${financeCoverPerkScope === 'unmet' ? 'is-active' : ''}" onclick="setFinanceCoverPerkScope('unmet')">
-                  Unmet ROI cards (${unmetBenefitCount})
-                </button>
-                <button type="button" class="fcov-scope-btn ${financeCoverPerkScope === 'all' ? 'is-active' : ''}" onclick="setFinanceCoverPerkScope('all')">
-                  All perks (${allBenefitCount})
-                </button>
-              </div>
-            ` : ''}
           </div>
           <div class="fcov-action-grid">
             ${actionWidgets.map(w => `

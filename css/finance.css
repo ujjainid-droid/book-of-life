@@ -6874,6 +6874,9 @@ body.dark-mode .finance-perf-table tfoot td {
   --fcov-bad-text: #DCEBFA;
   --fcov-mist-bg: rgba(68, 82, 138, 0.28);
   --fcov-mist-text: #C7D0F2;
+  --fcov-capone-bg: #1F364E;
+  --fcov-capone-border: rgba(147, 180, 216, 0.55);
+  --fcov-capone-text: #DCEBFA;
 }
 
 :root[data-theme="light"],
@@ -6896,6 +6899,9 @@ body.dark-mode .finance-perf-table tfoot td {
   --fcov-bad-text: #162A40;
   --fcov-mist-bg: #E6E9F8;
   --fcov-mist-text: #3B4B7A;
+  --fcov-capone-bg: #C4D9EE;
+  --fcov-capone-border: #7EA4CC;
+  --fcov-capone-text: #14283D;
 }
 
 .fcov-wrap {
@@ -7032,6 +7038,15 @@ body.dark-mode .finance-perf-table tfoot td {
 .fcov-action-card.is-bad {
   background: var(--fcov-bad-bg);
   border-color: var(--fcov-bad-border);
+}
+
+.fcov-action-card.is-capone {
+  background: var(--fcov-capone-bg);
+  border-color: var(--fcov-capone-border);
+}
+
+.fcov-action-card.is-capone .fcov-action-kicker {
+  color: var(--fcov-capone-text);
 }
 
 .fcov-action-card.is-mist {
