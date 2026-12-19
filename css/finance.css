@@ -6852,40 +6852,40 @@ body.dark-mode .finance-perf-table tfoot td {
 }
 
 /* ==========================================================================
-   Money Cover Page (Periwinkle #CCCCFF & Nordic Teal Palette)
-   - Periwinkle: #CCCCFF   - Deep Indigo: #28286B   - Fjord Teal: #2A656B
+   Money Cover Page (Soft Periwinkle #DFDFFF / #CCCCFF & Nordic Teal Palette)
+   - Soft Periwinkle: #DFDFFF   - Periwinkle: #CCCCFF   - Fjord Teal: #2A656B
    ========================================================================== */
 :root {
-  --fcov-navy: #CCCCFF;
-  --fcov-accent: #CCCCFF;
+  --fcov-navy: #D9D9FF;
+  --fcov-accent: #D9D9FF;
   --fcov-card-bg: var(--card, #181A33);
   --fcov-card-border: var(--line, #2E3060);
-  --fcov-surface-sub: rgba(204, 204, 255, 0.08);
+  --fcov-surface-sub: rgba(204, 204, 255, 0.06);
   --fcov-text: var(--text, #EDEEFF);
   --fcov-muted: var(--muted, #9496BC);
 
   --fcov-good-bg: rgba(42, 101, 107, 0.28);
   --fcov-good-text: #86D2D6;
-  --fcov-watch-bg: rgba(204, 204, 255, 0.18);
-  --fcov-watch-border: rgba(204, 204, 255, 0.42);
-  --fcov-watch-text: #CCCCFF;
-  --fcov-bad-bg: rgba(204, 204, 255, 0.28);
-  --fcov-bad-border: rgba(204, 204, 255, 0.56);
-  --fcov-bad-text: #E2E2FF;
-  --fcov-mist-bg: rgba(204, 204, 255, 0.14);
-  --fcov-mist-text: #CCCCFF;
-  --fcov-capone-bg: rgba(180, 180, 250, 0.28);
-  --fcov-capone-border: rgba(204, 204, 255, 0.58);
-  --fcov-capone-text: #E2E2FF;
+  --fcov-watch-bg: rgba(204, 204, 255, 0.13);
+  --fcov-watch-border: rgba(204, 204, 255, 0.32);
+  --fcov-watch-text: #D9D9FF;
+  --fcov-bad-bg: rgba(204, 204, 255, 0.20);
+  --fcov-bad-border: rgba(204, 204, 255, 0.44);
+  --fcov-bad-text: #EBEBFF;
+  --fcov-mist-bg: rgba(204, 204, 255, 0.10);
+  --fcov-mist-text: #D9D9FF;
+  --fcov-capone-bg: rgba(204, 204, 255, 0.22);
+  --fcov-capone-border: rgba(204, 204, 255, 0.46);
+  --fcov-capone-text: #EBEBFF;
   --fcov-hyatt-bg: rgba(36, 92, 99, 0.34);
   --fcov-hyatt-border: rgba(134, 210, 214, 0.40);
   --fcov-hyatt-text: #9DE0E3;
-  --fcov-csp-bg: rgba(204, 204, 255, 0.20);
-  --fcov-csp-border: rgba(204, 204, 255, 0.44);
-  --fcov-csp-text: #D6D6FF;
-  --fcov-amex-bg: rgba(204, 204, 255, 0.24);
-  --fcov-amex-border: rgba(204, 204, 255, 0.48);
-  --fcov-amex-text: #DFDFFF;
+  --fcov-csp-bg: rgba(204, 204, 255, 0.14);
+  --fcov-csp-border: rgba(204, 204, 255, 0.34);
+  --fcov-csp-text: #E0E0FF;
+  --fcov-amex-bg: rgba(204, 204, 255, 0.17);
+  --fcov-amex-border: rgba(204, 204, 255, 0.38);
+  --fcov-amex-text: #E6E6FF;
 }
 
 :root[data-theme="light"],
@@ -6893,33 +6893,33 @@ body.dark-mode .finance-perf-table tfoot td {
   --fcov-navy: #28286B;
   --fcov-accent: #3A3A8C;
   --fcov-card-bg: #FFFFFF;
-  --fcov-card-border: #DCDCF5;
-  --fcov-surface-sub: #F4F4FF;
+  --fcov-card-border: #E5E5FA;
+  --fcov-surface-sub: #F8F8FF;
   --fcov-text: #1F1F4D;
   --fcov-muted: #5A5A82;
 
   --fcov-good-bg: #DDEEEF;
   --fcov-good-text: #22595F;
-  --fcov-watch-bg: #CCCCFF;
-  --fcov-watch-border: #A8A8F0;
-  --fcov-watch-text: #28286B;
-  --fcov-bad-bg: #BDBDFC;
-  --fcov-bad-border: #9494EB;
-  --fcov-bad-text: #1F1F59;
-  --fcov-mist-bg: #E6E6FF;
-  --fcov-mist-text: #34347A;
-  --fcov-capone-bg: #B4B4FA;
-  --fcov-capone-border: #8B8BE8;
-  --fcov-capone-text: #1E1E54;
+  --fcov-watch-bg: #DFDFFF;
+  --fcov-watch-border: #C4C4F5;
+  --fcov-watch-text: #34347A;
+  --fcov-bad-bg: #D1D1FF;
+  --fcov-bad-border: #B2B2F2;
+  --fcov-bad-text: #28286B;
+  --fcov-mist-bg: #F0F0FF;
+  --fcov-mist-text: #3E3E85;
+  --fcov-capone-bg: #CCCCFF;
+  --fcov-capone-border: #A8A8F0;
+  --fcov-capone-text: #252563;
   --fcov-hyatt-bg: #D6ECEF;
   --fcov-hyatt-border: #92C3CA;
   --fcov-hyatt-text: #1D4F56;
-  --fcov-csp-bg: #CCCCFF;
-  --fcov-csp-border: #A8A8F0;
-  --fcov-csp-text: #28286B;
-  --fcov-amex-bg: #DADAFF;
-  --fcov-amex-border: #B3B3F5;
-  --fcov-amex-text: #2E2E73;
+  --fcov-csp-bg: #DFDFFF;
+  --fcov-csp-border: #C4C4F5;
+  --fcov-csp-text: #34347A;
+  --fcov-amex-bg: #E8E8FF;
+  --fcov-amex-border: #CCCCF7;
+  --fcov-amex-text: #383880;
 }
 
 .fcov-wrap {
