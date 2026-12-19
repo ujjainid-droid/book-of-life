@@ -6852,75 +6852,74 @@ body.dark-mode .finance-perf-table tfoot td {
 }
 
 /* ==========================================================================
-   Money Cover Page (Nordic Fjord Watercolor Palette — Pulled from Board)
-   - Fjord Navy: #1E354D   - Glacier Mist: #DCE7F5   - Fjord Teal: #2A656B
-   - Periwinkle: #DDE2F5   - Cranberry Berry: #9E3B37
+   Money Cover Page (Periwinkle #CCCCFF & Nordic Teal Palette)
+   - Periwinkle: #CCCCFF   - Deep Indigo: #28286B   - Fjord Teal: #2A656B
    ========================================================================== */
 :root {
-  --fcov-navy: #93B4D8;
-  --fcov-accent: #93B4D8;
+  --fcov-navy: #CCCCFF;
+  --fcov-accent: #CCCCFF;
   --fcov-card-bg: var(--card, #181A33);
   --fcov-card-border: var(--line, #2E3060);
-  --fcov-surface-sub: rgba(30, 53, 77, 0.28);
+  --fcov-surface-sub: rgba(204, 204, 255, 0.08);
   --fcov-text: var(--text, #EDEEFF);
   --fcov-muted: var(--muted, #9496BC);
 
   --fcov-good-bg: rgba(42, 101, 107, 0.28);
   --fcov-good-text: #86D2D6;
-  --fcov-watch-bg: rgba(40, 68, 97, 0.38);
-  --fcov-watch-border: rgba(147, 180, 216, 0.38);
-  --fcov-watch-text: #BFD7F2;
-  --fcov-bad-bg: rgba(30, 53, 77, 0.52);
-  --fcov-bad-border: rgba(147, 180, 216, 0.52);
-  --fcov-bad-text: #DCEBFA;
-  --fcov-mist-bg: rgba(68, 82, 138, 0.28);
-  --fcov-mist-text: #C7D0F2;
-  --fcov-capone-bg: #1D344C;
-  --fcov-capone-border: rgba(147, 180, 216, 0.56);
-  --fcov-capone-text: #DCEBFA;
+  --fcov-watch-bg: rgba(204, 204, 255, 0.18);
+  --fcov-watch-border: rgba(204, 204, 255, 0.42);
+  --fcov-watch-text: #CCCCFF;
+  --fcov-bad-bg: rgba(204, 204, 255, 0.28);
+  --fcov-bad-border: rgba(204, 204, 255, 0.56);
+  --fcov-bad-text: #E2E2FF;
+  --fcov-mist-bg: rgba(204, 204, 255, 0.14);
+  --fcov-mist-text: #CCCCFF;
+  --fcov-capone-bg: rgba(180, 180, 250, 0.28);
+  --fcov-capone-border: rgba(204, 204, 255, 0.58);
+  --fcov-capone-text: #E2E2FF;
   --fcov-hyatt-bg: rgba(36, 92, 99, 0.34);
   --fcov-hyatt-border: rgba(134, 210, 214, 0.40);
   --fcov-hyatt-text: #9DE0E3;
-  --fcov-csp-bg: rgba(42, 74, 110, 0.38);
-  --fcov-csp-border: rgba(147, 184, 224, 0.40);
-  --fcov-csp-text: #C4DCF5;
-  --fcov-amex-bg: rgba(66, 76, 134, 0.36);
-  --fcov-amex-border: rgba(168, 178, 232, 0.40);
-  --fcov-amex-text: #CFD5FA;
+  --fcov-csp-bg: rgba(204, 204, 255, 0.20);
+  --fcov-csp-border: rgba(204, 204, 255, 0.44);
+  --fcov-csp-text: #D6D6FF;
+  --fcov-amex-bg: rgba(204, 204, 255, 0.24);
+  --fcov-amex-border: rgba(204, 204, 255, 0.48);
+  --fcov-amex-text: #DFDFFF;
 }
 
 :root[data-theme="light"],
 [data-theme="light"] {
-  --fcov-navy: #1E354D;
-  --fcov-accent: #284461;
+  --fcov-navy: #28286B;
+  --fcov-accent: #3A3A8C;
   --fcov-card-bg: #FFFFFF;
-  --fcov-card-border: #D4DFEC;
-  --fcov-surface-sub: #F2F6FA;
-  --fcov-text: #1E354D;
-  --fcov-muted: #566C82;
+  --fcov-card-border: #DCDCF5;
+  --fcov-surface-sub: #F4F4FF;
+  --fcov-text: #1F1F4D;
+  --fcov-muted: #5A5A82;
 
   --fcov-good-bg: #DDEEEF;
   --fcov-good-text: #22595F;
-  --fcov-watch-bg: #DCE7F5;
-  --fcov-watch-border: #AEC6E2;
-  --fcov-watch-text: #1E354D;
-  --fcov-bad-bg: #CFE0F5;
-  --fcov-bad-border: #8EB1D6;
-  --fcov-bad-text: #162A40;
-  --fcov-mist-bg: #E6E9F8;
-  --fcov-mist-text: #3B4B7A;
-  --fcov-capone-bg: #BDD3EB;
-  --fcov-capone-border: #749CC8;
-  --fcov-capone-text: #13263B;
+  --fcov-watch-bg: #CCCCFF;
+  --fcov-watch-border: #A8A8F0;
+  --fcov-watch-text: #28286B;
+  --fcov-bad-bg: #BDBDFC;
+  --fcov-bad-border: #9494EB;
+  --fcov-bad-text: #1F1F59;
+  --fcov-mist-bg: #E6E6FF;
+  --fcov-mist-text: #34347A;
+  --fcov-capone-bg: #B4B4FA;
+  --fcov-capone-border: #8B8BE8;
+  --fcov-capone-text: #1E1E54;
   --fcov-hyatt-bg: #D6ECEF;
   --fcov-hyatt-border: #92C3CA;
   --fcov-hyatt-text: #1D4F56;
-  --fcov-csp-bg: #DCE7F5;
-  --fcov-csp-border: #A6C1E1;
-  --fcov-csp-text: #214166;
-  --fcov-amex-bg: #E4E6F8;
-  --fcov-amex-border: #B4BBE6;
-  --fcov-amex-text: #353D73;
+  --fcov-csp-bg: #CCCCFF;
+  --fcov-csp-border: #A8A8F0;
+  --fcov-csp-text: #28286B;
+  --fcov-amex-bg: #DADAFF;
+  --fcov-amex-border: #B3B3F5;
+  --fcov-amex-text: #2E2E73;
 }
 
 .fcov-wrap {
