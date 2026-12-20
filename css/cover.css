@@ -17426,8 +17426,27 @@ body:has(.margo-compass-wrap) {
   --cv2-brand: #818CF8;
   --cv2-brand-solid: #4338CA;
   --cv2-brand-soft: rgba(129, 140, 248, 0.16);
-  --cv2-focus-grad: linear-gradient(135deg, #1E1B4B 0%, #312E81 58%, #4338CA 100%);
-  --cv2-focus-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  --cv2-focus-grad: linear-gradient(135deg, rgba(67, 56, 202, 0.26) 0%, rgba(129, 140, 248, 0.20) 58%, rgba(167, 139, 250, 0.22) 100%);
+  --cv2-focus-border: rgba(165, 180, 252, 0.34);
+  --cv2-focus-shadow: 0 10px 28px rgba(0, 0, 0, 0.30);
+  --cv2-focus-text: #F5F5FF;
+  --cv2-focus-kicker: #C7D2FE;
+  --cv2-focus-sub: rgba(224, 231, 255, 0.80);
+  --cv2-focus-counter-bg: rgba(204, 204, 255, 0.14);
+  --cv2-focus-counter-border: rgba(204, 204, 255, 0.26);
+  --cv2-focus-counter-text: #E0E7FF;
+  --cv2-focus-line: rgba(199, 210, 254, 0.26);
+  --cv2-focus-circle-bg: #1F2246;
+  --cv2-focus-circle-border: rgba(199, 210, 254, 0.38);
+  --cv2-focus-circle-text: #E0E7FF;
+  --cv2-focus-active-bg: #CCCCFF;
+  --cv2-focus-active-text: #1E1B4B;
+  --cv2-focus-active-ring: rgba(204, 204, 255, 0.26);
+  --cv2-focus-done-bg: #A5B4FC;
+  --cv2-focus-done-text: #1E1B4B;
+  --cv2-focus-label: rgba(224, 231, 255, 0.76);
+  --cv2-focus-label-active: #FFFFFF;
+  --cv2-focus-edit: rgba(224, 231, 255, 0.68);
   --cv2-word-color: #A5B4FC;
   --cv2-headline-grad: linear-gradient(135deg, #E0E7FF 0%, #A5B4FC 55%, #C4B5FD 100%);
   --cv2-card-bg: var(--card, #181A33);
@@ -17459,8 +17478,27 @@ body:has(.margo-compass-wrap) {
   --cv2-brand: #312E81;
   --cv2-brand-solid: #312E81;
   --cv2-brand-soft: rgba(49, 46, 129, 0.10);
-  --cv2-focus-grad: linear-gradient(135deg, #1E1B4B 0%, #312E81 58%, #4338CA 100%);
-  --cv2-focus-shadow: 0 12px 30px rgba(30, 27, 75, 0.26);
+  --cv2-focus-grad: linear-gradient(135deg, #ECEBFF 0%, #DFDFFF 54%, #EDE6FF 100%);
+  --cv2-focus-border: #C4C4F2;
+  --cv2-focus-shadow: 0 8px 24px rgba(49, 46, 129, 0.08);
+  --cv2-focus-text: #1E1B4B;
+  --cv2-focus-kicker: #4338CA;
+  --cv2-focus-sub: #4F4D80;
+  --cv2-focus-counter-bg: rgba(255, 255, 255, 0.78);
+  --cv2-focus-counter-border: rgba(67, 56, 202, 0.18);
+  --cv2-focus-counter-text: #312E81;
+  --cv2-focus-line: rgba(67, 56, 202, 0.22);
+  --cv2-focus-circle-bg: #F7F6FF;
+  --cv2-focus-circle-border: rgba(67, 56, 202, 0.30);
+  --cv2-focus-circle-text: #3730A3;
+  --cv2-focus-active-bg: #3730A3;
+  --cv2-focus-active-text: #FFFFFF;
+  --cv2-focus-active-ring: rgba(67, 56, 202, 0.18);
+  --cv2-focus-done-bg: #4F46E5;
+  --cv2-focus-done-text: #FFFFFF;
+  --cv2-focus-label: #4F4D80;
+  --cv2-focus-label-active: #1E1B4B;
+  --cv2-focus-edit: #5B5896;
   --cv2-word-color: #312E81;
   --cv2-headline-grad: linear-gradient(135deg, #1E1B4B 0%, #4338CA 60%, #6D28D9 100%);
   --cv2-card-bg: #FFFFFF;
@@ -17666,10 +17704,11 @@ body:has(.margo-compass-wrap) {
   color: #FFFFFF;
 }
 
-/* 2. Midnight Slate Focus Card + 4-Step Tracker */
+/* 2. Soft Periwinkle-Lavender Focus Card + Connected 4-Step Tracker */
 .cv2-focus-card {
   background: var(--cv2-focus-grad);
-  color: #FFFFFF;
+  color: var(--cv2-focus-text);
+  border: 1px solid var(--cv2-focus-border);
   border-radius: 24px;
   padding: 20px;
   box-shadow: var(--cv2-focus-shadow);
@@ -17690,7 +17729,7 @@ body:has(.margo-compass-wrap) {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--cv2-focus-kicker);
 }
 
 .cv2-focus-title-btn {
@@ -17703,7 +17742,7 @@ body:has(.margo-compass-wrap) {
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #FFFFFF;
+  color: var(--cv2-focus-text);
   cursor: pointer;
 }
 
@@ -17716,20 +17755,21 @@ body:has(.margo-compass-wrap) {
   text-align: left;
   font-size: 13.5px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.80);
+  color: var(--cv2-focus-sub);
   cursor: pointer;
 }
 
 .cv2-focus-sub-btn:hover,
 .cv2-focus-title-btn:hover {
-  opacity: 0.88;
+  opacity: 0.82;
 }
 
 .cv2-focus-counter {
   font-size: 12px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.92);
-  background: rgba(255, 255, 255, 0.14);
+  color: var(--cv2-focus-counter-text);
+  background: var(--cv2-focus-counter-bg);
+  border: 1px solid var(--cv2-focus-counter-border);
   padding: 4px 10px;
   border-radius: 999px;
   white-space: nowrap;
@@ -17737,12 +17777,28 @@ body:has(.margo-compass-wrap) {
 }
 
 .cv2-steps-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
 }
 
+.cv2-steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  background: var(--cv2-focus-line);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .cv2-step-btn {
+  position: relative;
+  z-index: 1;
   background: none;
   border: none;
   padding: 4px 2px;
@@ -17751,7 +17807,7 @@ body:has(.margo-compass-wrap) {
   align-items: center;
   gap: 7px;
   cursor: pointer;
-  color: #FFFFFF;
+  color: var(--cv2-focus-text);
 }
 
 .cv2-step-circle {
@@ -17763,29 +17819,29 @@ body:has(.margo-compass-wrap) {
   justify-content: center;
   font-size: 14px;
   font-weight: 800;
-  border: 1.5px solid rgba(255, 255, 255, 0.42);
-  color: #FFFFFF;
-  background: transparent;
+  border: 1.5px solid var(--cv2-focus-circle-border);
+  color: var(--cv2-focus-circle-text);
+  background: var(--cv2-focus-circle-bg);
   transition: all 0.18s ease;
 }
 
 .cv2-step-btn.is-current .cv2-step-circle {
-  background: #FFFFFF;
-  color: #312E81;
-  border-color: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.24);
+  background: var(--cv2-focus-active-bg);
+  color: var(--cv2-focus-active-text);
+  border-color: var(--cv2-focus-active-bg);
+  box-shadow: 0 0 0 4px var(--cv2-focus-active-ring);
 }
 
 .cv2-step-btn.is-done .cv2-step-circle {
-  background: #FFFFFF;
-  color: #312E81;
-  border-color: #FFFFFF;
+  background: var(--cv2-focus-done-bg);
+  color: var(--cv2-focus-done-text);
+  border-color: var(--cv2-focus-done-bg);
 }
 
 .cv2-step-label {
   font-size: 12px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--cv2-focus-label);
   text-align: center;
   max-width: 100%;
   overflow: hidden;
@@ -17795,7 +17851,7 @@ body:has(.margo-compass-wrap) {
 
 .cv2-step-btn.is-current .cv2-step-label,
 .cv2-step-btn.is-done .cv2-step-label {
-  color: #FFFFFF;
+  color: var(--cv2-focus-label-active);
   font-weight: 700;
 }
 
@@ -17806,13 +17862,13 @@ body:has(.margo-compass-wrap) {
   padding: 0;
   font-size: 11px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--cv2-focus-edit);
   cursor: pointer;
   margin-top: -8px;
 }
 
 .cv2-steps-edit-link:hover {
-  color: #FFFFFF;
+  color: var(--cv2-focus-text);
 }
 
 /* 3. Challenge Card */
