@@ -17426,30 +17426,27 @@ body:has(.margo-compass-wrap) {
   --cv2-brand: #818CF8;
   --cv2-brand-solid: #4338CA;
   --cv2-brand-soft: rgba(129, 140, 248, 0.16);
-  --cv2-focus-bg: var(--card, #181A33);
-  --cv2-focus-bar: linear-gradient(90deg, #6366F1 0%, #A5B4FC 60%, #C4B5FD 100%);
-  --cv2-focus-border: rgba(165, 180, 252, 0.30);
+  --cv2-focus-bg: linear-gradient(135deg, rgba(51, 65, 85, 0.44) 0%, rgba(71, 85, 105, 0.32) 58%, rgba(51, 65, 85, 0.40) 100%);
+  --cv2-focus-border: rgba(148, 163, 184, 0.32);
   --cv2-focus-shadow: 0 10px 28px rgba(0, 0, 0, 0.30);
-  --cv2-focus-text: var(--text, #F5F5FF);
-  --cv2-focus-kicker: #A5B4FC;
-  --cv2-focus-sub: var(--muted, #9496BC);
-  --cv2-focus-counter-bg: rgba(129, 140, 248, 0.16);
-  --cv2-focus-counter-border: rgba(165, 180, 252, 0.28);
-  --cv2-focus-counter-text: #E0E7FF;
-  --cv2-focus-tray-bg: rgba(15, 16, 32, 0.55);
-  --cv2-focus-tray-border: rgba(165, 180, 252, 0.16);
-  --cv2-focus-line: rgba(165, 180, 252, 0.24);
-  --cv2-focus-circle-bg: #181A33;
-  --cv2-focus-circle-border: rgba(165, 180, 252, 0.36);
-  --cv2-focus-circle-text: #E0E7FF;
-  --cv2-focus-active-bg: #818CF8;
-  --cv2-focus-active-text: #FFFFFF;
-  --cv2-focus-active-ring: rgba(129, 140, 248, 0.28);
-  --cv2-focus-done-bg: #6366F1;
-  --cv2-focus-done-text: #FFFFFF;
-  --cv2-focus-label: rgba(224, 231, 255, 0.74);
+  --cv2-focus-text: #F1F5F9;
+  --cv2-focus-kicker: #94A3B8;
+  --cv2-focus-sub: #CBD5E1;
+  --cv2-focus-counter-bg: rgba(148, 163, 184, 0.16);
+  --cv2-focus-counter-border: rgba(148, 163, 184, 0.28);
+  --cv2-focus-counter-text: #E2E8F0;
+  --cv2-focus-line: rgba(148, 163, 184, 0.28);
+  --cv2-focus-circle-bg: #1E293B;
+  --cv2-focus-circle-border: rgba(148, 163, 184, 0.40);
+  --cv2-focus-circle-text: #E2E8F0;
+  --cv2-focus-active-bg: #CBD5E1;
+  --cv2-focus-active-text: #0F172A;
+  --cv2-focus-active-ring: rgba(203, 213, 225, 0.22);
+  --cv2-focus-done-bg: #94A3B8;
+  --cv2-focus-done-text: #0F172A;
+  --cv2-focus-label: #CBD5E1;
   --cv2-focus-label-active: #FFFFFF;
-  --cv2-focus-edit: var(--muted, #9496BC);
+  --cv2-focus-edit: #94A3B8;
   --cv2-word-color: #A5B4FC;
   --cv2-headline-grad: linear-gradient(135deg, #E0E7FF 0%, #A5B4FC 55%, #C4B5FD 100%);
   --cv2-card-bg: var(--card, #181A33);
@@ -17481,30 +17478,27 @@ body:has(.margo-compass-wrap) {
   --cv2-brand: #312E81;
   --cv2-brand-solid: #312E81;
   --cv2-brand-soft: rgba(49, 46, 129, 0.10);
-  --cv2-focus-bg: #FFFFFF;
-  --cv2-focus-bar: linear-gradient(90deg, #4338CA 0%, #818CF8 60%, #A5B4FC 100%);
-  --cv2-focus-border: rgba(196, 196, 242, 0.95);
-  --cv2-focus-shadow: 0 8px 24px rgba(30, 27, 75, 0.06);
-  --cv2-focus-text: #1A1B3A;
-  --cv2-focus-kicker: #4338CA;
-  --cv2-focus-sub: #5A5D88;
-  --cv2-focus-counter-bg: #F0F0FF;
-  --cv2-focus-counter-border: rgba(67, 56, 202, 0.16);
-  --cv2-focus-counter-text: #312E81;
-  --cv2-focus-tray-bg: #F6F6FD;
-  --cv2-focus-tray-border: rgba(213, 216, 242, 0.75);
-  --cv2-focus-line: rgba(67, 56, 202, 0.18);
-  --cv2-focus-circle-bg: #FFFFFF;
-  --cv2-focus-circle-border: rgba(67, 56, 202, 0.28);
-  --cv2-focus-circle-text: #3730A3;
-  --cv2-focus-active-bg: #3730A3;
+  --cv2-focus-bg: linear-gradient(135deg, #EEF2F7 0%, #E3EBF4 58%, #EBF0F6 100%);
+  --cv2-focus-border: #C6D3E3;
+  --cv2-focus-shadow: 0 8px 24px rgba(30, 41, 59, 0.06);
+  --cv2-focus-text: #1E293B;
+  --cv2-focus-kicker: #3B5575;
+  --cv2-focus-sub: #475569;
+  --cv2-focus-counter-bg: rgba(255, 255, 255, 0.78);
+  --cv2-focus-counter-border: rgba(51, 65, 85, 0.16);
+  --cv2-focus-counter-text: #1E293B;
+  --cv2-focus-line: rgba(51, 65, 85, 0.20);
+  --cv2-focus-circle-bg: #F7FAFC;
+  --cv2-focus-circle-border: rgba(51, 65, 85, 0.28);
+  --cv2-focus-circle-text: #334155;
+  --cv2-focus-active-bg: #263952;
   --cv2-focus-active-text: #FFFFFF;
-  --cv2-focus-active-ring: rgba(67, 56, 202, 0.16);
-  --cv2-focus-done-bg: #4F46E5;
+  --cv2-focus-active-ring: rgba(38, 57, 82, 0.16);
+  --cv2-focus-done-bg: #334E68;
   --cv2-focus-done-text: #FFFFFF;
-  --cv2-focus-label: #5A5D88;
-  --cv2-focus-label-active: #1A1B3A;
-  --cv2-focus-edit: #6A6D9B;
+  --cv2-focus-label: #475569;
+  --cv2-focus-label-active: #1E293B;
+  --cv2-focus-edit: #4E6580;
   --cv2-word-color: #312E81;
   --cv2-headline-grad: linear-gradient(135deg, #1E1B4B 0%, #4338CA 60%, #6D28D9 100%);
   --cv2-card-bg: #FFFFFF;
@@ -17710,30 +17704,17 @@ body:has(.margo-compass-wrap) {
   color: #FFFFFF;
 }
 
-/* 2. Crisp White Spotlight Focus Card + Connected 4-Step Tray */
+/* 2. Nordic Slate-Mist Focus Card + Connected 4-Step Tracker */
 .cv2-focus-card {
-  position: relative;
-  overflow: hidden;
   background: var(--cv2-focus-bg);
   color: var(--cv2-focus-text);
   border: 1px solid var(--cv2-focus-border);
   border-radius: 24px;
-  padding: 22px 20px 18px;
+  padding: 20px;
   box-shadow: var(--cv2-focus-shadow);
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-
-.cv2-focus-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3.5px;
-  background: var(--cv2-focus-bar);
-  pointer-events: none;
+  gap: 18px;
 }
 
 .cv2-focus-head {
@@ -17800,16 +17781,12 @@ body:has(.margo-compass-wrap) {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  padding: 12px 8px;
-  border-radius: 16px;
-  background: var(--cv2-focus-tray-bg);
-  border: 1px solid var(--cv2-focus-tray-border);
 }
 
 .cv2-steps-grid::before {
   content: '';
   position: absolute;
-  top: 34px;
+  top: 22px;
   left: 12.5%;
   right: 12.5%;
   height: 2px;
