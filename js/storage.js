@@ -5859,7 +5859,7 @@ class StorageManager {
           { id: 'p-skin', title: 'Skin', status: 'maintain' },
           { id: 'p-hair', title: 'Hair', status: 'maintain' },
           { id: 'p-undereye', title: 'Under eye bags', status: 'maintain' },
-          { id: 'p-makeup', title: 'Makeup', status: 'maintain' },
+          { id: 'p-makeup', title: 'Makeup', status: 'not_started' },
           { id: 'p-shoes', title: 'Shoes', status: 'not_started' },
           { id: 'p-jewelry', title: 'Jewelry', status: 'not_started' }
         ],
@@ -5920,6 +5920,28 @@ class StorageManager {
         this.data.compassV2UpdatedAt = Date.now();
       }
       this.data.compassV2RemovedPassion = true;
+      this.saveData();
+    }
+    if (!this.data.compassV2MakeupNotStarted) {
+      let changed = false;
+      cv.pillars.glow.forEach(i => {
+        if (!i) return;
+        const t = (i.title || '').toLowerCase().trim();
+        if ((i.id === 'p-makeup' || t === 'makeup' || t === 'make up') && i.status !== 'not_started') {
+          i.status = 'not_started';
+          changed = true;
+        }
+      });
+      if (changed) {
+        this.data.compassV2UpdatedAt = Date.now();
+        try {
+          localStorage.setItem('BOL_COMPASS_V2', JSON.stringify({
+            compassV2: this.data.compassV2,
+            compassV2UpdatedAt: this.data.compassV2UpdatedAt
+          }));
+        } catch (e) {}
+      }
+      this.data.compassV2MakeupNotStarted = true;
       this.saveData();
     }
     return cv;
