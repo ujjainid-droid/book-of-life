@@ -1211,7 +1211,7 @@ function renderFinanceCombinedOutOfPocketAndSpikesSection(outlierSpikes, periodL
     const nameLower = (s.name || '').toLowerCase();
     let monthlyCredit = 0;
     if (nameLower.includes('disney') && (perk.includes('amex') || perk.includes('credit') || perk.includes('covered'))) {
-      monthlyCredit = Math.min(monthlyGross, 20.00);
+      monthlyCredit = Math.min(monthlyGross, 21.00);
     } else if (perk.includes('covered') || perk.includes('amex') || perk.includes('credit')) {
       monthlyCredit = monthlyGross;
     }
@@ -1252,9 +1252,14 @@ function renderFinanceCombinedOutOfPocketAndSpikesSection(outlierSpikes, periodL
               else if (shortName.includes('Nest Aware')) shortName = 'Nest Aware';
               else if (shortName.includes('iCloud+')) shortName = 'iCloud+';
               else if (shortName.includes('Disney+')) shortName = 'Disney+ (Net)';
+              else if (shortName.includes('Peacock')) shortName = 'Peacock';
+              else if (shortName.includes('The Week Junior')) shortName = 'The Week Jr';
+              else if (shortName.includes('Monarch')) shortName = 'Monarch';
               const tooltip = s.monthlyCredit > 0
                 ? `${s.name}: $${s.monthlyGross.toFixed(2)} gross - $${s.monthlyCredit.toFixed(2)} credit = $${s.netMonthly.toFixed(2)}/mo`
-                : `${s.name}: $${s.netMonthly.toFixed(2)}/mo (Renews ${s.nextRenewal || 'Monthly'})`;
+                : (s.cadence === 'annual'
+                  ? `${s.name}: $${(parseFloat(s.cost) || 0).toFixed(2)}/yr ($${s.netMonthly.toFixed(2)}/mo · Renews ${s.nextRenewal || 'Annually'})`
+                  : `${s.name}: $${s.netMonthly.toFixed(2)}/mo (Renews ${s.nextRenewal || 'Monthly'})`);
               return `
                 <span title="${escapeHtml(tooltip)}" style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; background: var(--bg-secondary, #F8FAFC); border: 1px solid var(--border-color, #E2E8F0); color: var(--text-primary);">
                   <span style="font-weight: 600;">${escapeHtml(shortName)}</span>

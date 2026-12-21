@@ -4099,7 +4099,7 @@ class StorageManager {
       }
 
       this.data.finance = JSON.parse(JSON.stringify(typeof DEFAULT_FINANCE_DATA !== 'undefined' ? DEFAULT_FINANCE_DATA : {}));
-      this.data.finance.seedVersion = 24;
+      this.data.finance.seedVersion = 25;
       try {
         localStorage.setItem('BOL_FINANCE_DATA_V2', JSON.stringify(this.data.finance));
         localStorage.setItem('BOOK_OF_LIFE_DATA_V2', JSON.stringify(this.data));
@@ -4117,9 +4117,9 @@ class StorageManager {
       }
     }
 
-    // Seed v24 migration: Update full transactions, monthly summaries, and ensure wealthSweepPot
-    if (this.data.finance && (!this.data.finance.seedVersion || this.data.finance.seedVersion < 24)) {
-      this.data.finance.seedVersion = 24;
+    // Seed v25 migration: Update full transactions, monthly summaries, cardsROI, and subscriptions
+    if (this.data.finance && (!this.data.finance.seedVersion || this.data.finance.seedVersion < 25)) {
+      this.data.finance.seedVersion = 25;
       if (typeof DEFAULT_FINANCE_DATA !== 'undefined') {
         if (Array.isArray(DEFAULT_FINANCE_DATA.transactions)) {
           this.data.finance.transactions = JSON.parse(JSON.stringify(DEFAULT_FINANCE_DATA.transactions));
@@ -4141,6 +4141,9 @@ class StorageManager {
         }
         if (typeof DEFAULT_FINANCE_CARDS_ROI !== 'undefined') {
           this.data.finance.cardsROI = JSON.parse(JSON.stringify(DEFAULT_FINANCE_CARDS_ROI));
+        }
+        if (typeof DEFAULT_FINANCE_SUBSCRIPTIONS !== 'undefined') {
+          this.data.finance.subscriptions = JSON.parse(JSON.stringify(DEFAULT_FINANCE_SUBSCRIPTIONS));
         }
       }
       try {

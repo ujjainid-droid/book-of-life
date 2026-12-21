@@ -3,7 +3,7 @@
    ========================================================================== */
 
 const DEFAULT_FINANCE_DATA = {
-  "seedVersion": 24,
+  "seedVersion": 25,
   "monthlyTarget": 18200,
   "savingsTarget": 3000,
   "incomeTarget": 22000,
@@ -18493,14 +18493,14 @@ const DEFAULT_FINANCE_SUBSCRIPTIONS = [
   {
     id: 'sub-disney',
     name: 'Disney+ & Hulu Bundle',
-    cost: 21.31,
+    cost: 23.45,
     cadence: 'monthly',
     category: 'Entertainment',
     card: 'Amex Platinum',
-    cardPerk: 'Covered by $20/mo Amex Ent Credit',
-    nextRenewal: '2026-10-24',
+    cardPerk: 'Covered by $21/mo Amex Ent Credit (after $4 NYT)',
+    nextRenewal: '2027-01-05',
     status: 'active',
-    notes: 'Net out-of-pocket: $1.31/mo after $20 monthly statement credit'
+    notes: 'Net out-of-pocket: $2.45/mo after $25/mo Amex Digital Ent credit ($4 NYT + $21 Disney+)'
   },
   {
     id: 'sub-nyt',
@@ -18510,21 +18510,21 @@ const DEFAULT_FINANCE_SUBSCRIPTIONS = [
     category: 'News & Editorial',
     card: 'Amex Platinum',
     cardPerk: '100% Covered by Amex Ent Credit',
-    nextRenewal: '2026-10-28',
+    nextRenewal: '2027-01-03',
     status: 'active',
-    notes: 'Billed to Amex Plat and fully reimbursed via Ent Credit'
+    notes: 'Billed to Amex Plat and fully reimbursed via Digital Ent Credit'
   },
   {
     id: 'sub-google',
     name: 'Google One (AI Premium & 2TB)',
-    cost: 19.99,
-    cadence: 'monthly',
+    cost: 199.99,
+    cadence: 'annual',
     category: 'Productivity & AI',
     card: 'Chase Sapphire (U)',
-    cardPerk: 'Earns 3x Points',
-    nextRenewal: '2026-10-21',
+    cardPerk: 'Annual plan ($16.67/mo)',
+    nextRenewal: '2027-09-20',
     status: 'active',
-    notes: 'Gemini Advanced, 2TB cloud storage & family sharing'
+    notes: 'Switched to $199.99/yr annual plan on 2026-09-20 (Gemini Advanced & 2TB storage)'
   },
   {
     id: 'sub-apple',
@@ -18532,47 +18532,107 @@ const DEFAULT_FINANCE_SUBSCRIPTIONS = [
     cost: 9.99,
     cadence: 'monthly',
     category: 'Cloud & Storage',
-    card: 'Apple Card',
-    cardPerk: '3% Daily Cash',
-    nextRenewal: '2026-10-18',
+    card: 'Amex Platinum',
+    cardPerk: 'Billed monthly (18th)',
+    nextRenewal: '2027-01-18',
     status: 'active',
-    notes: 'iCloud 2TB family backup storage'
+    notes: 'iCloud 2TB family backup storage ($9.99/mo)'
   },
   {
     id: 'sub-nest',
     name: 'Nest Aware (Home Cam Security)',
-    cost: 12.00,
-    cadence: 'monthly',
+    cost: 100.00,
+    cadence: 'annual',
     category: 'Home Security',
-    card: 'Chase Sapphire (T)',
-    cardPerk: 'Billed monthly',
-    nextRenewal: '2026-10-15',
+    card: 'Chase Sapphire (U)',
+    cardPerk: 'Annual plan ($8.33/mo)',
+    nextRenewal: '2027-08-14',
     status: 'active',
-    notes: 'Whole-home video event history & smart alerts'
+    notes: 'Billed annually at $100/yr on 2026-08-14 (whole-home video event history)'
   },
   {
     id: 'sub-amazon',
     name: 'Amazon Kids+',
-    cost: 4.99,
-    cadence: 'monthly',
+    cost: 37.32,
+    cadence: 'annual',
     category: 'Family & Kids',
     card: 'Chase Amazon',
-    cardPerk: '5% Cash Back',
-    nextRenewal: '2026-11-02',
+    cardPerk: '5% Cash Back ($3.11/mo)',
+    nextRenewal: '2027-07-25',
     status: 'active',
-    notes: 'Books, educational apps & parent controls'
+    notes: 'Billed annually at $37.32/yr on 2026-07-25'
+  },
+  {
+    id: 'sub-peacock',
+    name: 'Peacock Premium',
+    cost: 109.99,
+    cadence: 'annual',
+    category: 'Entertainment',
+    card: 'Chase Sapphire (U)',
+    cardPerk: 'Annual plan ($9.17/mo)',
+    nextRenewal: '2027-03-06',
+    status: 'active',
+    notes: 'Billed annually at $109.99/yr on 2026-03-06'
+  },
+  {
+    id: 'sub-natgeo',
+    name: 'Nat Geo Kids',
+    cost: 69.00,
+    cadence: 'annual',
+    category: 'Family & Kids',
+    card: 'Chase Sapphire (U)',
+    cardPerk: 'Annual plan ($5.75/mo)',
+    nextRenewal: '2027-04-23',
+    status: 'active',
+    notes: 'Billed annually at $69.00/yr on 2026-04-23'
+  },
+  {
+    id: 'sub-weekjr',
+    name: 'The Week Junior',
+    cost: 59.00,
+    cadence: 'annual',
+    category: 'Family & Kids',
+    card: 'Chase Sapphire (U)',
+    cardPerk: 'Annual plan ($4.92/mo)',
+    nextRenewal: '2027-06-09',
+    status: 'active',
+    notes: 'Billed annually at $59.00/yr on 2026-06-09'
+  },
+  {
+    id: 'sub-monarch',
+    name: 'Monarch Money',
+    cost: 49.99,
+    cadence: 'annual',
+    category: 'Finance',
+    card: 'Chase Sapphire (U)',
+    cardPerk: 'Annual plan ($4.17/mo)',
+    nextRenewal: '2027-05-09',
+    status: 'active',
+    notes: 'Billed annually at $49.99/yr on 2026-05-09'
   },
   {
     id: 'sub-walmart',
     name: 'Walmart+ Membership',
-    cost: 12.95,
+    cost: 13.81,
     cadence: 'monthly',
     category: 'Groceries & Delivery',
     card: 'Amex Platinum',
     cardPerk: '100% Covered by Amex Platinum',
-    nextRenewal: '2026-11-10',
+    nextRenewal: '2027-01-02',
     status: 'active',
-    notes: '$12.95/mo statement credit automatically offsets cost'
+    notes: '$13.81/mo statement credit automatically offsets cost'
+  },
+  {
+    id: 'sub-apple-tv',
+    name: 'Apple TV+ (1-Year Complimentary)',
+    cost: 156.00,
+    cadence: 'annual',
+    category: 'Entertainment',
+    card: 'Chase Sapphire (U)',
+    cardPerk: '100% Covered by U CSP (thru 12/21/27)',
+    nextRenewal: '2027-12-21',
+    status: 'active',
+    notes: 'Activated complimentary 1-year Apple TV+ subscription via U CSP on 2026-12-21 (valid thru 2027-12-21)'
   }
 ];
 
