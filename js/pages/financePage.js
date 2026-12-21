@@ -1200,8 +1200,8 @@ function renderFinanceCombinedOutOfPocketAndSpikesSection(outlierSpikes, periodL
   const fin = storage.getFinanceData();
   const subs = (typeof storage.getFinanceSubscriptions === 'function') ? storage.getFinanceSubscriptions() : (fin.subscriptions || []);
 
-  // Compute out-of-pocket monthly cost per subscription
-  const outOfPocketSubs = subs.map(s => {
+  // Compute out-of-pocket vs perk-covered monthly cost per subscription
+  const computedSubs = subs.map(s => {
     const rawCost = parseFloat(s.cost) || 0;
     let monthlyGross = rawCost;
     if (s.cadence === 'annual') monthlyGross = rawCost / 12;
@@ -1223,57 +1223,109 @@ function renderFinanceCombinedOutOfPocketAndSpikesSection(outlierSpikes, periodL
       monthlyCredit,
       netMonthly
     };
-  }).filter(s => s.netMonthly > 0.009);
+  });
+
+  const outOfPocketSubs = computedSubs.filter(s => s.netMonthly > 0.009);
+  const coveredSubs = computedSubs.filter(s => s.netMonthly <= 0.009 && s.monthlyGross > 0);
 
   const netMonthlySubs = outOfPocketSubs.reduce((sum, s) => sum + s.netMonthly, 0);
+  const coveredMonthlyVal = coveredSubs.reduce((sum, s) => sum + s.monthlyGross, 0);
+
+  const getShortSubName = (name) => {
+    const n = name || '';
+    if (n.includes('Google One')) return 'Google One';
+    if (n.includes('Nest Aware')) return 'Nest Aware';
+    if (n.includes('iCloud+')) return 'iCloud+';
+    if (n.includes('Disney+')) return 'Disney+ (Net)';
+    if (n.includes('Peacock')) return 'Peacock';
+    if (n.includes('The Week Junior')) return 'The Week Jr';
+    if (n.includes('Monarch')) return 'Monarch';
+    if (n.includes('Apple TV')) return 'Apple TV+';
+    if (n.includes('New York Times')) return 'NYTimes';
+    if (n.includes('Walmart+')) return 'Walmart+';
+    return n;
+  };
+
+  const getShortSubCard = (card) => {
+    const c = (card || '').toLowerCase();
+    if (c.includes('amex')) return 'Amex Plat';
+    if (c.includes('sapphire') && c.includes('(u)')) return 'U CSP';
+    if (c.includes('sapphire') && c.includes('(t)')) return 'T CSP';
+    return card || 'Perk';
+  };
 
   return `
-    <div class="finance-section-box" id="finance-outliers-radar" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 16px;">
+    <div class="finance-section-box" id="finance-outliers-radar" style="padding: 20px 24px; display: flex; flex-direction: column; gap: 18px;">
       
-      <!-- Top Row: Out-of-Pocket Subscriptions Pill Strip -->
-      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border-color, #E2E8F0);">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; flex: 1;">
-          <!-- Total Out-of-Pocket Badge Box -->
-          <div style="padding: 7px 14px; border-radius: 12px; background: rgba(124, 58, 237, 0.08); border: 1px solid rgba(124, 58, 237, 0.22); white-space: nowrap;">
-            <div style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);">
-              Out-of-Pocket Subs
+      <!-- Top Section: Subscriptions Separated by Out-of-Pocket vs Covered -->
+      <div style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color, #E2E8F0);">
+        
+        <!-- Row 1: Out-of-Pocket Subscriptions -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; flex: 1;">
+            <div style="padding: 10px 16px; border-radius: 14px; background: rgba(124, 58, 237, 0.08); border: 1px solid rgba(124, 58, 237, 0.22); white-space: nowrap; min-width: 178px;">
+              <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">
+                Out-of-Pocket Subs
+              </div>
+              <div class="num-mono" style="font-size: 1.24rem; font-weight: 800; color: #6D28D9; line-height: 1.25;">
+                $${netMonthlySubs.toFixed(2)}<span style="font-size: 0.76rem; font-weight: 600; color: var(--text-muted);">/mo</span>
+                <span style="font-size: 0.74rem; font-weight: 500; color: var(--text-muted);">($${Math.round(netMonthlySubs * 12)}/yr)</span>
+              </div>
             </div>
-            <div class="num-mono" style="font-size: 1.15rem; font-weight: 800; color: #6D28D9; line-height: 1.2;">
-              $${netMonthlySubs.toFixed(2)}<span style="font-size: 0.74rem; font-weight: 600; color: var(--text-muted);">/mo</span>
-              <span style="font-size: 0.72rem; font-weight: 500; color: var(--text-muted);">($${Math.round(netMonthlySubs * 12)}/yr)</span>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 9px; flex: 1;">
+              ${outOfPocketSubs.map(s => {
+                const shortName = getShortSubName(s.name);
+                const tooltip = s.monthlyCredit > 0
+                  ? `${s.name}: $${s.monthlyGross.toFixed(2)} gross - $${s.monthlyCredit.toFixed(2)} credit = $${s.netMonthly.toFixed(2)}/mo`
+                  : (s.cadence === 'annual'
+                    ? `${s.name}: $${(parseFloat(s.cost) || 0).toFixed(2)}/yr ($${s.netMonthly.toFixed(2)}/mo · Renews ${s.nextRenewal || 'Annually'})`
+                    : `${s.name}: $${s.netMonthly.toFixed(2)}/mo (Renews ${s.nextRenewal || 'Monthly'})`);
+                return `
+                  <span title="${escapeHtml(tooltip)}" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 12px; font-size: 0.84rem; background: var(--bg-secondary, #F8FAFC); border: 1px solid var(--border-color, #E2E8F0); color: var(--text-primary); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);">
+                    <span style="font-weight: 600;">${escapeHtml(shortName)}</span>
+                    <strong class="num-mono" style="color: #6D28D9; font-weight: 800;">$${s.netMonthly.toFixed(2)}</strong>
+                  </span>
+                `;
+              }).join('')}
             </div>
           </div>
 
-          <!-- Inline Pill Chips for Out-of-Pocket Services -->
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 7px;">
-            ${outOfPocketSubs.map(s => {
-              let shortName = s.name || '';
-              if (shortName.includes('Google One')) shortName = 'Google One';
-              else if (shortName.includes('Nest Aware')) shortName = 'Nest Aware';
-              else if (shortName.includes('iCloud+')) shortName = 'iCloud+';
-              else if (shortName.includes('Disney+')) shortName = 'Disney+ (Net)';
-              else if (shortName.includes('Peacock')) shortName = 'Peacock';
-              else if (shortName.includes('The Week Junior')) shortName = 'The Week Jr';
-              else if (shortName.includes('Monarch')) shortName = 'Monarch';
-              const tooltip = s.monthlyCredit > 0
-                ? `${s.name}: $${s.monthlyGross.toFixed(2)} gross - $${s.monthlyCredit.toFixed(2)} credit = $${s.netMonthly.toFixed(2)}/mo`
-                : (s.cadence === 'annual'
-                  ? `${s.name}: $${(parseFloat(s.cost) || 0).toFixed(2)}/yr ($${s.netMonthly.toFixed(2)}/mo · Renews ${s.nextRenewal || 'Annually'})`
-                  : `${s.name}: $${s.netMonthly.toFixed(2)}/mo (Renews ${s.nextRenewal || 'Monthly'})`);
-              return `
-                <span title="${escapeHtml(tooltip)}" style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; background: var(--bg-secondary, #F8FAFC); border: 1px solid var(--border-color, #E2E8F0); color: var(--text-primary);">
-                  <span style="font-weight: 600;">${escapeHtml(shortName)}</span>
-                  <strong class="num-mono" style="color: #6D28D9; font-weight: 800;">$${s.netMonthly.toFixed(2)}</strong>
-                </span>
-              `;
-            }).join('')}
-          </div>
+          <button class="finance-btn-add-service" onclick="openAddSubscriptionModal()" title="Add a new subscription or service" style="padding: 8px 14px; font-size: 0.78rem; align-self: flex-start;">
+            <i data-lucide="plus" style="width: 13px; height: 13px;"></i>
+            <span>Add</span>
+          </button>
         </div>
 
-        <button class="finance-btn-add-service" onclick="openAddSubscriptionModal()" title="Add a new subscription or service" style="padding: 6px 12px; font-size: 0.74rem;">
-          <i data-lucide="plus" style="width: 12px; height: 12px;"></i>
-          <span>Add</span>
-        </button>
+        <!-- Row 2: Covered by Card Perks -->
+        ${coveredSubs.length > 0 ? `
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+            <div style="padding: 10px 16px; border-radius: 14px; background: rgba(13, 152, 186, 0.08); border: 1px solid rgba(13, 152, 186, 0.24); white-space: nowrap; min-width: 178px;">
+              <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0E7490;">
+                Covered by Perks
+              </div>
+              <div class="num-mono" style="font-size: 1.24rem; font-weight: 800; color: #0E7490; line-height: 1.25;">
+                $0<span style="font-size: 0.76rem; font-weight: 600; color: var(--text-muted);">/mo</span>
+                <span style="font-size: 0.74rem; font-weight: 600; color: #0E7490;">($${Math.round(coveredMonthlyVal * 12)}/yr saved)</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 9px; flex: 1;">
+              ${coveredSubs.map(s => {
+                const shortName = getShortSubName(s.name);
+                const shortCard = getShortSubCard(s.card);
+                const tooltip = `${s.name}: $${(parseFloat(s.cost) || 0).toFixed(2)}/${s.cadence === 'annual' ? 'yr' : 'mo'} — ${s.cardPerk || 'Covered by card perk'} (Renews ${s.nextRenewal || 'N/A'})`;
+                return `
+                  <span title="${escapeHtml(tooltip)}" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 12px; font-size: 0.84rem; background: rgba(13, 152, 186, 0.06); border: 1px solid rgba(13, 152, 186, 0.22); color: var(--text-primary); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);">
+                    <span style="font-weight: 600;">${escapeHtml(shortName)}</span>
+                    <span style="font-size: 0.72rem; font-weight: 700; color: #0E7490; opacity: 0.9;">${escapeHtml(shortCard)}</span>
+                    <strong class="num-mono" style="color: #0E7490; font-weight: 800;">$0</strong>
+                  </span>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
       </div>
 
       <!-- Bottom Row: 4-Card Horizontal Grid of High Spend Categories Above Baseline -->
