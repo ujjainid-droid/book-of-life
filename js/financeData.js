@@ -3,7 +3,7 @@
    ========================================================================== */
 
 const DEFAULT_FINANCE_DATA = {
-  "seedVersion": 22,
+  "seedVersion": 23,
   "monthlyTarget": 18200,
   "savingsTarget": 3000,
   "incomeTarget": 22000,
@@ -18404,8 +18404,8 @@ const DEFAULT_FINANCE_CARDS_ROI = [
     network: 'Chase / Hyatt',
     theme: 'teal',
     color: '#0D98BA',
-    renewalMonth: 'Annual',
-    lastUpdated: '10/16/2026',
+    renewalMonth: 'March 1',
+    lastUpdated: '12/21/2026',
     benefits: [
       {
         id: 'hyatt-fnc',
@@ -18413,7 +18413,7 @@ const DEFAULT_FINANCE_CARDS_ROI = [
         name: 'Anniversary Free Night (Cat 1-4)',
         maxVal: 250,
         cadence: 'Annual',
-        notes: 'Valid for 1 year from issuance',
+        notes: 'Valid for 1 year from issuance (Expires April 3, 2027)',
         trackType: 'annual',
         periods: { annual: false },
         status: 'Redeemed',

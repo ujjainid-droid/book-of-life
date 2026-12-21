@@ -609,6 +609,15 @@ function renderFinanceCover() {
       return activeMonthIdx < 6 ? 'Exp Jun 30' : 'Exp Dec 31';
     }
 
+    // Explicit "Expires Month Day(, YYYY)" in notes (e.g., "Expires April 3, 2027")
+    const expNamedMatch = notes.match(/expires?\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2})(?:,?\s*(\d{4}))?/i);
+    if (expNamedMatch) {
+      const abbr = expNamedMatch[1].slice(0, 3);
+      const mon = abbr.charAt(0).toUpperCase() + abbr.slice(1).toLowerCase();
+      const yr = expNamedMatch[3] && parseInt(expNamedMatch[3], 10) !== mYear ? ` '${expNamedMatch[3].slice(-2)}` : '';
+      return `Exp ${mon} ${expNamedMatch[2]}${yr}`;
+    }
+
     // Explicit "by MM/DD(/YY)" in notes (e.g., "Activate by 12/31/26")
     const byMatch = notes.match(/by\s+(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?/i);
     if (byMatch) {
