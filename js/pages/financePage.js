@@ -1278,77 +1278,72 @@ function renderFinanceCombinedOutOfPocketAndSpikesSection(outlierSpikes, periodL
   return `
     <div class="finance-section-box" id="finance-outliers-radar" style="padding: 20px 24px; display: flex; flex-direction: column; gap: 18px;">
       
-      <!-- Top Section: Subscriptions Separated by Out-of-Pocket vs Covered (Sorted by Renewal Date) -->
-      <div style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color, #E2E8F0);">
+      <!-- Top Section: Option B Split Cards (Out-of-Pocket vs Covered by Perks, sorted by Renewal Date) -->
+      <div class="fin-subs-split-grid">
         
-        <!-- Row 1: Out-of-Pocket Subscriptions -->
-        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;">
-          <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; flex: 1;">
-            <div style="padding: 10px 16px; border-radius: 14px; background: rgba(124, 58, 237, 0.08); border: 1px solid rgba(124, 58, 237, 0.22); white-space: nowrap; min-width: 178px; display: flex; flex-direction: column; justify-content: center;">
-              <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">
-                Out-of-Pocket Subs
-              </div>
-              <div class="num-mono" style="font-size: 1.24rem; font-weight: 800; color: #6D28D9; line-height: 1.25;">
-                $${netMonthlySubs.toFixed(2)}<span style="font-size: 0.76rem; font-weight: 600; color: var(--text-muted);">/mo</span>
-                <span style="font-size: 0.74rem; font-weight: 500; color: var(--text-muted);">($${Math.round(netMonthlySubs * 12)}/yr)</span>
+        <!-- Left Card (2fr): Out-of-Pocket Subscriptions -->
+        <div class="fin-subs-card is-paid">
+          <div class="fin-subs-card-head">
+            <div>
+              <div class="fin-subs-kicker">Out-of-Pocket Subs</div>
+              <div class="fin-subs-total num-mono">
+                $${netMonthlySubs.toFixed(2)}<span class="fin-subs-total-sub">/mo ($${Math.round(netMonthlySubs * 12)}/yr)</span>
               </div>
             </div>
-
-            <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 9px; flex: 1;">
-              ${outOfPocketSubs.map(s => {
-                const shortName = getShortSubName(s.name);
-                const renew = parseRenewalMeta(s.nextRenewal);
-                const tooltip = s.monthlyCredit > 0
-                  ? `${s.name}: $${s.monthlyGross.toFixed(2)} gross - $${s.monthlyCredit.toFixed(2)} credit = $${s.netMonthly.toFixed(2)}/mo`
-                  : (s.cadence === 'annual'
-                    ? `${s.name}: $${(parseFloat(s.cost) || 0).toFixed(2)}/yr ($${s.netMonthly.toFixed(2)}/mo · Renews ${s.nextRenewal || 'Annually'})`
-                    : `${s.name}: $${s.netMonthly.toFixed(2)}/mo (Renews ${s.nextRenewal || 'Monthly'})`);
-                return `
-                  <span title="${escapeHtml(tooltip)}" style="display: inline-flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 14px; border-radius: 12px; background: var(--bg-secondary, #F8FAFC); border: 1px solid var(--border-color, #E2E8F0); color: var(--text-primary); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);">
-                    <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem; line-height: 1.2;">
-                      <span style="font-weight: 600;">${escapeHtml(shortName)}</span>
-                      <strong class="num-mono" style="color: #6D28D9; font-weight: 800;">$${s.netMonthly.toFixed(2)}</strong>
-                    </span>
-                    ${renew.label ? `<span style="font-size: 0.7rem; font-weight: 600; color: var(--text-muted); line-height: 1.15;">Renews ${escapeHtml(renew.label)}</span>` : ''}
-                  </span>
-                `;
-              }).join('')}
-            </div>
+            <button class="finance-btn-add-service" onclick="openAddSubscriptionModal()" title="Add a new subscription or service" style="padding: 6px 12px; font-size: 0.74rem;">
+              <i data-lucide="plus" style="width: 12px; height: 12px;"></i>
+              <span>Add</span>
+            </button>
           </div>
 
-          <button class="finance-btn-add-service" onclick="openAddSubscriptionModal()" title="Add a new subscription or service" style="padding: 8px 14px; font-size: 0.78rem; align-self: flex-start;">
-            <i data-lucide="plus" style="width: 13px; height: 13px;"></i>
-            <span>Add</span>
-          </button>
+          <div class="fin-subs-ledger-grid">
+            ${outOfPocketSubs.map(s => {
+              const shortName = getShortSubName(s.name);
+              const renew = parseRenewalMeta(s.nextRenewal);
+              const tooltip = s.monthlyCredit > 0
+                ? `${s.name}: $${s.monthlyGross.toFixed(2)} gross - $${s.monthlyCredit.toFixed(2)} credit = $${s.netMonthly.toFixed(2)}/mo`
+                : (s.cadence === 'annual'
+                  ? `${s.name}: $${(parseFloat(s.cost) || 0).toFixed(2)}/yr ($${s.netMonthly.toFixed(2)}/mo · Renews ${s.nextRenewal || 'Annually'})`
+                  : `${s.name}: $${s.netMonthly.toFixed(2)}/mo (Renews ${s.nextRenewal || 'Monthly'})`);
+              return `
+                <div class="fin-subs-row" title="${escapeHtml(tooltip)}">
+                  <span class="fin-subs-row-name">${escapeHtml(shortName)}</span>
+                  <span class="fin-subs-row-meta">
+                    ${renew.label ? `<span class="fin-subs-row-date">${escapeHtml(renew.label)}</span>` : ''}
+                    <strong class="fin-subs-row-amt num-mono">$${s.netMonthly.toFixed(2)}</strong>
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
         </div>
 
-        <!-- Row 2: Covered by Card Perks -->
+        <!-- Right Card (1fr): Covered by Card Perks -->
         ${coveredSubs.length > 0 ? `
-          <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px;">
-            <div style="padding: 10px 16px; border-radius: 14px; background: rgba(13, 152, 186, 0.08); border: 1px solid rgba(13, 152, 186, 0.24); white-space: nowrap; min-width: 178px; display: flex; flex-direction: column; justify-content: center;">
-              <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0E7490;">
-                Covered by Perks
-              </div>
-              <div class="num-mono" style="font-size: 1.24rem; font-weight: 800; color: #0E7490; line-height: 1.25;">
-                $0<span style="font-size: 0.76rem; font-weight: 600; color: var(--text-muted);">/mo</span>
-                <span style="font-size: 0.74rem; font-weight: 600; color: #0E7490;">($${Math.round(coveredMonthlyVal * 12)}/yr saved)</span>
+          <div class="fin-subs-card is-covered">
+            <div class="fin-subs-card-head">
+              <div>
+                <div class="fin-subs-kicker is-covered">Covered by Perks</div>
+                <div class="fin-subs-total is-covered num-mono">
+                  $0<span class="fin-subs-total-sub is-covered">/mo &middot; $${Math.round(coveredMonthlyVal * 12)}/yr saved</span>
+                </div>
               </div>
             </div>
 
-            <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 9px; flex: 1;">
+            <div class="fin-subs-covered-list">
               ${coveredSubs.map(s => {
                 const shortName = getShortSubName(s.name);
                 const shortCard = getShortSubCard(s.card);
                 const renew = parseRenewalMeta(s.nextRenewal);
                 const tooltip = `${s.name}: $${(parseFloat(s.cost) || 0).toFixed(2)}/${s.cadence === 'annual' ? 'yr' : 'mo'} — ${s.cardPerk || 'Covered by card perk'} (Renews ${s.nextRenewal || 'N/A'})`;
                 return `
-                  <span title="${escapeHtml(tooltip)}" style="display: inline-flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 14px; border-radius: 12px; background: rgba(13, 152, 186, 0.06); border: 1px solid rgba(13, 152, 186, 0.22); color: var(--text-primary); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);">
-                    <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem; line-height: 1.2;">
-                      <span style="font-weight: 600;">${escapeHtml(shortName)}</span>
-                      <strong class="num-mono" style="color: #0E7490; font-weight: 800;">$0</strong>
-                    </span>
-                    <span style="font-size: 0.7rem; font-weight: 600; color: #0E7490; opacity: 0.9; line-height: 1.15;">${escapeHtml(shortCard)}${renew.label ? ` &middot; Renews ${escapeHtml(renew.label)}` : ''}</span>
-                  </span>
+                  <div class="fin-subs-covered-row" title="${escapeHtml(tooltip)}">
+                    <div class="fin-subs-covered-info">
+                      <span class="fin-subs-row-name">${escapeHtml(shortName)}</span>
+                      <span class="fin-subs-row-date">${escapeHtml(shortCard)}${renew.label ? ` &middot; ${escapeHtml(renew.label)}` : ''}</span>
+                    </div>
+                    <strong class="fin-subs-row-amt is-covered num-mono">$0</strong>
+                  </div>
                 `;
               }).join('')}
             </div>

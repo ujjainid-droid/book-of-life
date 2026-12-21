@@ -7437,3 +7437,160 @@ body.dark-mode .finance-perf-table tfoot td {
 
 
 
+
+/* ==========================================================================
+   Subscriptions Split Cards (Option B — Out-of-Pocket vs Covered by Perks)
+   ========================================================================== */
+.fin-subs-split-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color, #E2E8F0);
+}
+
+.fin-subs-card {
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--border-color, #E2E8F0);
+  background: var(--bg-secondary, #F8FAFC);
+}
+
+.fin-subs-card.is-covered {
+  background: rgba(13, 152, 186, 0.06);
+  border-color: rgba(13, 152, 186, 0.24);
+}
+
+.fin-subs-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fin-subs-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.fin-subs-kicker.is-covered {
+  color: #0E7490;
+}
+
+.fin-subs-total {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #6D28D9;
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+.fin-subs-total.is-covered {
+  color: #0E7490;
+}
+
+.fin-subs-total-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.fin-subs-total-sub.is-covered {
+  color: #0E7490;
+  opacity: 0.85;
+}
+
+.fin-subs-ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  border-top: 1px solid var(--border-color, #E2E8F0);
+  padding-top: 6px;
+}
+
+.fin-subs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border-color, #E2E8F0);
+  font-size: 0.82rem;
+}
+
+.fin-subs-row-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fin-subs-row-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.fin-subs-row-date {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.fin-subs-row-amt {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #6D28D9;
+  min-width: 44px;
+  text-align: right;
+}
+
+.fin-subs-row-amt.is-covered {
+  color: #0E7490;
+  min-width: auto;
+}
+
+.fin-subs-covered-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(13, 152, 186, 0.2);
+  padding-top: 6px;
+}
+
+.fin-subs-covered-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(13, 152, 186, 0.14);
+}
+
+.fin-subs-covered-row:last-child {
+  border-bottom: none;
+}
+
+.fin-subs-covered-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+@media (max-width: 820px) {
+  .fin-subs-split-grid {
+    grid-template-columns: 1fr;
+  }
+  .fin-subs-ledger-grid {
+    grid-template-columns: 1fr;
+  }
+}
