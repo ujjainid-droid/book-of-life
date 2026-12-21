@@ -5010,7 +5010,7 @@ function renderFinanceBudget() {
   // Calculate day of month
   let currentDayOfMonth = daysInMonth; // default full month for past months
   if (selectedBudgetMonth === '2026-12') {
-    currentDayOfMonth = 13; // As of Dec 13
+    currentDayOfMonth = 21; // As of Dec 21
   } else if (selectedBudgetMonth > '2026-12') {
     currentDayOfMonth = 1;
   }
