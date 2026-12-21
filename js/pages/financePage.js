@@ -583,7 +583,7 @@ function renderFinanceCover() {
     return name || 'Benefit';
   };
 
-  const getBenefitDueLabel = (card, u) => {
+  const getBenefitDueInfo = (card, u) => {
     const notes = (u.notes || '').trim();
     const notesLower = notes.toLowerCase();
     const cad = (u.cadence || '').toLowerCase();
@@ -595,19 +595,27 @@ function renderFinanceCover() {
     if (cad === 'monthly' || (u.periodLabel && monthNames.includes(u.periodLabel))) {
       const mIdx = u.periodLabel && monthNames.includes(u.periodLabel) ? monthNames.indexOf(u.periodLabel) : activeMonthIdx;
       const lastDay = new Date(mYear, mIdx + 1, 0).getDate();
-      return `Exp ${monthNames[mIdx]} ${lastDay} '${curYr2}`;
+      return { label: `Exp ${monthNames[mIdx]} ${lastDay} '${curYr2}`, sortTs: Date.UTC(mYear, mIdx, lastDay) };
     }
 
     // Quarterly -> end of current quarter
     if (cad === 'quarterly' || /^Q[1-4]$/.test(u.periodLabel || '')) {
-      const qEnd = { Q1: 'Mar 31', Q2: 'Jun 30', Q3: 'Sep 30', Q4: 'Dec 31' };
+      const qMeta = {
+        Q1: { text: 'Mar 31', m: 2, d: 31 },
+        Q2: { text: 'Jun 30', m: 5, d: 30 },
+        Q3: { text: 'Sep 30', m: 8, d: 30 },
+        Q4: { text: 'Dec 31', m: 11, d: 31 }
+      };
       const qKey = /^Q[1-4]$/.test(u.periodLabel || '') ? u.periodLabel : ('Q' + (Math.floor(activeMonthIdx / 3) + 1));
-      return `Exp ${qEnd[qKey] || 'Dec 31'} '${curYr2}`;
+      const q = qMeta[qKey] || qMeta.Q4;
+      return { label: `Exp ${q.text} '${curYr2}`, sortTs: Date.UTC(mYear, q.m, q.d) };
     }
 
     // Semi-Annual -> end of current half
     if (cad === 'semi-annual') {
-      return `${activeMonthIdx < 6 ? 'Exp Jun 30' : 'Exp Dec 31'} '${curYr2}`;
+      return activeMonthIdx < 6
+        ? { label: `Exp Jun 30 '${curYr2}`, sortTs: Date.UTC(mYear, 5, 30) }
+        : { label: `Exp Dec 31 '${curYr2}`, sortTs: Date.UTC(mYear, 11, 31) };
     }
 
     // Explicit "Expires Month Day(, YYYY)" in notes (e.g., "Expires April 3, 2027")
@@ -615,8 +623,13 @@ function renderFinanceCover() {
     if (expNamedMatch) {
       const abbr = expNamedMatch[1].slice(0, 3);
       const mon = abbr.charAt(0).toUpperCase() + abbr.slice(1).toLowerCase();
-      const yr2 = expNamedMatch[3] ? expNamedMatch[3].slice(-2) : curYr2;
-      return `Exp ${mon} ${expNamedMatch[2]} '${yr2}`;
+      const mIdx = monthNames.indexOf(mon);
+      const day = parseInt(expNamedMatch[2], 10);
+      const fullYr = expNamedMatch[3] ? parseInt(expNamedMatch[3], 10) : mYear;
+      return {
+        label: `Exp ${mon} ${day} '${String(fullYr).slice(-2)}`,
+        sortTs: mIdx >= 0 ? Date.UTC(fullYr, mIdx, day) : Number.MAX_SAFE_INTEGER - 2
+      };
     }
 
     // Explicit "by MM/DD(/YY)" in notes (e.g., "Activate by 12/31/26")
@@ -624,8 +637,11 @@ function renderFinanceCover() {
     if (byMatch) {
       const mIdx = parseInt(byMatch[1], 10) - 1;
       const day = parseInt(byMatch[2], 10);
-      const yr2 = byMatch[3] ? byMatch[3].slice(-2) : curYr2;
-      if (mIdx >= 0 && mIdx < 12) return `By ${monthNames[mIdx]} ${day} '${yr2}`;
+      const rawYr = byMatch[3];
+      const fullYr = rawYr ? (rawYr.length === 2 ? 2000 + parseInt(rawYr, 10) : parseInt(rawYr, 10)) : mYear;
+      if (mIdx >= 0 && mIdx < 12) {
+        return { label: `By ${monthNames[mIdx]} ${day} '${String(fullYr).slice(-2)}`, sortTs: Date.UTC(fullYr, mIdx, day) };
+      }
     }
 
     // Explicit anniversary/reset date in notes (e.g., "3/18" or "May 1") -> next occurrence
@@ -634,8 +650,8 @@ function renderFinanceCover() {
       const mIdx = parseInt(slashMatch[1], 10) - 1;
       const day = parseInt(slashMatch[2], 10);
       if (mIdx >= 0 && mIdx < 12) {
-        const dueYr2 = String(mIdx < activeMonthIdx ? mYear + 1 : mYear).slice(-2);
-        return `Due ${monthNames[mIdx]} ${day} '${dueYr2}`;
+        const fullYr = mIdx < activeMonthIdx ? mYear + 1 : mYear;
+        return { label: `Due ${monthNames[mIdx]} ${day} '${String(fullYr).slice(-2)}`, sortTs: Date.UTC(fullYr, mIdx, day) };
       }
     }
     const namedDateMatch = notes.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2})\b/i);
@@ -643,33 +659,48 @@ function renderFinanceCover() {
       const abbr = namedDateMatch[1].slice(0, 3);
       const mon = abbr.charAt(0).toUpperCase() + abbr.slice(1).toLowerCase();
       const mIdx = monthNames.indexOf(mon);
-      const dueYr2 = String(mIdx >= 0 && mIdx < activeMonthIdx ? mYear + 1 : mYear).slice(-2);
-      return `Due ${mon} ${namedDateMatch[2]} '${dueYr2}`;
+      const day = parseInt(namedDateMatch[2], 10);
+      const fullYr = mIdx >= 0 && mIdx < activeMonthIdx ? mYear + 1 : mYear;
+      return {
+        label: `Due ${mon} ${day} '${String(fullYr).slice(-2)}`,
+        sortTs: mIdx >= 0 ? Date.UTC(fullYr, mIdx, day) : Number.MAX_SAFE_INTEGER - 2
+      };
     }
 
-    if (notesLower.includes('1 year from issuance')) return '1 yr from issue';
-    if (cad.includes('4 year') || notesLower.includes('every 4 years') || notesLower.includes('4 years')) return '4-yr cycle';
-    if (notesLower.includes('calendar year')) return `Exp Dec 31 '${curYr2}`;
+    if (notesLower.includes('1 year from issuance')) return { label: '1 yr from issue', sortTs: Number.MAX_SAFE_INTEGER - 3 };
+    if (cad.includes('4 year') || notesLower.includes('every 4 years') || notesLower.includes('4 years')) return { label: '4-yr cycle', sortTs: Number.MAX_SAFE_INTEGER - 2 };
+    if (notesLower.includes('calendar year')) return { label: `Exp Dec 31 '${curYr2}`, sortTs: Date.UTC(mYear, 11, 31) };
     if (card && card.renewalMonth && card.renewalMonth.toLowerCase() !== 'annual') {
-      return `Due ${card.renewalMonth}`;
+      return { label: `Due ${card.renewalMonth}`, sortTs: Number.MAX_SAFE_INTEGER - 3 };
     }
-    return '';
+    return { label: '', sortTs: Number.MAX_SAFE_INTEGER - 1 };
   };
 
   cardsWithUnclaimed.forEach(card => {
     (card.unclaimed || [])
       .filter(u => isWatchedBenefit(card, u.name) && (u.periodPending || 0) >= 5)
       .forEach(u => {
+        const dueInfo = getBenefitDueInfo(card, u);
         actionWidgets.push({
           kicker: shortCardLabel(card.name),
           title: fmtMoney(u.periodPending),
           body: u.periodLabel ? `${shortBenefitLabel(u.name)} · ${u.periodLabel}` : shortBenefitLabel(u.name),
-          due: getBenefitDueLabel(card, u),
+          due: dueInfo.label,
+          sortTs: dueInfo.sortTs,
+          sortVal: u.periodPending || 0,
           tab: 'subscriptions',
           cardId: card.id,
           tone: 'watch'
         });
       });
+  });
+
+  // Sort all widgets chronologically by due/expiration date (soonest first; ties by highest value; ongoing/undated last)
+  actionWidgets.sort((a, b) => {
+    const aTs = (typeof a.sortTs === 'number') ? a.sortTs : Number.MAX_SAFE_INTEGER;
+    const bTs = (typeof b.sortTs === 'number') ? b.sortTs : Number.MAX_SAFE_INTEGER;
+    if (aTs !== bTs) return aTs - bTs;
+    return (b.sortVal || 0) - (a.sortVal || 0);
   });
 
   // Summary sentence counts
