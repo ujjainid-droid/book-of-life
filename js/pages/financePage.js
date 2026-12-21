@@ -589,24 +589,25 @@ function renderFinanceCover() {
     const cad = (u.cadence || '').toLowerCase();
     const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const activeMonthIdx = (mNum >= 1 && mNum <= 12) ? (mNum - 1) : new Date().getMonth();
+    const curYr2 = String(mYear).slice(-2);
 
     // Monthly -> end of current month
     if (cad === 'monthly' || (u.periodLabel && monthNames.includes(u.periodLabel))) {
       const mIdx = u.periodLabel && monthNames.includes(u.periodLabel) ? monthNames.indexOf(u.periodLabel) : activeMonthIdx;
       const lastDay = new Date(mYear, mIdx + 1, 0).getDate();
-      return `Exp ${monthNames[mIdx]} ${lastDay}`;
+      return `Exp ${monthNames[mIdx]} ${lastDay} '${curYr2}`;
     }
 
     // Quarterly -> end of current quarter
     if (cad === 'quarterly' || /^Q[1-4]$/.test(u.periodLabel || '')) {
       const qEnd = { Q1: 'Mar 31', Q2: 'Jun 30', Q3: 'Sep 30', Q4: 'Dec 31' };
       const qKey = /^Q[1-4]$/.test(u.periodLabel || '') ? u.periodLabel : ('Q' + (Math.floor(activeMonthIdx / 3) + 1));
-      return `Exp ${qEnd[qKey] || 'Dec 31'}`;
+      return `Exp ${qEnd[qKey] || 'Dec 31'} '${curYr2}`;
     }
 
     // Semi-Annual -> end of current half
     if (cad === 'semi-annual') {
-      return activeMonthIdx < 6 ? 'Exp Jun 30' : 'Exp Dec 31';
+      return `${activeMonthIdx < 6 ? 'Exp Jun 30' : 'Exp Dec 31'} '${curYr2}`;
     }
 
     // Explicit "Expires Month Day(, YYYY)" in notes (e.g., "Expires April 3, 2027")
@@ -614,34 +615,41 @@ function renderFinanceCover() {
     if (expNamedMatch) {
       const abbr = expNamedMatch[1].slice(0, 3);
       const mon = abbr.charAt(0).toUpperCase() + abbr.slice(1).toLowerCase();
-      const yr = expNamedMatch[3] && parseInt(expNamedMatch[3], 10) !== mYear ? ` '${expNamedMatch[3].slice(-2)}` : '';
-      return `Exp ${mon} ${expNamedMatch[2]}${yr}`;
+      const yr2 = expNamedMatch[3] ? expNamedMatch[3].slice(-2) : curYr2;
+      return `Exp ${mon} ${expNamedMatch[2]} '${yr2}`;
     }
 
     // Explicit "by MM/DD(/YY)" in notes (e.g., "Activate by 12/31/26")
-    const byMatch = notes.match(/by\s+(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?/i);
+    const byMatch = notes.match(/by\s+(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/i);
     if (byMatch) {
       const mIdx = parseInt(byMatch[1], 10) - 1;
       const day = parseInt(byMatch[2], 10);
-      if (mIdx >= 0 && mIdx < 12) return `By ${monthNames[mIdx]} ${day}`;
+      const yr2 = byMatch[3] ? byMatch[3].slice(-2) : curYr2;
+      if (mIdx >= 0 && mIdx < 12) return `By ${monthNames[mIdx]} ${day} '${yr2}`;
     }
 
-    // Explicit anniversary/reset date in notes (e.g., "3/18" or "May 1")
+    // Explicit anniversary/reset date in notes (e.g., "3/18" or "May 1") -> next occurrence
     const slashMatch = notes.match(/(\d{1,2})\/(\d{1,2})/);
     if (slashMatch) {
       const mIdx = parseInt(slashMatch[1], 10) - 1;
       const day = parseInt(slashMatch[2], 10);
-      if (mIdx >= 0 && mIdx < 12) return `Due ${monthNames[mIdx]} ${day}`;
+      if (mIdx >= 0 && mIdx < 12) {
+        const dueYr2 = String(mIdx < activeMonthIdx ? mYear + 1 : mYear).slice(-2);
+        return `Due ${monthNames[mIdx]} ${day} '${dueYr2}`;
+      }
     }
     const namedDateMatch = notes.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2})\b/i);
     if (namedDateMatch) {
       const abbr = namedDateMatch[1].slice(0, 3);
-      return `Due ${abbr.charAt(0).toUpperCase() + abbr.slice(1).toLowerCase()} ${namedDateMatch[2]}`;
+      const mon = abbr.charAt(0).toUpperCase() + abbr.slice(1).toLowerCase();
+      const mIdx = monthNames.indexOf(mon);
+      const dueYr2 = String(mIdx >= 0 && mIdx < activeMonthIdx ? mYear + 1 : mYear).slice(-2);
+      return `Due ${mon} ${namedDateMatch[2]} '${dueYr2}`;
     }
 
     if (notesLower.includes('1 year from issuance')) return '1 yr from issue';
     if (cad.includes('4 year') || notesLower.includes('every 4 years') || notesLower.includes('4 years')) return '4-yr cycle';
-    if (notesLower.includes('calendar year')) return 'Exp Dec 31';
+    if (notesLower.includes('calendar year')) return `Exp Dec 31 '${curYr2}`;
     if (card && card.renewalMonth && card.renewalMonth.toLowerCase() !== 'annual') {
       return `Due ${card.renewalMonth}`;
     }

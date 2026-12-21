@@ -3,7 +3,7 @@
    ========================================================================== */
 
 const DEFAULT_FINANCE_DATA = {
-  "seedVersion": 23,
+  "seedVersion": 24,
   "monthlyTarget": 18200,
   "savingsTarget": 3000,
   "incomeTarget": 22000,
@@ -18052,12 +18052,15 @@ const DEFAULT_FINANCE_CARDS_ROI = [
         cadence: 'Monthly',
         notes: '$15/mo ($35 in Dec) [Wallet / Uber Balance / Transaction History]',
         trackType: 'monthly',
-        periods: { Jan: true, Feb: false, Mar: true, Apr: false, May: false, Jun: true, Jul: true, Aug: true, Sep: true, Oct: false, Nov: true, Dec: false },
+        periods: { Jan: true, Feb: false, Mar: true, Apr: false, May: false, Jun: true, Jul: true, Aug: true, Sep: true, Oct: false, Nov: true, Dec: true },
         periodValues: { Jan: 15, Feb: 15, Mar: 15, Apr: 15, May: 15, Jun: 15, Jul: 15, Aug: 15, Sep: 15, Oct: 15, Nov: 15, Dec: 35 },
         realized: true,
-        realizedValue: 115,
+        realizedValue: 150,
         matchKeywords: ['uber', 'uber eats'],
-        redemptions: [{ date: '2026-11-20', amount: 15.00, note: 'Uber Eats ($34.18 order on Amex Plat)' }]
+        redemptions: [
+          { date: '2026-12-11', amount: 35.00, note: 'Uber Eats ($56.51 order on Amex Plat)' },
+          { date: '2026-11-20', amount: 15.00, note: 'Uber Eats ($34.18 order on Amex Plat)' }
+        ]
       },
       {
         id: 'amex-ent',
