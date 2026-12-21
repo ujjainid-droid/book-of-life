@@ -7113,11 +7113,26 @@ body.dark-mode .finance-perf-table tfoot td {
   font-variant-numeric: tabular-nums;
 }
 
+.fcov-action-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .fcov-action-body {
   font-size: 12px;
   font-weight: 700;
   line-height: 1.25;
   color: var(--fcov-muted);
+}
+
+.fcov-action-due {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--fcov-accent);
+  opacity: 0.85;
+  letter-spacing: 0.01em;
 }
 
 /* Clean Executive Ledger Table */

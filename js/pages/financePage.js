@@ -583,6 +583,62 @@ function renderFinanceCover() {
     return name || 'Benefit';
   };
 
+  const getBenefitDueLabel = (card, u) => {
+    const notes = (u.notes || '').trim();
+    const notesLower = notes.toLowerCase();
+    const cad = (u.cadence || '').toLowerCase();
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const activeMonthIdx = (mNum >= 1 && mNum <= 12) ? (mNum - 1) : new Date().getMonth();
+
+    // Monthly -> end of current month
+    if (cad === 'monthly' || (u.periodLabel && monthNames.includes(u.periodLabel))) {
+      const mIdx = u.periodLabel && monthNames.includes(u.periodLabel) ? monthNames.indexOf(u.periodLabel) : activeMonthIdx;
+      const lastDay = new Date(mYear, mIdx + 1, 0).getDate();
+      return `Exp ${monthNames[mIdx]} ${lastDay}`;
+    }
+
+    // Quarterly -> end of current quarter
+    if (cad === 'quarterly' || /^Q[1-4]$/.test(u.periodLabel || '')) {
+      const qEnd = { Q1: 'Mar 31', Q2: 'Jun 30', Q3: 'Sep 30', Q4: 'Dec 31' };
+      const qKey = /^Q[1-4]$/.test(u.periodLabel || '') ? u.periodLabel : ('Q' + (Math.floor(activeMonthIdx / 3) + 1));
+      return `Exp ${qEnd[qKey] || 'Dec 31'}`;
+    }
+
+    // Semi-Annual -> end of current half
+    if (cad === 'semi-annual') {
+      return activeMonthIdx < 6 ? 'Exp Jun 30' : 'Exp Dec 31';
+    }
+
+    // Explicit "by MM/DD(/YY)" in notes (e.g., "Activate by 12/31/26")
+    const byMatch = notes.match(/by\s+(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?/i);
+    if (byMatch) {
+      const mIdx = parseInt(byMatch[1], 10) - 1;
+      const day = parseInt(byMatch[2], 10);
+      if (mIdx >= 0 && mIdx < 12) return `By ${monthNames[mIdx]} ${day}`;
+    }
+
+    // Explicit anniversary/reset date in notes (e.g., "3/18" or "May 1")
+    const slashMatch = notes.match(/(\d{1,2})\/(\d{1,2})/);
+    if (slashMatch) {
+      const mIdx = parseInt(slashMatch[1], 10) - 1;
+      const day = parseInt(slashMatch[2], 10);
+      if (mIdx >= 0 && mIdx < 12) return `Due ${monthNames[mIdx]} ${day}`;
+    }
+    const namedDateMatch = notes.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2})\b/i);
+    if (namedDateMatch) {
+      const abbr = namedDateMatch[1].slice(0, 3);
+      return `Due ${abbr.charAt(0).toUpperCase() + abbr.slice(1).toLowerCase()} ${namedDateMatch[2]}`;
+    }
+
+    if (notesLower.includes('1 year from issuance')) return '1 yr from issue';
+    if (cad.includes('4 year') || notesLower.includes('every 4 years') || notesLower.includes('4 years')) return '4-yr cycle';
+    if (notesLower.includes('calendar year')) return 'Exp Dec 31';
+    if (card && card.renewalMonth && card.renewalMonth.toLowerCase() !== 'annual') {
+      return `Due ${card.renewalMonth}`;
+    }
+    return '';
+  };
+
   cardsWithUnclaimed.forEach(card => {
     (card.unclaimed || [])
       .filter(u => isWatchedBenefit(card, u.name) && (u.periodPending || 0) >= 5)
@@ -591,6 +647,7 @@ function renderFinanceCover() {
           kicker: shortCardLabel(card.name),
           title: fmtMoney(u.periodPending),
           body: u.periodLabel ? `${shortBenefitLabel(u.name)} · ${u.periodLabel}` : shortBenefitLabel(u.name),
+          due: getBenefitDueLabel(card, u),
           tab: 'subscriptions',
           cardId: card.id,
           tone: 'watch'
@@ -650,7 +707,10 @@ function renderFinanceCover() {
                 onclick="${w.cardId ? `openFinanceCoverCardRoi('${w.cardId}')` : `switchFinanceSubTab('${w.tab}')`}">
                 <span class="fcov-action-kicker">${escapeHtml(w.kicker)}</span>
                 <span class="fcov-action-title">${escapeHtml(w.title)}</span>
-                <span class="fcov-action-body">${escapeHtml(w.body)}</span>
+                <span class="fcov-action-foot">
+                  <span class="fcov-action-body">${escapeHtml(w.body)}</span>
+                  ${w.due ? `<span class="fcov-action-due">${escapeHtml(w.due)}</span>` : ''}
+                </span>
               </button>
             `).join('')}
           </div>
