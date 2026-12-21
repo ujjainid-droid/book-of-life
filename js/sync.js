@@ -1099,8 +1099,51 @@ class SyncManager {
       choicesState: storage.data.choicesState,
       dayGoals: storage.data.dayGoals,
       finance: storage.data.finance,
-      kitchenData: storage.data.kitchenData
+      kitchenData: storage.data.kitchenData,
+      compassV2: storage.data.compassV2
     });
+
+    // 2-way merge for Compass V2: preserve challenges across devices (respecting deletedChallengeIds tombstones)
+    const locCompass = storage.data.compassV2;
+    const incCompass = incoming.compassV2;
+    const locCompassTime = Number(storage.data.compassV2UpdatedAt) || 0;
+    const incCompassTime = Number(incoming.compassV2UpdatedAt) || 0;
+    let mergedCompassV2 = null;
+    if (locCompass || incCompass) {
+      const baseCompass = (incCompassTime > locCompassTime && incCompass)
+        ? JSON.parse(JSON.stringify(incCompass))
+        : JSON.parse(JSON.stringify(locCompass || incCompass));
+      const deletedSet = new Set([
+        ...((locCompass && Array.isArray(locCompass.deletedChallengeIds)) ? locCompass.deletedChallengeIds : []),
+        ...((incCompass && Array.isArray(incCompass.deletedChallengeIds)) ? incCompass.deletedChallengeIds : [])
+      ]);
+      const challengeMap = new Map();
+      const addChallenges = (arr) => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach(ch => {
+          if (ch && ch.id && !deletedSet.has(ch.id) && !challengeMap.has(ch.id)) {
+            challengeMap.set(ch.id, ch);
+          }
+        });
+      };
+      // Prefer newer source's version of a challenge if IDs match, then union the other
+      if (incCompassTime >= locCompassTime) {
+        addChallenges(incCompass && incCompass.challenges);
+        addChallenges(locCompass && locCompass.challenges);
+      } else {
+        addChallenges(locCompass && locCompass.challenges);
+        addChallenges(incCompass && incCompass.challenges);
+      }
+      baseCompass.challenges = Array.from(challengeMap.values());
+      baseCompass.deletedChallengeIds = Array.from(deletedSet);
+      mergedCompassV2 = baseCompass;
+
+      const incChCount = (incCompass && Array.isArray(incCompass.challenges)) ? incCompass.challenges.length : 0;
+      if (locCompassTime > incCompassTime || baseCompass.challenges.length > incChCount) {
+        localWasRicher = true;
+      }
+    }
+    const mergedCompassV2UpdatedAt = Math.max(locCompassTime, incCompassTime);
 
     // Consolidated Today Page state
     const mergedMinDays = { ...(storage.data.todayMinimumDays || {}), ...(incoming.todayMinimumDays || {}) };
@@ -1122,10 +1165,8 @@ class SyncManager {
       todayParkingLot: mergedParking,
       kitchenData: mergedKitchen,
       kitchenUpdatedAt: mergedKitchenUpdatedAt,
-      compassV2: (Number(incoming.compassV2UpdatedAt) || 0) > (Number(storage.data.compassV2UpdatedAt) || 0) && incoming.compassV2
-        ? incoming.compassV2
-        : (storage.data.compassV2 || incoming.compassV2 || null),
-      compassV2UpdatedAt: Math.max(Number(storage.data.compassV2UpdatedAt) || 0, Number(incoming.compassV2UpdatedAt) || 0),
+      compassV2: mergedCompassV2,
+      compassV2UpdatedAt: mergedCompassV2UpdatedAt,
       finance: mergedFinance,
       coverTopMind: mergedTopMind,
       coverTopicAudits: mergedTopicAudits,
@@ -1172,7 +1213,8 @@ class SyncManager {
       choicesState: storage.data.choicesState,
       dayGoals: storage.data.dayGoals,
       finance: storage.data.finance,
-      kitchenData: storage.data.kitchenData
+      kitchenData: storage.data.kitchenData,
+      compassV2: storage.data.compassV2
     });
     const actuallyChanged = prevLocalSnapshot !== nextLocalSnapshot;
 

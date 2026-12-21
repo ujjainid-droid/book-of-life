@@ -5903,6 +5903,7 @@ class StorageManager {
     });
     if (!Array.isArray(cv.mantras)) cv.mantras = def.mantras;
     if (!Array.isArray(cv.challenges)) cv.challenges = [];
+    if (!Array.isArray(cv.deletedChallengeIds)) cv.deletedChallengeIds = [];
     if (!this.data.compassV2ClearedDefaultChallenge) {
       const hadDefault = cv.challenges.some(c => c && c.id === 'ch-default-1');
       if (hadDefault) {
@@ -5936,7 +5937,8 @@ class StorageManager {
         }
       });
       if (changed) {
-        this.data.compassV2UpdatedAt = Date.now();
+        // Preserve existing timestamp (don't stamp Date.now() on a stale device before cloud sync)
+        if (!this.data.compassV2UpdatedAt) this.data.compassV2UpdatedAt = 1;
         try {
           localStorage.setItem('BOL_COMPASS_V2', JSON.stringify({
             compassV2: this.data.compassV2,

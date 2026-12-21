@@ -1125,6 +1125,8 @@ window.submitCompassChallenge = submitCompassChallenge;
 function deleteCompassChallenge(chId) {
   const cv = storage.getCompassV2();
   cv.challenges = cv.challenges.filter(c => c.id !== chId);
+  if (!Array.isArray(cv.deletedChallengeIds)) cv.deletedChallengeIds = [];
+  if (!cv.deletedChallengeIds.includes(chId)) cv.deletedChallengeIds.push(chId);
   storage.saveCompassV2(cv);
   renderCoverHubPage();
 }
