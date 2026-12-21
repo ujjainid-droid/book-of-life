@@ -3,7 +3,7 @@
    ========================================================================== */
 
 const DEFAULT_FINANCE_DATA = {
-  "seedVersion": 21,
+  "seedVersion": 22,
   "monthlyTarget": 18200,
   "savingsTarget": 3000,
   "incomeTarget": 22000,
@@ -18231,7 +18231,7 @@ const DEFAULT_FINANCE_CARDS_ROI = [
     theme: 'indigo',
     color: '#4F46E5',
     renewalMonth: 'March 18',
-    lastUpdated: '10/16/2026',
+    lastUpdated: '12/21/2026',
     benefits: [
       {
         id: 'csp-u-hotel',
@@ -18253,13 +18253,13 @@ const DEFAULT_FINANCE_CARDS_ROI = [
         name: 'Apple TV Subscription',
         maxVal: 156,
         cadence: 'Annual',
-        notes: '1 year complimentary (Activate by 12/31/26)',
+        notes: '1 year complimentary (Activated 12/21/26, valid thru 12/21/27)',
         trackType: 'annual',
-        periods: { annual: false },
-        realized: false,
-        realizedValue: 0,
+        periods: { annual: true },
+        realized: true,
+        realizedValue: 156,
         matchKeywords: ['apple tv', 'apple.com/bill'],
-        redemptions: []
+        redemptions: [{ date: '2026-12-21', amount: 156.00, note: 'Activated complimentary 1-year Apple TV+ subscription via U CSP' }]
       },
       {
         id: 'csp-u-ge',
