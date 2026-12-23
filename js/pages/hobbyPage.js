@@ -89,9 +89,9 @@ function handleHobbyPillClick(name) {
   const current = storage.getHobbyShortlist();
   const exists = current.includes(name);
 
-  if (!exists && current.length >= 3) {
+  if (!exists && current.length >= 5) {
     if (typeof showToast === 'function') {
-      showToast(`Shortlist is full (3/3). Replaced "${current[0]}" with "${name}".`);
+      showToast(`Shortlist is full (5/5). Replaced "${current[0]}" with "${name}".`);
     }
   }
 
@@ -164,7 +164,7 @@ function renderHobbyPage() {
             <span class="find-hobby-fire">🔥</span>
           </h1>
           <p class="find-hobby-sub">
-            Browse the ideas, pick up to 3 to try. Start with one.
+            Browse the ideas, pick up to 5 to try. Start with one.
           </p>
         </div>
 
@@ -252,11 +252,11 @@ function renderHobbyPage() {
         <aside class="shortlist-sidebar-card">
           <div class="shortlist-card-header">
             <h3 class="shortlist-card-title">MY SHORTLIST</h3>
-            <span class="shortlist-card-counter">${shortlist.length} of 3 picked</span>
+            <span class="shortlist-card-counter">${shortlist.length} of 5 picked</span>
           </div>
 
           <div class="shortlist-slots-col">
-            ${[0, 1, 2].map(slotIdx => {
+            ${[0, 1, 2, 3, 4].map(slotIdx => {
               const pickedItem = shortlist[slotIdx];
               if (pickedItem) {
                 return `

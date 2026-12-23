@@ -4826,7 +4826,7 @@ class StorageManager {
     return false;
   }
 
-  // --- Hobby Shortlist Methods (0 of 3 picked) ---
+  // --- Hobby Shortlist Methods (0 of 5 picked) ---
   getHobbyShortlist() {
     if (!Array.isArray(this.data.hobbyShortlist)) {
       this.data.hobbyShortlist = [];
@@ -4841,8 +4841,8 @@ class StorageManager {
     if (idx !== -1) {
       list.splice(idx, 1);
     } else {
-      if (list.length >= 3) {
-        list.shift(); // keep max 3 slots
+      if (list.length >= 5) {
+        list.shift(); // keep max 5 slots
       }
       list.push(hobbyName);
     }
