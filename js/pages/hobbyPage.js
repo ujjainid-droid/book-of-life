@@ -44,7 +44,9 @@ const HOBBY_DATA = {
       'Piano',
       'Knitting',
       'Crochet',
-      'Calligraphy'
+      'Calligraphy',
+      'Deep-Dive Essays (Written)',
+      'Leathercraft'
     ]
   },
   technical: {
@@ -52,7 +54,8 @@ const HOBBY_DATA = {
     dotClass: 'dot-technical',
     items: [
       'Coding',
-      'Web design'
+      'Web design',
+      'Citizen Investigation & OSINT'
     ]
   },
   misc: {
