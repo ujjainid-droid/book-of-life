@@ -772,12 +772,40 @@ function renderCoverHubPage() {
     const start = parseDateIso(ch.start || todayIso);
     const end = parseDateIso(ch.end || todayIso);
     const totalDays = Math.max(1, Math.round((end - start) / 86400000) + 1);
-    const rawElapsed = Math.floor((todayDate - start) / 86400000) + 1;
-    const elapsed = Math.max(0, Math.min(totalDays, rawElapsed));
-    const pct = Math.round((elapsed / totalDays) * 100);
+    const checkedDates = Array.isArray(ch.checkedDates) ? ch.checkedDates : [];
+    const checkedSet = new Set(checkedDates);
+    const doneCount = checkedDates.length;
+    const pct = Math.min(100, Math.round((doneCount / totalDays) * 100));
     const durLabel = totalDays <= 7 ? '1 week' : totalDays <= 14 ? '2 weeks' : totalDays <= 31 ? '1 month' : `${totalDays} days`;
     const tag = ['F', 'G', 'S'].includes(ch.tag) ? ch.tag : 'F';
     const tagFull = tag === 'F' ? 'F · Fuel' : tag === 'G' ? 'G · Glow' : 'S · Spark';
+
+    const maxRenderDays = Math.min(totalDays, 62);
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const dayNames = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+    let lastMonth = -1;
+    const dayButtons = [];
+    for (let i = 0; i < maxRenderDays; i++) {
+      const d = new Date(start.getTime() + i * 86400000);
+      const iso = formatDateIso(d);
+      const isChecked = checkedSet.has(iso);
+      const isToday = iso === todayIso;
+      const isFuture = d > todayDate;
+      const showMonth = d.getMonth() !== lastMonth;
+      lastMonth = d.getMonth();
+      const topLabel = showMonth ? monthNames[d.getMonth()] : dayNames[d.getDay()];
+      const numLabel = d.getDate();
+      dayButtons.push(`
+        <button type="button"
+          class="cv2-ch-day ${isChecked ? 'is-checked' : ''} ${isToday ? 'is-today' : ''} ${isFuture ? 'is-future' : ''}"
+          onclick="toggleCompassChallengeDate('${ch.id}', '${iso}')"
+          title="${monthNames[d.getMonth()]} ${numLabel} (${isChecked ? 'Checked — tap to undo' : 'Tap to check off'})"
+          aria-pressed="${isChecked ? 'true' : 'false'}">
+          <span class="cv2-ch-day-top">${topLabel}</span>
+          <span class="cv2-ch-day-num">${isChecked ? '✓' : numLabel}</span>
+        </button>
+      `);
+    }
 
     return `
       <div class="cv2-ch-item">
@@ -791,8 +819,11 @@ function renderCoverHubPage() {
         <div class="cv2-progress-track">
           <div class="cv2-progress-fill" style="width:${pct}%;"></div>
         </div>
+        <div class="cv2-ch-days-grid" role="group" aria-label="Challenge dates">
+          ${dayButtons.join('')}
+        </div>
         <div class="cv2-ch-foot">
-          <span>Day ${elapsed} of ${totalDays}</span>
+          <span>${doneCount} of ${totalDays} days checked</span>
           <div style="display:flex;align-items:center;gap:10px;">
             <span>${tagFull}</span>
             <button type="button" class="cv2-ch-del" onclick="deleteCompassChallenge('${ch.id}')" title="Remove challenge" aria-label="Remove challenge">×</button>
@@ -1113,7 +1144,8 @@ function submitCompassChallenge(event) {
     title,
     tag: compassChallengeDraftTag,
     start,
-    end
+    end,
+    checkedDates: []
   });
   storage.saveCompassV2(cv);
   compassChallengeFormOpen = false;
@@ -1121,6 +1153,23 @@ function submitCompassChallenge(event) {
   if (typeof showToast === 'function') showToast('✓ Challenge added');
 }
 window.submitCompassChallenge = submitCompassChallenge;
+
+function toggleCompassChallengeDate(chId, dateIso) {
+  const cv = storage.getCompassV2();
+  const ch = (cv.challenges || []).find(c => c.id === chId);
+  if (!ch) return;
+  if (!Array.isArray(ch.checkedDates)) ch.checkedDates = [];
+  const idx = ch.checkedDates.indexOf(dateIso);
+  if (idx !== -1) {
+    ch.checkedDates.splice(idx, 1);
+  } else {
+    ch.checkedDates.push(dateIso);
+    ch.checkedDates.sort();
+  }
+  storage.saveCompassV2(cv);
+  renderCoverHubPage();
+}
+window.toggleCompassChallengeDate = toggleCompassChallengeDate;
 
 function deleteCompassChallenge(chId) {
   const cv = storage.getCompassV2();
