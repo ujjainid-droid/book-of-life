@@ -17491,9 +17491,10 @@ body:has(.margo-compass-wrap) {
   --cv2-focus-circle-bg: #F7FAFC;
   --cv2-focus-circle-border: rgba(51, 65, 85, 0.28);
   --cv2-focus-circle-text: #334155;
-  --cv2-focus-active-bg: #263952;
-  --cv2-focus-active-text: #FFFFFF;
-  --cv2-focus-active-ring: rgba(38, 57, 82, 0.16);
+  --cv2-focus-active-bg: #FFFFFF;
+  --cv2-focus-active-text: #1E293B;
+  --cv2-focus-active-border: #263952;
+  --cv2-focus-active-ring: rgba(38, 57, 82, 0.14);
   --cv2-focus-done-bg: #334E68;
   --cv2-focus-done-text: #FFFFFF;
   --cv2-focus-label: #475569;
@@ -17828,7 +17829,8 @@ body:has(.margo-compass-wrap) {
 .cv2-step-btn.is-current .cv2-step-circle {
   background: var(--cv2-focus-active-bg);
   color: var(--cv2-focus-active-text);
-  border-color: var(--cv2-focus-active-bg);
+  border-color: var(--cv2-focus-active-border, var(--cv2-focus-active-bg));
+  border-width: 2px;
   box-shadow: 0 0 0 4px var(--cv2-focus-active-ring);
 }
 
