@@ -161,6 +161,11 @@
   .find-hobby-grid {
     grid-template-columns: 1fr;
   }
+
+  .shortlist-sidebar-card {
+    order: -1;
+    position: static;
+  }
 }
 
 /* Bento Categories Left Container (2x2 grid of cards) */
