@@ -5884,15 +5884,14 @@ class StorageManager {
           const parsed = JSON.parse(backup);
           if (parsed && parsed.compassV2 && typeof parsed.compassV2 === 'object') {
             this.data.compassV2 = parsed.compassV2;
-            this.data.compassV2UpdatedAt = Number(parsed.compassV2UpdatedAt) || Date.now();
+            this.data.compassV2UpdatedAt = Number(parsed.compassV2UpdatedAt) || 0;
           }
         }
       } catch (e) {}
     }
     if (!this.data.compassV2 || typeof this.data.compassV2 !== 'object') {
       this.data.compassV2 = this.getDefaultCompassV2();
-      this.data.compassV2UpdatedAt = Date.now();
-      this.saveData();
+      this.data.compassV2UpdatedAt = 0;
     }
     const def = this.getDefaultCompassV2();
     const cv = this.data.compassV2;
@@ -5908,7 +5907,7 @@ class StorageManager {
       const hadDefault = cv.challenges.some(c => c && c.id === 'ch-default-1');
       if (hadDefault) {
         cv.challenges = cv.challenges.filter(c => !c || c.id !== 'ch-default-1');
-        this.data.compassV2UpdatedAt = Date.now();
+        if (!this.data.compassV2UpdatedAt) this.data.compassV2UpdatedAt = 1;
       }
       this.data.compassV2ClearedDefaultChallenge = true;
       this.saveData();
@@ -5921,7 +5920,7 @@ class StorageManager {
       const hadPassion = cv.pillars.spark.some(i => i && (i.id === 'p-passion' || (i.title || '').toLowerCase().trim() === 'passion + community'));
       if (hadPassion) {
         cv.pillars.spark = cv.pillars.spark.filter(i => !i || (i.id !== 'p-passion' && (i.title || '').toLowerCase().trim() !== 'passion + community'));
-        this.data.compassV2UpdatedAt = Date.now();
+        if (!this.data.compassV2UpdatedAt) this.data.compassV2UpdatedAt = 1;
       }
       this.data.compassV2RemovedPassion = true;
       this.saveData();
