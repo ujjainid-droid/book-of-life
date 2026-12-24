@@ -71,7 +71,8 @@ const HOBBY_DATA = {
       'Fashion',
       'Traveling',
       'Explore new cuisines',
-      'Volunteer'
+      'Volunteer',
+      'Nutrition'
     ]
   }
 };
