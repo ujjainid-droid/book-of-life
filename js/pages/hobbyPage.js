@@ -10,20 +10,10 @@ const HOBBY_DATA = {
     title: 'SPORTS',
     dotClass: 'dot-sports',
     items: [
-      'Tennis',
-      'Pickleball',
-      'Padel',
-      'Squash',
-      'Kickboxing',
-      'Yoga',
-      'Jazzercise',
-      'Zumba',
-      'Barre',
-      'Pilates',
-      'Martial arts',
-      'Hiking',
+      'Walking',
       'Running',
-      'Cycling'
+      'Yoga',
+      'Pickleball'
     ]
   },
   creative: {
