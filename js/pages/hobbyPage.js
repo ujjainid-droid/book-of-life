@@ -45,7 +45,7 @@ const HOBBY_DATA = {
       'Knitting',
       'Crochet',
       'Calligraphy',
-      'Deep-Dive Essays (Written)',
+      'The Private Notebook',
       'Leathercraft',
       'MYOG (Bag & Gear Sewing)'
     ]
