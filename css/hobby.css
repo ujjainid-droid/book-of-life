@@ -14,7 +14,7 @@
   --hobby-pill-border: #DDD3ED;
   --hobby-pill-text: #22162B;
   --hobby-pill-hover: #F3EDFA;
-  --hobby-pill-selected-bg: #6D28D9;
+  --hobby-pill-selected-bg: #22162B;
   --hobby-pill-selected-text: #FFFFFF;
 
   --hobby-shortlist-bg: #22162B;
@@ -257,7 +257,7 @@
   background: var(--hobby-pill-selected-bg) !important;
   color: var(--hobby-pill-selected-text) !important;
   border-color: var(--hobby-pill-selected-bg) !important;
-  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.32);
+  box-shadow: 0 2px 8px rgba(34, 22, 43, 0.28);
 }
 
 .hobby-pill.selected::after {
