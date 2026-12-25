@@ -46,16 +46,12 @@ const HOBBY_DATA = {
     title: 'MISCELLANEOUS',
     dotClass: 'dot-misc',
     items: [
-      'Planning',
       'Organizing',
-      'Graphic design',
-      'Public speaking',
       'Storytelling',
       'Fashion',
-      'Traveling',
-      'Explore new cuisines',
-      'Volunteer',
-      'Nutrition'
+      'Travel',
+      'New cuisines',
+      'Food & nutrition'
     ]
   }
 };
