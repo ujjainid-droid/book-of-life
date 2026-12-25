@@ -20,24 +20,17 @@ const HOBBY_DATA = {
     title: 'CREATIVE',
     dotClass: 'dot-creative',
     items: [
-      'Pottery & Wheel Throwing',
+      'Pottery',
       'Chess',
-      'Book club',
+      'Reading',
       'Drawing',
       'Painting',
-      'Reading',
-      'Writing',
-      'Journaling',
+      'Crochet',
       'Cooking',
       'Baking',
       'Photography',
-      'Piano',
-      'Knitting',
-      'Crochet',
       'Calligraphy',
-      'The Private Notebook',
-      'Leathercraft',
-      'MYOG (Bag & Gear Sewing)'
+      'The Private Notebook'
     ]
   },
   technical: {
