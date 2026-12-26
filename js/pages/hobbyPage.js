@@ -39,7 +39,8 @@ const HOBBY_DATA = {
     items: [
       'Coding',
       'Web design',
-      'Citizen Investigation & OSINT'
+      'Citizen Investigation & OSINT',
+      'Home automation dashboard'
     ]
   },
   misc: {
