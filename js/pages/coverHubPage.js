@@ -1131,30 +1131,7 @@ function renderCoverHubPage() {
 
         <div class="cv2-group-divider" role="separator"></div>
 
-        <!-- 2b. One a Day Widget -->
-        <div class="cv2-group-section" aria-label="One a Day">
-          <div class="cv2-card-head" style="margin-bottom:10px;">
-            <div class="cv2-oad-head-left">
-              <span class="cv2-section-label">One a Day</span>
-              <span class="cv2-oad-streak-pill">${oneADayStats.currentStreak}d streak</span>
-            </div>
-            <div class="cv2-oad-head-actions">
-              <button type="button" class="cv2-oad-today-btn ${oneADayStats.todayDone ? 'is-done' : ''}" onclick="toggleCompassOneADayDate('${todayIso}')">
-                ${oneADayStats.todayDone ? '✓ Done today' : 'Mark today'}
-              </button>
-            </div>
-          </div>
-          <div class="cv2-oad-days-grid" role="group" aria-label="One a Day last 14 days">
-            ${oneADayButtons.join('')}
-          </div>
-          <div class="cv2-oad-foot">
-            <span>${oneADayStats.totalLogged} ${oneADayStats.totalLogged === 1 ? 'day' : 'days'} logged${oneADayStats.firstIso ? ` · ${oneADayStats.allTimeRate}% to date` : ''}</span>
-          </div>
-        </div>
-
-        <div class="cv2-group-divider" role="separator"></div>
-
-        <!-- 2c. Personal Challenges -->
+        <!-- 2b. Personal Challenges -->
         <div class="cv2-group-section" aria-label="Personal Challenges">
           <div class="cv2-card-head">
             <span class="cv2-section-label">Challenge</span>
@@ -1197,6 +1174,29 @@ function renderCoverHubPage() {
             ${cv.challenges.length > 0
               ? cv.challenges.map(renderChallengeItem).join('')
               : `<div style="font-size:13px;color:var(--cv2-muted);">No active challenges yet — tap + Add to start one.</div>`}
+          </div>
+        </div>
+
+        <div class="cv2-group-divider" role="separator"></div>
+
+        <!-- 2c. One a Day Widget -->
+        <div class="cv2-group-section" aria-label="One a Day">
+          <div class="cv2-card-head" style="margin-bottom:10px;">
+            <div class="cv2-oad-head-left">
+              <span class="cv2-section-label">One a Day</span>
+              <span class="cv2-oad-streak-pill">${oneADayStats.currentStreak}d streak</span>
+            </div>
+            <div class="cv2-oad-head-actions">
+              <button type="button" class="cv2-oad-today-btn ${oneADayStats.todayDone ? 'is-done' : ''}" onclick="toggleCompassOneADayDate('${todayIso}')">
+                ${oneADayStats.todayDone ? '✓ Done today' : 'Mark today'}
+              </button>
+            </div>
+          </div>
+          <div class="cv2-oad-days-grid" role="group" aria-label="One a Day last 14 days">
+            ${oneADayButtons.join('')}
+          </div>
+          <div class="cv2-oad-foot">
+            <span>${oneADayStats.totalLogged} ${oneADayStats.totalLogged === 1 ? 'day' : 'days'} logged${oneADayStats.firstIso ? ` · ${oneADayStats.allTimeRate}% to date` : ''}</span>
           </div>
         </div>
       </section>
@@ -1527,8 +1527,8 @@ function openCompassOneADayGraphModal() {
 
       <div class="cv2-perf-stack">
         ${todayChartHtml}
-        ${oneADayChartHtml}
         ${challengeChartHtml}
+        ${oneADayChartHtml}
       </div>
     </div>
   `;
