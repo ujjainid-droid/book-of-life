@@ -851,13 +851,20 @@ function renderCoverHubPage() {
   const todayCheckedDates = Array.isArray(cv.todayCheckedDates) ? cv.todayCheckedDates : [];
   const todayCheckStats = computeCompassOneADayStats(todayCheckedDates, todayDate);
 
-  // One a Day: 14-day aligned grid (last week Sun-Sat + this week Sun-Sat)
+  // One a Day: 14-day grid starting from oneADay.startDate (2026-12-27), rolling forward once >14 days elapse
+  const oneADayStartIso = (cv.oneADay && typeof cv.oneADay.startDate === 'string') ? cv.oneADay.startDate : '2026-12-27';
+  const oneADayStartDate = parseDateIso(oneADayStartIso);
+  oneADayStartDate.setHours(12, 0, 0, 0);
   const oneADayChecked = (cv.oneADay && Array.isArray(cv.oneADay.checkedDates)) ? cv.oneADay.checkedDates : [];
   const oneADayStats = computeCompassOneADayStats(oneADayChecked, todayDate);
+  const oneADayElapsedDays = Math.max(1, Math.round((todayDate.getTime() - oneADayStartDate.getTime()) / 86400000) + 1);
+  const oneADayDoneSinceStart = oneADayStats.validSorted.filter(d => d >= oneADayStartIso && d <= todayIso).length;
+  const oneADayRateSinceStart = Math.min(100, Math.round((oneADayDoneSinceStart / oneADayElapsedDays) * 100));
   const monthNamesShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const dayNamesShort = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
   const thisWeekSunday = new Date(todayDate.getTime() - todayDate.getDay() * 86400000);
-  const gridStart = new Date(thisWeekSunday.getTime() - 7 * 86400000);
+  const rollingStart = new Date(thisWeekSunday.getTime() - 7 * 86400000);
+  const gridStart = rollingStart < oneADayStartDate ? oneADayStartDate : rollingStart;
   let lastOadMonth = -1;
   const oneADayButtons = [];
   for (let i = 0; i < 14; i++) {
@@ -868,7 +875,7 @@ function renderCoverHubPage() {
     const isFuture = d > todayDate;
     const showMonth = i === 0 || d.getMonth() !== lastOadMonth;
     lastOadMonth = d.getMonth();
-    const topLabel = (i > 0 && showMonth) ? monthNamesShort[d.getMonth()] : dayNamesShort[d.getDay()];
+    const topLabel = showMonth ? monthNamesShort[d.getMonth()] : dayNamesShort[d.getDay()];
     const numLabel = d.getDate();
     oneADayButtons.push(`
       <button type="button"
@@ -1196,7 +1203,7 @@ function renderCoverHubPage() {
             ${oneADayButtons.join('')}
           </div>
           <div class="cv2-oad-foot">
-            <span>${oneADayStats.totalLogged} ${oneADayStats.totalLogged === 1 ? 'day' : 'days'} logged${oneADayStats.firstIso ? ` · ${oneADayStats.allTimeRate}% to date` : ''}</span>
+            <span>${oneADayDoneSinceStart} of ${oneADayElapsedDays} ${oneADayElapsedDays === 1 ? 'day' : 'days'} logged · ${oneADayRateSinceStart}% since ${monthNamesShort[oneADayStartDate.getMonth()]} ${oneADayStartDate.getDate()}</span>
           </div>
         </div>
       </section>
@@ -1412,14 +1419,20 @@ function getCompassMomentumPeriods(todayDate) {
   ];
 }
 
-function buildCompassMomentumBarChart({ title, subtitle, checkedDates, todayDate, badgeClass }) {
+function buildCompassMomentumBarChart({ title, subtitle, checkedDates, todayDate, badgeClass, clockStartIso }) {
   const stats = computeCompassOneADayStats(checkedDates, todayDate);
   const todayIso = formatDateIso(todayDate);
   const periods = getCompassMomentumPeriods(todayDate);
+  let clockStartDate = null;
+  if (clockStartIso) {
+    clockStartDate = parseDateIso(clockStartIso);
+    clockStartDate.setHours(12, 0, 0, 0);
+  }
 
   const barsHtml = periods.map(p => {
-    const startIso = formatDateIso(p.start);
-    const totalDays = Math.max(1, Math.round((todayDate.getTime() - p.start.getTime()) / 86400000) + 1);
+    const effStart = (clockStartDate && clockStartDate > p.start) ? clockStartDate : p.start;
+    const startIso = formatDateIso(effStart);
+    const totalDays = Math.max(1, Math.round((todayDate.getTime() - effStart.getTime()) / 86400000) + 1);
     let doneDays = 0;
     stats.validSorted.forEach(iso => {
       if (iso >= startIso && iso <= todayIso) doneDays++;
@@ -1499,12 +1512,14 @@ function openCompassOneADayGraphModal() {
     badgeClass: 'is-violet'
   });
 
+  const oneADayStartIso = (cv.oneADay && typeof cv.oneADay.startDate === 'string') ? cv.oneADay.startDate : '2026-12-27';
   const oneADayChartHtml = buildCompassMomentumBarChart({
     title: 'One a Day',
-    subtitle: 'Daily tracker',
+    subtitle: 'Since Dec 27',
     checkedDates: oneADayChecked,
     todayDate,
-    badgeClass: 'is-teal'
+    badgeClass: 'is-teal',
+    clockStartIso: oneADayStartIso
   });
 
   const challengeChartHtml = buildCompassMomentumBarChart({

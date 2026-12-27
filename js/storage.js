@@ -5852,6 +5852,7 @@ class StorageManager {
       todayNotes: {},
       todayCheckedDates: [],
       oneADay: {
+        startDate: '2026-12-27',
         checkedDates: []
       },
       pillars: {
@@ -5910,8 +5911,9 @@ class StorageManager {
     if (!Array.isArray(cv.deletedChallengeIds)) cv.deletedChallengeIds = [];
     if (!cv.todayNotes || typeof cv.todayNotes !== 'object' || Array.isArray(cv.todayNotes)) cv.todayNotes = {};
     if (!Array.isArray(cv.todayCheckedDates)) cv.todayCheckedDates = [];
-    if (!cv.oneADay || typeof cv.oneADay !== 'object') cv.oneADay = { checkedDates: [] };
+    if (!cv.oneADay || typeof cv.oneADay !== 'object') cv.oneADay = { startDate: '2026-12-27', checkedDates: [] };
     if (!Array.isArray(cv.oneADay.checkedDates)) cv.oneADay.checkedDates = [];
+    if (!cv.oneADay.startDate || typeof cv.oneADay.startDate !== 'string') cv.oneADay.startDate = '2026-12-27';
     if (!this.data.compassV2ClearedDefaultChallenge) {
       const hadDefault = cv.challenges.some(c => c && c.id === 'ch-default-1');
       if (hadDefault) {

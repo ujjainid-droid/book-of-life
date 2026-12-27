@@ -1155,7 +1155,10 @@ class SyncManager {
       const locOneADay = (locCompass && locCompass.oneADay && Array.isArray(locCompass.oneADay.checkedDates)) ? locCompass.oneADay : null;
       const incOneADay = (incCompass && incCompass.oneADay && Array.isArray(incCompass.oneADay.checkedDates)) ? incCompass.oneADay : null;
       if (!baseCompass.oneADay || !Array.isArray(baseCompass.oneADay.checkedDates)) {
-        baseCompass.oneADay = JSON.parse(JSON.stringify(locOneADay || incOneADay || { checkedDates: [] }));
+        baseCompass.oneADay = JSON.parse(JSON.stringify(locOneADay || incOneADay || { startDate: '2026-12-27', checkedDates: [] }));
+      }
+      if (!baseCompass.oneADay.startDate) {
+        baseCompass.oneADay.startDate = (locOneADay && locOneADay.startDate) || (incOneADay && incOneADay.startDate) || '2026-12-27';
       }
 
       mergedCompassV2 = baseCompass;
