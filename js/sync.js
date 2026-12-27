@@ -1136,6 +1136,21 @@ class SyncManager {
       }
       baseCompass.challenges = Array.from(challengeMap.values());
       baseCompass.deletedChallengeIds = Array.from(deletedSet);
+
+      // Merge todayNotes by date key (prefer newer timestamp's value for same date, preserve other dates)
+      const locNotes = (locCompass && locCompass.todayNotes && typeof locCompass.todayNotes === 'object') ? locCompass.todayNotes : {};
+      const incNotes = (incCompass && incCompass.todayNotes && typeof incCompass.todayNotes === 'object') ? incCompass.todayNotes : {};
+      baseCompass.todayNotes = incCompassTime >= locCompassTime
+        ? { ...locNotes, ...incNotes }
+        : { ...incNotes, ...locNotes };
+
+      // Preserve oneADay from newer source (or fallback to whichever device has it)
+      const locOneADay = (locCompass && locCompass.oneADay && Array.isArray(locCompass.oneADay.checkedDates)) ? locCompass.oneADay : null;
+      const incOneADay = (incCompass && incCompass.oneADay && Array.isArray(incCompass.oneADay.checkedDates)) ? incCompass.oneADay : null;
+      if (!baseCompass.oneADay || !Array.isArray(baseCompass.oneADay.checkedDates)) {
+        baseCompass.oneADay = JSON.parse(JSON.stringify(locOneADay || incOneADay || { checkedDates: [] }));
+      }
+
       mergedCompassV2 = baseCompass;
 
       const incChCount = (incCompass && Array.isArray(incCompass.challenges)) ? incCompass.challenges.length : 0;

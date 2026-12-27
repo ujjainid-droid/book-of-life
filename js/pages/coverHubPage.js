@@ -698,6 +698,78 @@ let compassActiveQuarterId = null;
 let compassChallengeFormOpen = false;
 let compassChallengeDraftTag = 'F';
 let compassChallengeDraftDuration = 14;
+let compassTodaySaveTimer = null;
+let compassTodayShiftEnter = false;
+let compassOneADayGraphRange = 'all';
+
+function getCompassTodayLabels(dateObj) {
+  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return {
+    full: `${days[dateObj.getDay()]}, ${months[dateObj.getMonth()]} ${dateObj.getDate()}, ${dateObj.getFullYear()}`,
+    short: `${months[dateObj.getMonth()]} ${dateObj.getDate()}`
+  };
+}
+
+function computeCompassOneADayStats(checkedDates, todayDate) {
+  const todayIso = formatDateIso(todayDate);
+  const validSorted = Array.from(new Set(
+    (Array.isArray(checkedDates) ? checkedDates : []).filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d))
+  )).sort();
+  const checkedSet = new Set(validSorted);
+  const todayDone = checkedSet.has(todayIso);
+
+  // Current streak (consecutive days ending today, or yesterday if today not yet checked)
+  let currentStreak = 0;
+  let cursor = new Date(todayDate.getTime());
+  if (!todayDone) {
+    cursor = new Date(todayDate.getTime() - 86400000);
+  }
+  while (checkedSet.has(formatDateIso(cursor))) {
+    currentStreak++;
+    cursor = new Date(cursor.getTime() - 86400000);
+  }
+
+  // Best streak across all checked dates
+  let bestStreak = 0;
+  let run = 0;
+  let prevMs = null;
+  validSorted.forEach(iso => {
+    const ms = parseDateIso(iso).getTime();
+    if (prevMs !== null && Math.round((ms - prevMs) / 86400000) === 1) {
+      run++;
+    } else {
+      run = 1;
+    }
+    if (run > bestStreak) bestStreak = run;
+    prevMs = ms;
+  });
+
+  // All-time rate since first logged day (up to today)
+  const loggedUpToToday = validSorted.filter(d => d <= todayIso);
+  let allTimeRate = 0;
+  let daysSinceFirst = 0;
+  const firstIso = loggedUpToToday.length > 0 ? loggedUpToToday[0] : null;
+  if (firstIso) {
+    const firstDt = parseDateIso(firstIso);
+    firstDt.setHours(12, 0, 0, 0);
+    daysSinceFirst = Math.max(1, Math.round((todayDate.getTime() - firstDt.getTime()) / 86400000) + 1);
+    allTimeRate = Math.min(100, Math.round((loggedUpToToday.length / daysSinceFirst) * 100));
+  }
+
+  return {
+    checkedSet,
+    validSorted,
+    totalLogged: validSorted.length,
+    loggedUpToTodayCount: loggedUpToToday.length,
+    todayDone,
+    currentStreak,
+    bestStreak,
+    firstIso,
+    daysSinceFirst,
+    allTimeRate
+  };
+}
 
 function getCurrentCompassQuarterId() {
   const m = new Date().getMonth(); // 0 = Jan ... 11 = Dec
@@ -712,9 +784,9 @@ function getActiveCompassAvatarPreset() {
   try {
     preset = localStorage.getItem('BOL_COMPASS_AVATAR_PRESET');
   } catch (e) {}
-  if (!preset || preset === 'smirk' || preset === 'headphones' || preset === 'headphones-bob' || preset === 'ghibli-anime') {
-    preset = 'img-renewed';
-    try { localStorage.setItem('BOL_COMPASS_AVATAR_PRESET', 'img-renewed'); } catch (e) {}
+  if (!preset || !preset.startsWith('img-')) {
+    preset = 'img-ghibli';
+    try { localStorage.setItem('BOL_COMPASS_AVATAR_PRESET', 'img-ghibli'); } catch (e) {}
   }
   return preset;
 }
@@ -760,13 +832,53 @@ function renderCoverHubPage() {
   const firstUndoneIdx = steps.findIndex(s => !s || !s.done);
 
   const avatarPreset = getActiveCompassAvatarPreset();
-  const avatarImgSrc = avatarPreset === 'img-renewed'
-    ? 'img/avatars/avatar-renewed.jpg'
-    : (avatarPreset === 'img-ghibli' ? 'img/avatars/avatar-ghibli.jpg' : 'img/avatars/avatar-renewed.jpg');
+  const avatarImgMap = {
+    'img-ghibli': 'img/avatars/avatar-ghibli.jpg',
+    'img-renewed': 'img/avatars/avatar-renewed.jpg',
+    'img-rubberhose': 'img/avatars/avatar-rubberhose.jpg',
+    'img-kawaii': 'img/avatars/avatar-kawaii.jpg',
+    'img-y2k': 'img/avatars/avatar-y2k.jpg'
+  };
+  const avatarImgSrc = avatarImgMap[avatarPreset] || 'img/avatars/avatar-ghibli.jpg';
 
   const todayDate = new Date();
   todayDate.setHours(12, 0, 0, 0);
   const todayIso = formatDateIso(todayDate);
+  const todayLabels = getCompassTodayLabels(todayDate);
+  const todayNoteVal = (cv.todayNotes && typeof cv.todayNotes[todayIso] === 'string')
+    ? cv.todayNotes[todayIso]
+    : '';
+
+  // One a Day: 14-day aligned grid (last week Sun-Sat + this week Sun-Sat)
+  const oneADayChecked = (cv.oneADay && Array.isArray(cv.oneADay.checkedDates)) ? cv.oneADay.checkedDates : [];
+  const oneADayStats = computeCompassOneADayStats(oneADayChecked, todayDate);
+  const monthNamesShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const dayNamesShort = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  const thisWeekSunday = new Date(todayDate.getTime() - todayDate.getDay() * 86400000);
+  const gridStart = new Date(thisWeekSunday.getTime() - 7 * 86400000);
+  let lastOadMonth = -1;
+  const oneADayButtons = [];
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(gridStart.getTime() + i * 86400000);
+    const iso = formatDateIso(d);
+    const isChecked = oneADayStats.checkedSet.has(iso);
+    const isToday = iso === todayIso;
+    const isFuture = d > todayDate;
+    const showMonth = i === 0 || d.getMonth() !== lastOadMonth;
+    lastOadMonth = d.getMonth();
+    const topLabel = (i > 0 && showMonth) ? monthNamesShort[d.getMonth()] : dayNamesShort[d.getDay()];
+    const numLabel = d.getDate();
+    oneADayButtons.push(`
+      <button type="button"
+        class="cv2-oad-day ${isChecked ? 'is-checked' : ''} ${isToday ? 'is-today' : ''} ${isFuture ? 'is-future' : ''}"
+        onclick="toggleCompassOneADayDate('${iso}')"
+        title="${monthNamesShort[d.getMonth()]} ${numLabel} (${isChecked ? 'Checked — tap to undo' : 'Tap to check off'})"
+        aria-pressed="${isChecked ? 'true' : 'false'}">
+        <span class="cv2-oad-day-top">${topLabel}</span>
+        <span class="cv2-oad-day-num">${isChecked ? '✓' : numLabel}</span>
+      </button>
+    `);
+  }
 
   const renderChallengeItem = (ch) => {
     const start = parseDateIso(ch.start || todayIso);
@@ -898,8 +1010,11 @@ function renderCoverHubPage() {
         </h1>
       </header>
 
-      <!-- 1. This Quarter Card -->
-      <section class="cv2-card" aria-label="This Quarter">
+      <!-- Main 2-Column Desktop Grid (Single-Column Ordered Stack on Mobile) -->
+      <div class="cv2-desktop-grid">
+        <div class="cv2-col-left">
+          <!-- 1. This Quarter Card -->
+          <section class="cv2-card cv2-m-order-1" aria-label="This Quarter">
         <div class="cv2-quarter-top">
           <div class="cv2-quarter-left">
             <span class="cv2-section-label">${compassActiveQuarterId === currentQuarterId ? 'This Quarter' : 'Quarter Plan'}</span>
@@ -913,106 +1028,175 @@ function renderCoverHubPage() {
           </button>
         </div>
 
-        <div class="cv2-quarter-pills">
-          ${quarterOrder.map(qk => {
-            const q = cv.quarters[qk];
-            const isActive = qk === compassActiveQuarterId;
-            return `<button type="button" class="cv2-q-pill ${isActive ? 'is-active' : ''}" onclick="selectCompassQuarter('${qk}')">${escapeHtml(q.label)}</button>`;
-          }).join('')}
-        </div>
-      </section>
+            <div class="cv2-quarter-pills">
+              ${quarterOrder.map(qk => {
+                const q = cv.quarters[qk];
+                const isActive = qk === compassActiveQuarterId;
+                return `<button type="button" class="cv2-q-pill ${isActive ? 'is-active' : ''}" onclick="selectCompassQuarter('${qk}')">${escapeHtml(q.label)}</button>`;
+              }).join('')}
+            </div>
+          </section>
 
-      <!-- 2. Midnight Slate Focus Card + 4-Step Tracker -->
-      <section class="cv2-focus-card" aria-label="Quarter Focus">
-        <div class="cv2-focus-head">
-          <div style="min-width:0;flex:1;">
-            <div class="cv2-focus-kicker">Focus</div>
-            <button type="button" class="cv2-focus-title-btn" onclick="promptEditCompassQuarterField('focus')" title="Tap to edit Focus">
-              ${escapeHtml(activeQ.focus || 'Tap to set focus…')}
-            </button>
-            <button type="button" class="cv2-focus-sub-btn" onclick="promptEditCompassQuarterField('focusSub')" title="Tap to edit Focus plan">
-              ${escapeHtml(activeQ.focusSub || 'Tap to add formula or plan')}
-            </button>
-          </div>
-          <span class="cv2-focus-counter">${doneSteps} of ${steps.length}</span>
-        </div>
-
-        <div class="cv2-steps-grid">
-          ${steps.map((step, idx) => {
-            const isDone = Boolean(step && step.done);
-            const isCurrent = !isDone && idx === firstUndoneIdx;
-            return `
-              <button type="button" class="cv2-step-btn ${isDone ? 'is-done' : (isCurrent ? 'is-current' : '')}" onclick="toggleCompassFocusStep(${idx})" title="Tap to mark complete">
-                <span class="cv2-step-circle">${isDone ? '✓' : (idx + 1)}</span>
-                <span class="cv2-step-label">${escapeHtml((step && step.label) || ('Step ' + (idx + 1)))}</span>
-              </button>
-            `;
-          }).join('')}
-        </div>
-        <button type="button" class="cv2-steps-edit-link" onclick="promptEditCompassFocusSteps()">Edit steps</button>
-      </section>
-
-      <!-- 3. Personal Challenges Card -->
-      <section class="cv2-card" aria-label="Personal Challenges">
-        <div class="cv2-card-head">
-          <span class="cv2-section-label">Challenge</span>
-          <button type="button" class="cv2-add-btn" onclick="toggleCompassChallengeForm()">
-            ${compassChallengeFormOpen ? 'Close' : '+ Add'}
-          </button>
-        </div>
-
-        <form id="cv2-ch-form" class="cv2-ch-form ${compassChallengeFormOpen ? '' : 'is-hidden'}" onsubmit="submitCompassChallenge(event)">
-          <input id="cv2-ch-title" type="text" class="cv2-input" required placeholder="Challenge (e.g. 12k steps a day)" />
-          <div class="cv2-ch-row">
-            <span style="font-size:12px;color:var(--cv2-muted);font-weight:600;">Pillar tag</span>
-            <div style="display:flex;gap:6px;">
-              ${['F', 'G', 'S'].map(t => `
-                <button type="button" class="cv2-tag-btn ${compassChallengeDraftTag === t ? 'is-selected' : ''}" onclick="setCompassChallengeTag('${t}')">${t}</button>
+          <!-- 3. Mantras Strip -->
+          <section class="cv2-card cv2-m-order-3" aria-label="Mantras">
+            <div class="cv2-card-head" style="margin-bottom:10px;">
+              <span class="cv2-section-label">Mantras</span>
+              <span style="font-size:11.5px;color:var(--cv2-muted);font-weight:600;">${cv.mantras.length} anchors</span>
+            </div>
+            <div class="cv2-mantras-wrap">
+              ${cv.mantras.map((m, idx) => `
+                <span class="cv2-mantra-chip" onclick="promptEditCompassMantra(${idx})" style="cursor:pointer;" title="Tap to edit mantra">${escapeHtml(m)}</span>
               `).join('')}
             </div>
-          </div>
-          <div class="cv2-ch-dates">
-            <div>
-              <label class="cv2-ch-field-label" for="cv2-ch-start">Start</label>
-              <input id="cv2-ch-start" type="date" class="cv2-input" value="${todayIso}" required onchange="syncCompassChallengeEndDate()" />
-            </div>
-            <div>
-              <label class="cv2-ch-field-label" for="cv2-ch-end">End</label>
-              <input id="cv2-ch-end" type="date" class="cv2-input" value="${formatDateIso(new Date(todayDate.getTime() + (compassChallengeDraftDuration - 1) * 86400000))}" required />
-            </div>
-          </div>
-          <div class="cv2-ch-row">
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="cv2-dur-btn" onclick="applyCompassChallengeDuration(7)">1 week</button>
-              <button type="button" class="cv2-dur-btn" onclick="applyCompassChallengeDuration(14)">2 weeks</button>
-              <button type="button" class="cv2-dur-btn" onclick="applyCompassChallengeDuration(30)">1 month</button>
-            </div>
-            <button type="submit" class="cv2-save-btn">Save</button>
-          </div>
-        </form>
+          </section>
 
-        <div class="cv2-ch-list">
-          ${cv.challenges.length > 0
-            ? cv.challenges.map(renderChallengeItem).join('')
-            : `<div style="font-size:13px;color:var(--cv2-muted);">No active challenges yet — tap + Add to start one.</div>`}
+          <!-- 4. Midnight Slate Focus Card + 4-Step Tracker -->
+          <section class="cv2-focus-card cv2-m-order-4" aria-label="Quarter Focus">
+            <div class="cv2-focus-head">
+              <div style="min-width:0;flex:1;">
+                <div class="cv2-focus-kicker">Focus</div>
+                <button type="button" class="cv2-focus-title-btn" onclick="promptEditCompassQuarterField('focus')" title="Tap to edit Focus">
+                  ${escapeHtml(activeQ.focus || 'Tap to set focus…')}
+                </button>
+                <button type="button" class="cv2-focus-sub-btn" onclick="promptEditCompassQuarterField('focusSub')" title="Tap to edit Focus plan">
+                  ${escapeHtml(activeQ.focusSub || 'Tap to add formula or plan')}
+                </button>
+              </div>
+              <span class="cv2-focus-counter">${doneSteps} of ${steps.length}</span>
+            </div>
+
+            <div class="cv2-steps-grid">
+              ${steps.map((step, idx) => {
+                const isDone = Boolean(step && step.done);
+                const isCurrent = !isDone && idx === firstUndoneIdx;
+                return `
+                  <button type="button" class="cv2-step-btn ${isDone ? 'is-done' : (isCurrent ? 'is-current' : '')}" onclick="toggleCompassFocusStep(${idx})" title="Tap to mark complete">
+                    <span class="cv2-step-circle">${isDone ? '✓' : (idx + 1)}</span>
+                    <span class="cv2-step-label">${escapeHtml((step && step.label) || ('Step ' + (idx + 1)))}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <button type="button" class="cv2-steps-edit-link" onclick="promptEditCompassFocusSteps()">Edit steps</button>
+          </section>
+        </div>
+
+        <div class="cv2-col-right">
+          <!-- 2. Grouped Daily Pulse Card: Today · One a Day · Challenge -->
+          <section class="cv2-card cv2-daily-group cv2-m-order-2" aria-label="Daily Pulse">
+        <div class="cv2-group-header">
+          <div class="cv2-group-title-wrap">
+            <span class="cv2-group-dot" aria-hidden="true"></span>
+            <span class="cv2-group-title">Daily Pulse</span>
+          </div>
+          <span class="cv2-group-subtitle">Today · One a Day · Challenge</span>
+        </div>
+
+        <!-- 2a. Today Widget (1 date + bulleted free text box) -->
+        <div class="cv2-group-section" aria-label="Today">
+          <div class="cv2-card-head" style="margin-bottom:10px;">
+            <span class="cv2-section-label">Today</span>
+            <span class="cv2-date-pill">${escapeHtml(todayLabels.full)}</span>
+          </div>
+          <textarea
+            id="cv2-today-textarea"
+            class="cv2-today-textarea"
+            rows="3"
+            placeholder="• Tap to jot today's bullets…"
+            onfocus="handleCompassTodayFocus(this)"
+            onkeydown="handleCompassTodayKeydown(event)"
+            oninput="handleCompassTodayInput(this, '${todayIso}', event)"
+            onblur="handleCompassTodayBlur(this, '${todayIso}')"
+          >${escapeHtml(todayNoteVal)}</textarea>
+          <div class="cv2-today-foot">
+            <span id="cv2-today-status">Auto-dated for ${escapeHtml(todayLabels.short)}</span>
+            <button type="button" class="cv2-text-action" onclick="addCompassTodayBullet('${todayIso}')">+ Bullet</button>
+          </div>
+        </div>
+
+        <div class="cv2-group-divider" role="separator"></div>
+
+        <!-- 2b. One a Day Widget -->
+        <div class="cv2-group-section" aria-label="One a Day">
+          <div class="cv2-card-head" style="margin-bottom:10px;">
+            <div class="cv2-oad-head-left">
+              <span class="cv2-section-label">One a Day</span>
+              <span class="cv2-oad-streak-pill">${oneADayStats.currentStreak}d streak</span>
+            </div>
+            <div class="cv2-oad-head-actions">
+              <button type="button" class="cv2-oad-graph-btn" onclick="openCompassOneADayGraphModal()" title="View performance to date graph" aria-label="View performance to date graph">
+                <i data-lucide="trending-up" style="width:13px;height:13px;"></i>
+                <span>Graph</span>
+              </button>
+              <button type="button" class="cv2-oad-today-btn ${oneADayStats.todayDone ? 'is-done' : ''}" onclick="toggleCompassOneADayDate('${todayIso}')">
+                ${oneADayStats.todayDone ? '✓ Done today' : 'Mark today'}
+              </button>
+            </div>
+          </div>
+          <div class="cv2-oad-days-grid" role="group" aria-label="One a Day last 14 days">
+            ${oneADayButtons.join('')}
+          </div>
+          <div class="cv2-oad-foot">
+            <span>${oneADayStats.totalLogged} ${oneADayStats.totalLogged === 1 ? 'day' : 'days'} logged${oneADayStats.firstIso ? ` · ${oneADayStats.allTimeRate}% to date` : ''}</span>
+            <button type="button" class="cv2-text-action is-teal" onclick="openCompassOneADayGraphModal()">Performance graph →</button>
+          </div>
+        </div>
+
+        <div class="cv2-group-divider" role="separator"></div>
+
+        <!-- 2c. Personal Challenges -->
+        <div class="cv2-group-section" aria-label="Personal Challenges">
+          <div class="cv2-card-head">
+            <span class="cv2-section-label">Challenge</span>
+            <button type="button" class="cv2-add-btn" onclick="toggleCompassChallengeForm()">
+              ${compassChallengeFormOpen ? 'Close' : '+ Add'}
+            </button>
+          </div>
+
+          <form id="cv2-ch-form" class="cv2-ch-form ${compassChallengeFormOpen ? '' : 'is-hidden'}" onsubmit="submitCompassChallenge(event)">
+            <input id="cv2-ch-title" type="text" class="cv2-input" required placeholder="Challenge (e.g. 12k steps a day)" />
+            <div class="cv2-ch-row">
+              <span style="font-size:12px;color:var(--cv2-muted);font-weight:600;">Pillar tag</span>
+              <div style="display:flex;gap:6px;">
+                ${['F', 'G', 'S'].map(t => `
+                  <button type="button" class="cv2-tag-btn ${compassChallengeDraftTag === t ? 'is-selected' : ''}" onclick="setCompassChallengeTag('${t}')">${t}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="cv2-ch-dates">
+              <div>
+                <label class="cv2-ch-field-label" for="cv2-ch-start">Start</label>
+                <input id="cv2-ch-start" type="date" class="cv2-input" value="${todayIso}" required onchange="syncCompassChallengeEndDate()" />
+              </div>
+              <div>
+                <label class="cv2-ch-field-label" for="cv2-ch-end">End</label>
+                <input id="cv2-ch-end" type="date" class="cv2-input" value="${formatDateIso(new Date(todayDate.getTime() + (compassChallengeDraftDuration - 1) * 86400000))}" required />
+              </div>
+            </div>
+            <div class="cv2-ch-row">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="cv2-dur-btn" onclick="applyCompassChallengeDuration(7)">1 week</button>
+                <button type="button" class="cv2-dur-btn" onclick="applyCompassChallengeDuration(14)">2 weeks</button>
+                <button type="button" class="cv2-dur-btn" onclick="applyCompassChallengeDuration(30)">1 month</button>
+              </div>
+              <button type="submit" class="cv2-save-btn">Save</button>
+            </div>
+          </form>
+
+          <div class="cv2-ch-list">
+            ${cv.challenges.length > 0
+              ? cv.challenges.map(renderChallengeItem).join('')
+              : `<div style="font-size:13px;color:var(--cv2-muted);">No active challenges yet — tap + Add to start one.</div>`}
+          </div>
         </div>
       </section>
-
-      <!-- 4. Mantras Strip -->
-      <section class="cv2-card" aria-label="Mantras">
-        <div class="cv2-card-head" style="margin-bottom:10px;">
-          <span class="cv2-section-label">Mantras</span>
-          <span style="font-size:11.5px;color:var(--cv2-muted);font-weight:600;">${cv.mantras.length} anchors</span>
         </div>
-        <div class="cv2-mantras-wrap">
-          ${cv.mantras.map((m, idx) => `
-            <span class="cv2-mantra-chip" onclick="promptEditCompassMantra(${idx})" style="cursor:pointer;" title="Tap to edit mantra">${escapeHtml(m)}</span>
-          `).join('')}
-        </div>
-      </section>
+      </div>
 
-      <!-- 5. Fuel · Glow · Spark Pillar Cards -->
-      ${pillarsHtml}
+      <!-- 5. Fuel · Glow · Spark Pillar Cards (3-Up Row on Desktop) -->
+      <div class="cv2-pillars-grid">
+        ${pillarsHtml}
+      </div>
 
     </div>
   `;
@@ -1020,8 +1204,330 @@ function renderCoverHubPage() {
   if (window.lucide) {
     lucide.createIcons();
   }
+
+  const todayTa = document.getElementById('cv2-today-textarea');
+  if (todayTa) {
+    todayTa.style.height = 'auto';
+    todayTa.style.height = Math.max(82, todayTa.scrollHeight) + 'px';
+  }
 }
 window.renderCoverHubPage = renderCoverHubPage;
+
+function resizeCompassTodayTextarea(el) {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = Math.max(82, el.scrollHeight) + 'px';
+}
+
+function saveCompassTodayNoteImmediate(todayIso, rawValue) {
+  const cv = storage.getCompassV2();
+  if (!cv.todayNotes || typeof cv.todayNotes !== 'object') cv.todayNotes = {};
+  const cleaned = (rawValue === '•' || rawValue === '• ') ? '' : rawValue;
+  if (cleaned.trim()) {
+    cv.todayNotes[todayIso] = cleaned;
+  } else {
+    delete cv.todayNotes[todayIso];
+  }
+  storage.saveCompassV2(cv);
+  const statusEl = document.getElementById('cv2-today-status');
+  if (statusEl) statusEl.textContent = cleaned.trim() ? 'Saved' : `Auto-dated for ${getCompassTodayLabels(parseDateIso(todayIso)).short}`;
+}
+
+function handleCompassTodayFocus(el) {
+  if (!el) return;
+  if (!el.value.trim()) {
+    el.value = '• ';
+    try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {}
+  }
+  resizeCompassTodayTextarea(el);
+}
+window.handleCompassTodayFocus = handleCompassTodayFocus;
+
+function handleCompassTodayKeydown(event) {
+  compassTodayShiftEnter = Boolean(event && event.key === 'Enter' && event.shiftKey);
+}
+window.handleCompassTodayKeydown = handleCompassTodayKeydown;
+
+function handleCompassTodayInput(el, todayIso, event) {
+  if (el && event && event.inputType === 'insertLineBreak' && !compassTodayShiftEnter) {
+    const pos = el.selectionStart;
+    const val = el.value;
+    if (pos > 0 && val[pos - 1] === '\n') {
+      const prevLineStart = val.lastIndexOf('\n', pos - 2) + 1;
+      const prevLine = val.slice(prevLineStart, pos - 1);
+      if (prevLine.trim() === '•') {
+        // User pressed Enter on an empty bullet — remove the empty bullet and newline
+        el.value = val.slice(0, prevLineStart) + val.slice(pos);
+        try { el.setSelectionRange(prevLineStart, prevLineStart); } catch (e) {}
+      } else {
+        // Insert a bullet right after the newline the browser just added
+        const bullet = '• ';
+        el.value = val.slice(0, pos) + bullet + val.slice(pos);
+        const nextPos = pos + bullet.length;
+        try { el.setSelectionRange(nextPos, nextPos); } catch (e) {}
+      }
+    }
+  }
+  compassTodayShiftEnter = false;
+  resizeCompassTodayTextarea(el);
+  const statusEl = document.getElementById('cv2-today-status');
+  if (statusEl) statusEl.textContent = 'Saving…';
+  clearTimeout(compassTodaySaveTimer);
+  const val = el.value;
+  compassTodaySaveTimer = setTimeout(() => {
+    saveCompassTodayNoteImmediate(todayIso, val);
+  }, 260);
+}
+window.handleCompassTodayInput = handleCompassTodayInput;
+
+function handleCompassTodayBlur(el, todayIso) {
+  clearTimeout(compassTodaySaveTimer);
+  if (!el) return;
+  if (el.value === '•' || el.value === '• ') {
+    el.value = '';
+  }
+  saveCompassTodayNoteImmediate(todayIso, el.value);
+  resizeCompassTodayTextarea(el);
+}
+window.handleCompassTodayBlur = handleCompassTodayBlur;
+
+function addCompassTodayBullet(todayIso) {
+  const el = document.getElementById('cv2-today-textarea');
+  if (!el) return;
+  const val = el.value;
+  if (!val.trim()) {
+    el.value = '• ';
+  } else if (val.endsWith('\n')) {
+    el.value = val + '• ';
+  } else if (!val.endsWith('• ')) {
+    el.value = val + '\n• ';
+  }
+  el.focus();
+  try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {}
+  handleCompassTodayInput(el, todayIso);
+}
+window.addCompassTodayBullet = addCompassTodayBullet;
+
+function toggleCompassOneADayDate(dateIso) {
+  const cv = storage.getCompassV2();
+  if (!cv.oneADay || typeof cv.oneADay !== 'object') cv.oneADay = { checkedDates: [] };
+  if (!Array.isArray(cv.oneADay.checkedDates)) cv.oneADay.checkedDates = [];
+  const idx = cv.oneADay.checkedDates.indexOf(dateIso);
+  if (idx !== -1) {
+    cv.oneADay.checkedDates.splice(idx, 1);
+  } else {
+    cv.oneADay.checkedDates.push(dateIso);
+    cv.oneADay.checkedDates.sort();
+  }
+  storage.saveCompassV2(cv);
+  renderCoverHubPage();
+  const graphModal = document.getElementById('modal-compass-oneaday-graph');
+  if (graphModal && graphModal.classList.contains('active')) {
+    openCompassOneADayGraphModal(compassOneADayGraphRange);
+  }
+}
+window.toggleCompassOneADayDate = toggleCompassOneADayDate;
+
+function setCompassOneADayGraphRange(range) {
+  compassOneADayGraphRange = range;
+  openCompassOneADayGraphModal(range);
+}
+window.setCompassOneADayGraphRange = setCompassOneADayGraphRange;
+
+function openCompassOneADayGraphModal(range) {
+  if (range) compassOneADayGraphRange = range;
+  const cv = storage.getCompassV2();
+  const checkedDates = (cv.oneADay && Array.isArray(cv.oneADay.checkedDates)) ? cv.oneADay.checkedDates : [];
+  const todayDate = new Date();
+  todayDate.setHours(12, 0, 0, 0);
+  const todayIso = formatDateIso(todayDate);
+  const stats = computeCompassOneADayStats(checkedDates, todayDate);
+
+  let modal = document.getElementById('modal-compass-oneaday-graph');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'modal-overlay';
+    modal.id = 'modal-compass-oneaday-graph';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'One a Day Performance to Date');
+    modal.setAttribute('onclick', 'if(event.target === this) closeAllModals()');
+    document.body.appendChild(modal);
+  }
+
+  // Determine date window for Performance-to-Date SVG chart
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  let startDate = new Date(todayDate.getTime() - 29 * 86400000);
+  if (compassOneADayGraphRange === '90') {
+    startDate = new Date(todayDate.getTime() - 89 * 86400000);
+  } else if (compassOneADayGraphRange === 'all' && stats.firstIso) {
+    const firstDt = parseDateIso(stats.firstIso);
+    firstDt.setHours(12, 0, 0, 0);
+    startDate = firstDt;
+  }
+
+  const totalSpanDays = Math.max(1, Math.round((todayDate.getTime() - startDate.getTime()) / 86400000) + 1);
+  const points = [];
+  let cumDone = 0;
+  for (let i = 0; i < totalSpanDays; i++) {
+    const d = new Date(startDate.getTime() + i * 86400000);
+    const iso = formatDateIso(d);
+    if (stats.checkedSet.has(iso)) cumDone++;
+    const pct = Math.round((cumDone / (i + 1)) * 100);
+    points.push({ iso, date: d, pct, cumDone, dayIndex: i + 1 });
+  }
+
+  const windowRate = points.length > 0 ? points[points.length - 1].pct : 0;
+
+  // Build SVG chart
+  const W = 440;
+  const H = 164;
+  const padL = 34;
+  const padR = 14;
+  const padT = 14;
+  const padB = 26;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  let chartSvgHtml = '';
+  if (stats.totalLogged === 0) {
+    chartSvgHtml = `
+      <div class="cv2-graph-empty">
+        No days checked yet — tap today in <strong>One a Day</strong> to start your performance graph.
+      </div>
+    `;
+  } else {
+    const coords = points.map((pt, idx) => {
+      const x = points.length === 1 ? padL + plotW : padL + (idx / (points.length - 1)) * plotW;
+      const y = padT + plotH - (pt.pct / 100) * plotH;
+      return { x, y, pt };
+    });
+    const linePath = coords.map((c, idx) => `${idx === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+    const lastC = coords[coords.length - 1];
+    const firstC = coords[0];
+    const areaPath = `${linePath} L ${lastC.x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${firstC.x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+    const fmtAxisDate = (d) => `${monthNames[d.getMonth()]} ${d.getDate()}`;
+    const midPt = points[Math.floor(points.length / 2)];
+    const y50 = (padT + plotH * 0.5).toFixed(1);
+    const y0 = (padT + plotH).toFixed(1);
+
+    chartSvgHtml = `
+      <svg viewBox="0 0 ${W} ${H}" class="cv2-graph-svg" role="img" aria-label="One a Day cumulative performance to date">
+        <defs>
+          <linearGradient id="cv2OadGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" style="stop-color:var(--cv2-teal-line, #0F766E);stop-opacity:0.26;" />
+            <stop offset="100%" style="stop-color:var(--cv2-teal-line, #0F766E);stop-opacity:0.01;" />
+          </linearGradient>
+        </defs>
+        <!-- Grid lines -->
+        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="currentColor" stroke-opacity="0.10" stroke-dasharray="3 3" />
+        <line x1="${padL}" y1="${y50}" x2="${W - padR}" y2="${y50}" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 3" />
+        <line x1="${padL}" y1="${y0}" x2="${W - padR}" y2="${y0}" stroke="currentColor" stroke-opacity="0.18" />
+
+        <!-- Y-axis labels -->
+        <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" class="cv2-graph-axis-lbl">100%</text>
+        <text x="${padL - 6}" y="${Number(y50) + 4}" text-anchor="end" class="cv2-graph-axis-lbl">50%</text>
+        <text x="${padL - 6}" y="${Number(y0) + 4}" text-anchor="end" class="cv2-graph-axis-lbl">0%</text>
+
+        <!-- Area + Line -->
+        <path d="${areaPath}" fill="url(#cv2OadGrad)" />
+        <path d="${linePath}" fill="none" stroke="var(--cv2-teal-line, #0F766E)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Current value endpoint -->
+        <circle cx="${lastC.x.toFixed(1)}" cy="${lastC.y.toFixed(1)}" r="4.5" fill="var(--cv2-teal-line, #0F766E)" stroke="var(--cv2-card-bg, #ffffff)" stroke-width="2" />
+
+        <!-- X-axis labels -->
+        <text x="${padL}" y="${H - 6}" text-anchor="start" class="cv2-graph-axis-lbl">${fmtAxisDate(startDate)}</text>
+        ${points.length > 4 ? `<text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" class="cv2-graph-axis-lbl">${fmtAxisDate(midPt.date)}</text>` : ''}
+        <text x="${W - padR}" y="${H - 6}" text-anchor="end" class="cv2-graph-axis-lbl">Today (${windowRate}%)</text>
+      </svg>
+    `;
+  }
+
+  // Last 8 weeks mini bar breakdown
+  const thisWeekSun = new Date(todayDate.getTime() - todayDate.getDay() * 86400000);
+  const weeklyBars = [];
+  for (let w = 7; w >= 0; w--) {
+    const wStart = new Date(thisWeekSun.getTime() - w * 7 * 86400000);
+    let wCount = 0;
+    for (let dIdx = 0; dIdx < 7; dIdx++) {
+      const dt = new Date(wStart.getTime() + dIdx * 86400000);
+      if (stats.checkedSet.has(formatDateIso(dt))) wCount++;
+    }
+    const barPct = Math.round((wCount / 7) * 100);
+    const lbl = w === 0 ? 'Now' : `${monthNames[wStart.getMonth()]} ${wStart.getDate()}`;
+    weeklyBars.push(`
+      <div class="cv2-week-bar-col" title="${lbl}: ${wCount}/7 days">
+        <span class="cv2-week-bar-val">${wCount}</span>
+        <div class="cv2-week-bar-track">
+          <div class="cv2-week-bar-fill ${w === 0 ? 'is-current' : ''}" style="height:${barPct}%;"></div>
+        </div>
+        <span class="cv2-week-bar-lbl">${lbl}</span>
+      </div>
+    `);
+  }
+
+  modal.innerHTML = `
+    <div class="modal-card cv2-graph-modal">
+      <div class="modal-header">
+        <div>
+          <h3 style="margin:0;">One a Day · Performance</h3>
+          <div style="font-size:12px;color:var(--cv2-muted);margin-top:2px;">Cumulative consistency to date</div>
+        </div>
+        <button class="icon-btn" onclick="closeAllModals()" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+
+      <div class="cv2-graph-kpis">
+        <div class="cv2-graph-kpi">
+          <span class="cv2-graph-kpi-val">${stats.totalLogged}</span>
+          <span class="cv2-graph-kpi-lbl">Total Days</span>
+        </div>
+        <div class="cv2-graph-kpi">
+          <span class="cv2-graph-kpi-val is-teal">${stats.currentStreak}d</span>
+          <span class="cv2-graph-kpi-lbl">Current Streak</span>
+        </div>
+        <div class="cv2-graph-kpi">
+          <span class="cv2-graph-kpi-val">${stats.bestStreak}d</span>
+          <span class="cv2-graph-kpi-lbl">Best Streak</span>
+        </div>
+        <div class="cv2-graph-kpi">
+          <span class="cv2-graph-kpi-val is-violet">${stats.allTimeRate}%</span>
+          <span class="cv2-graph-kpi-lbl">To Date</span>
+        </div>
+      </div>
+
+      <div class="cv2-graph-range-row">
+        <span class="cv2-section-label">Trend</span>
+        <div class="cv2-graph-range-pills">
+          ${[
+            { id: 'all', label: 'All time' },
+            { id: '30', label: '30 days' },
+            { id: '90', label: '90 days' }
+          ].map(r => `
+            <button type="button" class="cv2-q-pill ${compassOneADayGraphRange === r.id ? 'is-active' : ''}" onclick="setCompassOneADayGraphRange('${r.id}')">${r.label}</button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="cv2-graph-card">
+        ${chartSvgHtml}
+      </div>
+
+      <div class="cv2-week-section">
+        <div class="cv2-section-label" style="margin-bottom:8px;">Last 8 Weeks (Days / 7)</div>
+        <div class="cv2-week-bars">
+          ${weeklyBars.join('')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  if (window.lucide) lucide.createIcons();
+  if (typeof openModal === 'function') openModal('modal-compass-oneaday-graph');
+  else modal.classList.add('active');
+}
+window.openCompassOneADayGraphModal = openCompassOneADayGraphModal;
 
 function selectCompassQuarter(qId) {
   compassActiveQuarterId = qId;
