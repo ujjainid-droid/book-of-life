@@ -1144,6 +1144,13 @@ class SyncManager {
         ? { ...locNotes, ...incNotes }
         : { ...incNotes, ...locNotes };
 
+      // Preserve todayCheckedDates from newer source (or fallback to whichever device has it)
+      const locTodayChecked = (locCompass && Array.isArray(locCompass.todayCheckedDates)) ? locCompass.todayCheckedDates : null;
+      const incTodayChecked = (incCompass && Array.isArray(incCompass.todayCheckedDates)) ? incCompass.todayCheckedDates : null;
+      if (!Array.isArray(baseCompass.todayCheckedDates)) {
+        baseCompass.todayCheckedDates = JSON.parse(JSON.stringify(locTodayChecked || incTodayChecked || []));
+      }
+
       // Preserve oneADay from newer source (or fallback to whichever device has it)
       const locOneADay = (locCompass && locCompass.oneADay && Array.isArray(locCompass.oneADay.checkedDates)) ? locCompass.oneADay : null;
       const incOneADay = (incCompass && incCompass.oneADay && Array.isArray(incCompass.oneADay.checkedDates)) ? incCompass.oneADay : null;

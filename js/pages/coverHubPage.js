@@ -848,6 +848,8 @@ function renderCoverHubPage() {
   const todayNoteVal = (cv.todayNotes && typeof cv.todayNotes[todayIso] === 'string')
     ? cv.todayNotes[todayIso]
     : '';
+  const todayCheckedDates = Array.isArray(cv.todayCheckedDates) ? cv.todayCheckedDates : [];
+  const todayCheckStats = computeCompassOneADayStats(todayCheckedDates, todayDate);
 
   // One a Day: 14-day aligned grid (last week Sun-Sat + this week Sun-Sat)
   const oneADayChecked = (cv.oneADay && Array.isArray(cv.oneADay.checkedDates)) ? cv.oneADay.checkedDates : [];
@@ -1089,27 +1091,40 @@ function renderCoverHubPage() {
             <span class="cv2-group-dot" aria-hidden="true"></span>
             <span class="cv2-group-title">Daily Pulse</span>
           </div>
-          <span class="cv2-group-subtitle">Today · One a Day · Challenge</span>
+          <button type="button" class="cv2-group-graph-btn" onclick="openCompassOneADayGraphModal()" title="View Momentum for Today, One a Day & Challenge">
+            <i data-lucide="trending-up" style="width:13px;height:13px;"></i>
+            <span>Momentum</span>
+          </button>
         </div>
 
-        <!-- 2a. Today Widget (1 date + bulleted free text box) -->
+        <!-- 2a. Today Widget (1 date + bulleted free text box + side check-off) -->
         <div class="cv2-group-section" aria-label="Today">
           <div class="cv2-card-head" style="margin-bottom:10px;">
             <span class="cv2-section-label">Today</span>
             <span class="cv2-date-pill">${escapeHtml(todayLabels.full)}</span>
           </div>
-          <textarea
-            id="cv2-today-textarea"
-            class="cv2-today-textarea"
-            rows="3"
-            placeholder="• Tap to jot today's bullets…"
-            onfocus="handleCompassTodayFocus(this)"
-            onkeydown="handleCompassTodayKeydown(event)"
-            oninput="handleCompassTodayInput(this, '${todayIso}', event)"
-            onblur="handleCompassTodayBlur(this, '${todayIso}')"
-          >${escapeHtml(todayNoteVal)}</textarea>
+          <div class="cv2-today-row">
+            <textarea
+              id="cv2-today-textarea"
+              class="cv2-today-textarea ${todayCheckStats.todayDone ? 'is-done' : ''}"
+              rows="3"
+              placeholder="• Tap to jot today's bullets…"
+              onfocus="handleCompassTodayFocus(this)"
+              onkeydown="handleCompassTodayKeydown(event)"
+              oninput="handleCompassTodayInput(this, '${todayIso}', event)"
+              onblur="handleCompassTodayBlur(this, '${todayIso}')"
+            >${escapeHtml(todayNoteVal)}</textarea>
+            <button type="button"
+              class="cv2-today-check-tile ${todayCheckStats.todayDone ? 'is-done' : ''}"
+              onclick="toggleCompassTodayChecked('${todayIso}')"
+              aria-pressed="${todayCheckStats.todayDone ? 'true' : 'false'}"
+              title="${todayCheckStats.todayDone ? 'Completed today — tap to undo' : 'Check off Today'}">
+              <span class="cv2-today-check-circle">${todayCheckStats.todayDone ? '✓' : ''}</span>
+              <span class="cv2-today-check-lbl">${todayCheckStats.todayDone ? 'Done' : 'Check off'}</span>
+            </button>
+          </div>
           <div class="cv2-today-foot">
-            <span id="cv2-today-status">Auto-dated for ${escapeHtml(todayLabels.short)}</span>
+            <span id="cv2-today-status">${todayCheckStats.todayDone ? `✓ Checked off · ${todayCheckStats.totalLogged}d total` : `Auto-dated for ${escapeHtml(todayLabels.short)}${todayCheckStats.totalLogged > 0 ? ` · ${todayCheckStats.totalLogged}d done` : ''}`}</span>
             <button type="button" class="cv2-text-action" onclick="addCompassTodayBullet('${todayIso}')">+ Bullet</button>
           </div>
         </div>
@@ -1124,10 +1139,6 @@ function renderCoverHubPage() {
               <span class="cv2-oad-streak-pill">${oneADayStats.currentStreak}d streak</span>
             </div>
             <div class="cv2-oad-head-actions">
-              <button type="button" class="cv2-oad-graph-btn" onclick="openCompassOneADayGraphModal()" title="View performance to date graph" aria-label="View performance to date graph">
-                <i data-lucide="trending-up" style="width:13px;height:13px;"></i>
-                <span>Graph</span>
-              </button>
               <button type="button" class="cv2-oad-today-btn ${oneADayStats.todayDone ? 'is-done' : ''}" onclick="toggleCompassOneADayDate('${todayIso}')">
                 ${oneADayStats.todayDone ? '✓ Done today' : 'Mark today'}
               </button>
@@ -1138,7 +1149,6 @@ function renderCoverHubPage() {
           </div>
           <div class="cv2-oad-foot">
             <span>${oneADayStats.totalLogged} ${oneADayStats.totalLogged === 1 ? 'day' : 'days'} logged${oneADayStats.firstIso ? ` · ${oneADayStats.allTimeRate}% to date` : ''}</span>
-            <button type="button" class="cv2-text-action is-teal" onclick="openCompassOneADayGraphModal()">Performance graph →</button>
           </div>
         </div>
 
@@ -1308,6 +1318,25 @@ function addCompassTodayBullet(todayIso) {
 }
 window.addCompassTodayBullet = addCompassTodayBullet;
 
+function toggleCompassTodayChecked(dateIso) {
+  const cv = storage.getCompassV2();
+  if (!Array.isArray(cv.todayCheckedDates)) cv.todayCheckedDates = [];
+  const idx = cv.todayCheckedDates.indexOf(dateIso);
+  if (idx !== -1) {
+    cv.todayCheckedDates.splice(idx, 1);
+  } else {
+    cv.todayCheckedDates.push(dateIso);
+    cv.todayCheckedDates.sort();
+  }
+  storage.saveCompassV2(cv);
+  renderCoverHubPage();
+  const graphModal = document.getElementById('modal-compass-oneaday-graph');
+  if (graphModal && graphModal.classList.contains('active')) {
+    openCompassOneADayGraphModal(compassOneADayGraphRange);
+  }
+}
+window.toggleCompassTodayChecked = toggleCompassTodayChecked;
+
 function toggleCompassOneADayDate(dateIso) {
   const cv = storage.getCompassV2();
   if (!cv.oneADay || typeof cv.oneADay !== 'object') cv.oneADay = { checkedDates: [] };
@@ -1334,14 +1363,121 @@ function setCompassOneADayGraphRange(range) {
 }
 window.setCompassOneADayGraphRange = setCompassOneADayGraphRange;
 
-function openCompassOneADayGraphModal(range) {
-  if (range) compassOneADayGraphRange = range;
+function getCompassMomentumPeriods(todayDate) {
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const y = todayDate.getFullYear();
+  const m = todayDate.getMonth();
+
+  // This Week (Sunday through Saturday label, elapsed Sunday through today)
+  const weekStart = new Date(todayDate.getTime() - todayDate.getDay() * 86400000);
+  weekStart.setHours(12, 0, 0, 0);
+  const weekEnd = new Date(weekStart.getTime() + 6 * 86400000);
+  const weekRef = weekStart.getMonth() === weekEnd.getMonth()
+    ? `${monthNames[weekStart.getMonth()]} ${weekStart.getDate()}–${weekEnd.getDate()}`
+    : `${monthNames[weekStart.getMonth()]} ${weekStart.getDate()}–${monthNames[weekEnd.getMonth()]} ${weekEnd.getDate()}`;
+
+  // This Month (1st of month through today)
+  const monthStart = new Date(y, m, 1, 12, 0, 0, 0);
+  const monthRef = `${monthNames[m]} ${y}`;
+
+  // This Quarter (matches Compass quarters: Q1 Feb-Apr, Q2 May-Jul, Q3 Aug-Oct, Q4 Nov-Jan)
+  let qStart;
+  let qRef;
+  if (m >= 1 && m <= 3) {
+    qStart = new Date(y, 1, 1, 12, 0, 0, 0);
+    qRef = 'Feb – Apr';
+  } else if (m >= 4 && m <= 6) {
+    qStart = new Date(y, 4, 1, 12, 0, 0, 0);
+    qRef = 'May – Jul';
+  } else if (m >= 7 && m <= 9) {
+    qStart = new Date(y, 7, 1, 12, 0, 0, 0);
+    qRef = 'Aug – Oct';
+  } else if (m >= 10) {
+    qStart = new Date(y, 10, 1, 12, 0, 0, 0);
+    qRef = 'Nov – Jan';
+  } else {
+    qStart = new Date(y - 1, 10, 1, 12, 0, 0, 0); // Jan belongs to Nov-Jan Q4
+    qRef = 'Nov – Jan';
+  }
+
+  // YTD (Jan 1 through today)
+  const ytdStart = new Date(y, 0, 1, 12, 0, 0, 0);
+  const ytdRef = `Jan – ${monthNames[m]} ${y}`;
+
+  return [
+    { key: 'week', label: 'Week', ref: weekRef, start: weekStart },
+    { key: 'month', label: 'Month', ref: monthRef, start: monthStart },
+    { key: 'quarter', label: 'Quarter', ref: qRef, start: qStart },
+    { key: 'ytd', label: 'YTD', ref: ytdRef, start: ytdStart }
+  ];
+}
+
+function buildCompassMomentumBarChart({ title, subtitle, checkedDates, todayDate, badgeClass }) {
+  const stats = computeCompassOneADayStats(checkedDates, todayDate);
+  const todayIso = formatDateIso(todayDate);
+  const periods = getCompassMomentumPeriods(todayDate);
+
+  const barsHtml = periods.map(p => {
+    const startIso = formatDateIso(p.start);
+    const totalDays = Math.max(1, Math.round((todayDate.getTime() - p.start.getTime()) / 86400000) + 1);
+    let doneDays = 0;
+    stats.validSorted.forEach(iso => {
+      if (iso >= startIso && iso <= todayIso) doneDays++;
+    });
+    const pct = Math.min(100, Math.round((doneDays / totalDays) * 100));
+    const fillHeight = doneDays > 0 ? Math.max(6, pct) : 0;
+
+    return `
+      <div class="cv2-mom-bar-col" title="${p.label} (${p.ref}): ${doneDays} of ${totalDays} days (${pct}%)">
+        <span class="cv2-mom-bar-pct ${badgeClass}">${pct}%</span>
+        <div class="cv2-mom-bar-track">
+          <div class="cv2-mom-bar-fill ${badgeClass}" style="height:${fillHeight}%;"></div>
+        </div>
+        <span class="cv2-mom-bar-lbl">${p.label}</span>
+        <span class="cv2-mom-bar-ref">${escapeHtml(p.ref)}</span>
+        <span class="cv2-mom-bar-frac">${doneDays}/${totalDays}</span>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="cv2-perf-block">
+      <div class="cv2-perf-block-head">
+        <div class="cv2-perf-block-title-row">
+          <span class="cv2-perf-dot ${badgeClass}" aria-hidden="true"></span>
+          <span class="cv2-perf-block-title">${escapeHtml(title)}</span>
+          ${subtitle ? `<span class="cv2-perf-block-sub">${escapeHtml(subtitle)}</span>` : ''}
+        </div>
+        <div class="cv2-perf-mini-stats">
+          <span><strong>${stats.totalLogged}d</strong> total</span>
+          <span>·</span>
+          <span class="cv2-perf-rate ${badgeClass}">${stats.currentStreak}d streak</span>
+        </div>
+      </div>
+      <div class="cv2-mom-chart-card">
+        <div class="cv2-mom-bars-grid">
+          ${barsHtml}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function openCompassOneADayGraphModal() {
   const cv = storage.getCompassV2();
-  const checkedDates = (cv.oneADay && Array.isArray(cv.oneADay.checkedDates)) ? cv.oneADay.checkedDates : [];
+  const todayChecked = Array.isArray(cv.todayCheckedDates) ? cv.todayCheckedDates : [];
+  const oneADayChecked = (cv.oneADay && Array.isArray(cv.oneADay.checkedDates)) ? cv.oneADay.checkedDates : [];
+  const challengeCheckedSet = new Set();
+  (Array.isArray(cv.challenges) ? cv.challenges : []).forEach(ch => {
+    if (ch && Array.isArray(ch.checkedDates)) {
+      ch.checkedDates.forEach(d => challengeCheckedSet.add(d));
+    }
+  });
+  const challengeChecked = Array.from(challengeCheckedSet).sort();
+  const activeChallengeCount = Array.isArray(cv.challenges) ? cv.challenges.length : 0;
+
   const todayDate = new Date();
   todayDate.setHours(12, 0, 0, 0);
-  const todayIso = formatDateIso(todayDate);
-  const stats = computeCompassOneADayStats(checkedDates, todayDate);
 
   let modal = document.getElementById('modal-compass-oneaday-graph');
   if (!modal) {
@@ -1350,175 +1486,49 @@ function openCompassOneADayGraphModal(range) {
     modal.id = 'modal-compass-oneaday-graph';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-label', 'One a Day Performance to Date');
+    modal.setAttribute('aria-label', 'Daily Pulse Momentum');
     modal.setAttribute('onclick', 'if(event.target === this) closeAllModals()');
     document.body.appendChild(modal);
   }
 
-  // Determine date window for Performance-to-Date SVG chart
-  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  let startDate = new Date(todayDate.getTime() - 29 * 86400000);
-  if (compassOneADayGraphRange === '90') {
-    startDate = new Date(todayDate.getTime() - 89 * 86400000);
-  } else if (compassOneADayGraphRange === 'all' && stats.firstIso) {
-    const firstDt = parseDateIso(stats.firstIso);
-    firstDt.setHours(12, 0, 0, 0);
-    startDate = firstDt;
-  }
+  const todayChartHtml = buildCompassMomentumBarChart({
+    title: 'Today',
+    subtitle: 'Daily check-off',
+    checkedDates: todayChecked,
+    todayDate,
+    badgeClass: 'is-violet'
+  });
 
-  const totalSpanDays = Math.max(1, Math.round((todayDate.getTime() - startDate.getTime()) / 86400000) + 1);
-  const points = [];
-  let cumDone = 0;
-  for (let i = 0; i < totalSpanDays; i++) {
-    const d = new Date(startDate.getTime() + i * 86400000);
-    const iso = formatDateIso(d);
-    if (stats.checkedSet.has(iso)) cumDone++;
-    const pct = Math.round((cumDone / (i + 1)) * 100);
-    points.push({ iso, date: d, pct, cumDone, dayIndex: i + 1 });
-  }
+  const oneADayChartHtml = buildCompassMomentumBarChart({
+    title: 'One a Day',
+    subtitle: 'Daily tracker',
+    checkedDates: oneADayChecked,
+    todayDate,
+    badgeClass: 'is-teal'
+  });
 
-  const windowRate = points.length > 0 ? points[points.length - 1].pct : 0;
-
-  // Build SVG chart
-  const W = 440;
-  const H = 164;
-  const padL = 34;
-  const padR = 14;
-  const padT = 14;
-  const padB = 26;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-
-  let chartSvgHtml = '';
-  if (stats.totalLogged === 0) {
-    chartSvgHtml = `
-      <div class="cv2-graph-empty">
-        No days checked yet — tap today in <strong>One a Day</strong> to start your performance graph.
-      </div>
-    `;
-  } else {
-    const coords = points.map((pt, idx) => {
-      const x = points.length === 1 ? padL + plotW : padL + (idx / (points.length - 1)) * plotW;
-      const y = padT + plotH - (pt.pct / 100) * plotH;
-      return { x, y, pt };
-    });
-    const linePath = coords.map((c, idx) => `${idx === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
-    const lastC = coords[coords.length - 1];
-    const firstC = coords[0];
-    const areaPath = `${linePath} L ${lastC.x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${firstC.x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
-
-    const fmtAxisDate = (d) => `${monthNames[d.getMonth()]} ${d.getDate()}`;
-    const midPt = points[Math.floor(points.length / 2)];
-    const y50 = (padT + plotH * 0.5).toFixed(1);
-    const y0 = (padT + plotH).toFixed(1);
-
-    chartSvgHtml = `
-      <svg viewBox="0 0 ${W} ${H}" class="cv2-graph-svg" role="img" aria-label="One a Day cumulative performance to date">
-        <defs>
-          <linearGradient id="cv2OadGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" style="stop-color:var(--cv2-teal-line, #0F766E);stop-opacity:0.26;" />
-            <stop offset="100%" style="stop-color:var(--cv2-teal-line, #0F766E);stop-opacity:0.01;" />
-          </linearGradient>
-        </defs>
-        <!-- Grid lines -->
-        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="currentColor" stroke-opacity="0.10" stroke-dasharray="3 3" />
-        <line x1="${padL}" y1="${y50}" x2="${W - padR}" y2="${y50}" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 3" />
-        <line x1="${padL}" y1="${y0}" x2="${W - padR}" y2="${y0}" stroke="currentColor" stroke-opacity="0.18" />
-
-        <!-- Y-axis labels -->
-        <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" class="cv2-graph-axis-lbl">100%</text>
-        <text x="${padL - 6}" y="${Number(y50) + 4}" text-anchor="end" class="cv2-graph-axis-lbl">50%</text>
-        <text x="${padL - 6}" y="${Number(y0) + 4}" text-anchor="end" class="cv2-graph-axis-lbl">0%</text>
-
-        <!-- Area + Line -->
-        <path d="${areaPath}" fill="url(#cv2OadGrad)" />
-        <path d="${linePath}" fill="none" stroke="var(--cv2-teal-line, #0F766E)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-
-        <!-- Current value endpoint -->
-        <circle cx="${lastC.x.toFixed(1)}" cy="${lastC.y.toFixed(1)}" r="4.5" fill="var(--cv2-teal-line, #0F766E)" stroke="var(--cv2-card-bg, #ffffff)" stroke-width="2" />
-
-        <!-- X-axis labels -->
-        <text x="${padL}" y="${H - 6}" text-anchor="start" class="cv2-graph-axis-lbl">${fmtAxisDate(startDate)}</text>
-        ${points.length > 4 ? `<text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" class="cv2-graph-axis-lbl">${fmtAxisDate(midPt.date)}</text>` : ''}
-        <text x="${W - padR}" y="${H - 6}" text-anchor="end" class="cv2-graph-axis-lbl">Today (${windowRate}%)</text>
-      </svg>
-    `;
-  }
-
-  // Last 8 weeks mini bar breakdown
-  const thisWeekSun = new Date(todayDate.getTime() - todayDate.getDay() * 86400000);
-  const weeklyBars = [];
-  for (let w = 7; w >= 0; w--) {
-    const wStart = new Date(thisWeekSun.getTime() - w * 7 * 86400000);
-    let wCount = 0;
-    for (let dIdx = 0; dIdx < 7; dIdx++) {
-      const dt = new Date(wStart.getTime() + dIdx * 86400000);
-      if (stats.checkedSet.has(formatDateIso(dt))) wCount++;
-    }
-    const barPct = Math.round((wCount / 7) * 100);
-    const lbl = w === 0 ? 'Now' : `${monthNames[wStart.getMonth()]} ${wStart.getDate()}`;
-    weeklyBars.push(`
-      <div class="cv2-week-bar-col" title="${lbl}: ${wCount}/7 days">
-        <span class="cv2-week-bar-val">${wCount}</span>
-        <div class="cv2-week-bar-track">
-          <div class="cv2-week-bar-fill ${w === 0 ? 'is-current' : ''}" style="height:${barPct}%;"></div>
-        </div>
-        <span class="cv2-week-bar-lbl">${lbl}</span>
-      </div>
-    `);
-  }
+  const challengeChartHtml = buildCompassMomentumBarChart({
+    title: 'Challenge',
+    subtitle: activeChallengeCount === 1 ? (cv.challenges[0].title || '1 active') : `${activeChallengeCount} active`,
+    checkedDates: challengeChecked,
+    todayDate,
+    badgeClass: 'is-indigo'
+  });
 
   modal.innerHTML = `
     <div class="modal-card cv2-graph-modal">
       <div class="modal-header">
         <div>
-          <h3 style="margin:0;">One a Day · Performance</h3>
-          <div style="font-size:12px;color:var(--cv2-muted);margin-top:2px;">Cumulative consistency to date</div>
+          <h3 style="margin:0;">Daily Pulse · Momentum</h3>
+          <div style="font-size:12px;color:var(--cv2-muted);margin-top:2px;">Done days across Week · Month · Quarter · YTD</div>
         </div>
         <button class="icon-btn" onclick="closeAllModals()" aria-label="Close"><i data-lucide="x"></i></button>
       </div>
 
-      <div class="cv2-graph-kpis">
-        <div class="cv2-graph-kpi">
-          <span class="cv2-graph-kpi-val">${stats.totalLogged}</span>
-          <span class="cv2-graph-kpi-lbl">Total Days</span>
-        </div>
-        <div class="cv2-graph-kpi">
-          <span class="cv2-graph-kpi-val is-teal">${stats.currentStreak}d</span>
-          <span class="cv2-graph-kpi-lbl">Current Streak</span>
-        </div>
-        <div class="cv2-graph-kpi">
-          <span class="cv2-graph-kpi-val">${stats.bestStreak}d</span>
-          <span class="cv2-graph-kpi-lbl">Best Streak</span>
-        </div>
-        <div class="cv2-graph-kpi">
-          <span class="cv2-graph-kpi-val is-violet">${stats.allTimeRate}%</span>
-          <span class="cv2-graph-kpi-lbl">To Date</span>
-        </div>
-      </div>
-
-      <div class="cv2-graph-range-row">
-        <span class="cv2-section-label">Trend</span>
-        <div class="cv2-graph-range-pills">
-          ${[
-            { id: 'all', label: 'All time' },
-            { id: '30', label: '30 days' },
-            { id: '90', label: '90 days' }
-          ].map(r => `
-            <button type="button" class="cv2-q-pill ${compassOneADayGraphRange === r.id ? 'is-active' : ''}" onclick="setCompassOneADayGraphRange('${r.id}')">${r.label}</button>
-          `).join('')}
-        </div>
-      </div>
-
-      <div class="cv2-graph-card">
-        ${chartSvgHtml}
-      </div>
-
-      <div class="cv2-week-section">
-        <div class="cv2-section-label" style="margin-bottom:8px;">Last 8 Weeks (Days / 7)</div>
-        <div class="cv2-week-bars">
-          ${weeklyBars.join('')}
-        </div>
+      <div class="cv2-perf-stack">
+        ${todayChartHtml}
+        ${oneADayChartHtml}
+        ${challengeChartHtml}
       </div>
     </div>
   `;

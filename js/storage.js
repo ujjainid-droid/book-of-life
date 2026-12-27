@@ -5850,6 +5850,7 @@ class StorageManager {
       },
       challenges: [],
       todayNotes: {},
+      todayCheckedDates: [],
       oneADay: {
         checkedDates: []
       },
@@ -5908,6 +5909,7 @@ class StorageManager {
     if (!Array.isArray(cv.challenges)) cv.challenges = [];
     if (!Array.isArray(cv.deletedChallengeIds)) cv.deletedChallengeIds = [];
     if (!cv.todayNotes || typeof cv.todayNotes !== 'object' || Array.isArray(cv.todayNotes)) cv.todayNotes = {};
+    if (!Array.isArray(cv.todayCheckedDates)) cv.todayCheckedDates = [];
     if (!cv.oneADay || typeof cv.oneADay !== 'object') cv.oneADay = { checkedDates: [] };
     if (!Array.isArray(cv.oneADay.checkedDates)) cv.oneADay.checkedDates = [];
     if (!this.data.compassV2ClearedDefaultChallenge) {
