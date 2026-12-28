@@ -1122,7 +1122,7 @@ function renderCoverHubPage() {
           <div class="cv2-today-guide">
             <span class="cv2-today-guide-text">Stretch beyond Challenge — pick from:</span>
             <div class="cv2-today-picks" role="group" aria-label="Quick pick stretch goal category">
-              ${['Steps', 'Rings', 'Food', 'Exercise', 'Hobbies'].map(cat => `
+              ${['Steps', 'Rings', 'Food', 'Exercise', 'Hobbies', '06 // The Upgrade', '02 // Me FGS'].map(cat => `
                 <button type="button" class="cv2-today-pick-chip" onclick="insertCompassTodayCategory('${cat}', '${todayIso}')">+ ${cat}</button>
               `).join('')}
             </div>
