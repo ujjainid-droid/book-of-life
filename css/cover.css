@@ -18688,6 +18688,13 @@ body:has(.margo-compass-wrap) {
 }
 
 /* One a Day Widget */
+.cv2-oad-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cv2-muted);
+  margin-bottom: 9px;
+}
+
 .cv2-oad-head-left {
   display: flex;
   align-items: center;

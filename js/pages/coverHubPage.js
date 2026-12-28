@@ -1205,7 +1205,7 @@ function renderCoverHubPage() {
 
         <!-- 2c. One a Day Widget -->
         <div class="cv2-group-section" aria-label="One a Day">
-          <div class="cv2-card-head" style="margin-bottom:10px;">
+          <div class="cv2-card-head" style="margin-bottom:6px;">
             <div class="cv2-oad-head-left">
               <span class="cv2-section-label">One a Day</span>
               <span class="cv2-oad-streak-pill">${oneADayStats.currentStreak}d streak</span>
@@ -1216,6 +1216,7 @@ function renderCoverHubPage() {
               </button>
             </div>
           </div>
+          <div class="cv2-oad-sub">One witty sentence a day</div>
           <div class="cv2-oad-days-grid" role="group" aria-label="One a Day last 14 days">
             ${oneADayButtons.join('')}
           </div>
@@ -1553,7 +1554,7 @@ function openCompassOneADayGraphModal() {
   const oneADayStartIso = (cv.oneADay && typeof cv.oneADay.startDate === 'string') ? cv.oneADay.startDate : '2026-12-27';
   const oneADayChartHtml = buildCompassMomentumBarChart({
     title: 'One a Day',
-    subtitle: 'Since Dec 27',
+    subtitle: 'One witty sentence a day',
     checkedDates: oneADayChecked,
     todayDate,
     badgeClass: 'is-teal',
