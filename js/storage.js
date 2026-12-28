@@ -4099,7 +4099,7 @@ class StorageManager {
       }
 
       this.data.finance = JSON.parse(JSON.stringify(typeof DEFAULT_FINANCE_DATA !== 'undefined' ? DEFAULT_FINANCE_DATA : {}));
-      this.data.finance.seedVersion = 25;
+      this.data.finance.seedVersion = 26;
       try {
         localStorage.setItem('BOL_FINANCE_DATA_V2', JSON.stringify(this.data.finance));
         localStorage.setItem('BOOK_OF_LIFE_DATA_V2', JSON.stringify(this.data));
@@ -4117,9 +4117,9 @@ class StorageManager {
       }
     }
 
-    // Seed v25 migration: Update full transactions, monthly summaries, cardsROI, and subscriptions
-    if (this.data.finance && (!this.data.finance.seedVersion || this.data.finance.seedVersion < 25)) {
-      this.data.finance.seedVersion = 25;
+    // Seed v26 migration: Update full transactions, monthly summaries, cardsROI, and subscriptions
+    if (this.data.finance && (!this.data.finance.seedVersion || this.data.finance.seedVersion < 26)) {
+      this.data.finance.seedVersion = 26;
       if (typeof DEFAULT_FINANCE_DATA !== 'undefined') {
         if (Array.isArray(DEFAULT_FINANCE_DATA.transactions)) {
           this.data.finance.transactions = JSON.parse(JSON.stringify(DEFAULT_FINANCE_DATA.transactions));

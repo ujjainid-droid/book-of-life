@@ -3,7 +3,7 @@
    ========================================================================== */
 
 const DEFAULT_FINANCE_DATA = {
-  "seedVersion": 25,
+  "seedVersion": 26,
   "monthlyTarget": 18200,
   "savingsTarget": 3000,
   "incomeTarget": 22000,
@@ -43,13 +43,13 @@ const DEFAULT_FINANCE_DATA = {
   "monthlySummaries": [
     {
       "month": "2026-12",
-      "income": 14746.14,
-      "outflow": 14497.56
+      "income": 15367.58,
+      "outflow": 17267.99
     },
     {
       "month": "2026-11",
       "income": 21139.74,
-      "outflow": 11998.4
+      "outflow": 12480.31
     },
     {
       "month": "2026-10",
@@ -648,6 +648,760 @@ const DEFAULT_FINANCE_DATA = {
   ],
   "transactions": [
     {
+      "id": "264423205768810757",
+      "date": "2026-12-28",
+      "merchant": "Bambu Lab US Store",
+      "category": "Shopping",
+      "account": "T CSP 5914 due 15th",
+      "amount": 124.55,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264371953599009372",
+      "date": "2026-12-28",
+      "merchant": "Capital One",
+      "category": "Transfer",
+      "account": "360 Performance Savings (...4275)",
+      "amount": 36.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264371952047116719",
+      "date": "2026-12-28",
+      "merchant": "Capital One",
+      "category": "Interest",
+      "account": "Kids Savings Account (...8421)",
+      "amount": 36.0,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264371216419672288",
+      "date": "2026-12-27",
+      "merchant": "Target",
+      "category": "Groceries",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 13.4,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264371216419672287",
+      "date": "2026-12-27",
+      "merchant": "Target",
+      "category": "Groceries",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 10.47,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264354585879531645",
+      "date": "2026-12-27",
+      "merchant": "Target",
+      "category": "Eating out",
+      "account": "Costco Visa 3744 due 17th",
+      "amount": 4.25,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264371216068399304",
+      "date": "2026-12-26",
+      "merchant": "Amazon",
+      "category": "Shopping",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 121.25,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264203987564646528",
+      "date": "2026-12-25",
+      "merchant": "the YMCA",
+      "category": "Child Care",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 275.4,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264203987564646527",
+      "date": "2026-12-25",
+      "merchant": "the YMCA",
+      "category": "Child Care",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 275.4,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423095458615573",
+      "date": "2026-12-24",
+      "merchant": "Target",
+      "category": "Shopping",
+      "account": "Target Circle Card (...9620) due 1st",
+      "amount": 38.45,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264394317224235157",
+      "date": "2026-12-24",
+      "merchant": "Uber",
+      "category": "Subscriptions",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 96.0,
+      "isIncome": false,
+      "tags": "",
+      "isRefund": true
+    },
+    {
+      "id": "264122126084624579",
+      "date": "2026-12-24",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 253.58,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264122126084624577",
+      "date": "2026-12-24",
+      "merchant": "Sweep In",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 253.58,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264122125668339891",
+      "date": "2026-12-24",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 753.83,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264122125668339890",
+      "date": "2026-12-24",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 66.79,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264122125668339889",
+      "date": "2026-12-24",
+      "merchant": "Sweep In",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 820.62,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264122124875616391",
+      "date": "2026-12-24",
+      "merchant": "Sweep In",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 568.67,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264122124875616390",
+      "date": "2026-12-24",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 568.67,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264111997696102469",
+      "date": "2026-12-24",
+      "merchant": "Uber",
+      "category": "Subscriptions",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 96.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264098073036739046",
+      "date": "2026-12-24",
+      "merchant": "Google",
+      "category": "Subscriptions",
+      "account": "U CFF (...2344) due 15th",
+      "amount": 1.0,
+      "isIncome": false,
+      "tags": "",
+      "isRefund": true
+    },
+    {
+      "id": "264098073036739045",
+      "date": "2026-12-24",
+      "merchant": "Google",
+      "category": "Subscriptions",
+      "account": "U CFF (...2344) due 15th",
+      "amount": 1.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264068123960299835",
+      "date": "2026-12-24",
+      "merchant": "the YMCA",
+      "category": "Fitness",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 128.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810761",
+      "date": "2026-12-23",
+      "merchant": "Living Smiles Dentistry",
+      "category": "Medical + Dentist",
+      "account": "T CSP 5914 due 15th",
+      "amount": 240.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810749",
+      "date": "2026-12-23",
+      "merchant": "ShopRite",
+      "category": "Groceries",
+      "account": "T CSP 5914 due 15th",
+      "amount": 97.22,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264189561855824036",
+      "date": "2026-12-23",
+      "merchant": "Pureology",
+      "category": "Self care + Grooming",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 11.52,
+      "isIncome": false,
+      "tags": "",
+      "isRefund": true
+    },
+    {
+      "id": "264122126084624578",
+      "date": "2026-12-23",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 79.17,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264122125668339892",
+      "date": "2026-12-23",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 170.89,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264122125300289696",
+      "date": "2026-12-23",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****8042 (Self-Managed) (...8042)",
+      "amount": 22.57,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264122125300289695",
+      "date": "2026-12-23",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****8042 (Self-Managed) (...8042)",
+      "amount": 22.57,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264083867502662187",
+      "date": "2026-12-23",
+      "merchant": "Dividend Received as of 2026 12 22 Vanguard Morningstar Total St MKT In... (Vtsax) (Cash)",
+      "category": "Dividends & Capital Gains",
+      "account": "Joint WROS - TOD (...3919)",
+      "amount": 11.89,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264083867502662186",
+      "date": "2026-12-23",
+      "merchant": "Purchase Into Core Account Cash (315994103) (Cash)",
+      "category": "Buy",
+      "account": "Joint WROS - TOD (...3919)",
+      "amount": 11.89,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264034446418137149",
+      "date": "2026-12-23",
+      "merchant": "Sweep In",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 79.17,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264034446089932843",
+      "date": "2026-12-23",
+      "merchant": "Sweep In",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 170.89,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "264006101594821027",
+      "date": "2026-12-23",
+      "merchant": "Bombay Heritage",
+      "category": "Eating out",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 56.15,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264099522013581632",
+      "date": "2026-12-22",
+      "merchant": "Innovative Foto",
+      "category": "Entertainment & Recreation",
+      "account": "Costco Visa 3744 due 17th",
+      "amount": 8.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263955338223964500",
+      "date": "2026-12-22",
+      "merchant": "Sweep In",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 3646.44,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263955338223964499",
+      "date": "2026-12-22",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 3646.44,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263955337921974575",
+      "date": "2026-12-22",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 2.65,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263955337921974574",
+      "date": "2026-12-22",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta, Thomas L Healy - Brokerage Account - ****0093 (Managed) (...0093)",
+      "amount": 2.65,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263955337571750159",
+      "date": "2026-12-22",
+      "merchant": "Sweep In",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Roth IRA Brokerage Account - ****3746 (Managed) (...3746)",
+      "amount": 48.94,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263955337571750158",
+      "date": "2026-12-22",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Roth IRA Brokerage Account - ****3746 (Managed) (...3746)",
+      "amount": 48.94,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263955337254031592",
+      "date": "2026-12-22",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 2918.9,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263955337254031591",
+      "date": "2026-12-22",
+      "merchant": "Sweep In",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 2918.9,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263918270186803280",
+      "date": "2026-12-22",
+      "merchant": "United Food Concessions",
+      "category": "Eating out",
+      "account": "Costco Visa 3744 due 17th",
+      "amount": 11.2,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263918270186803277",
+      "date": "2026-12-22",
+      "merchant": "Turtleback Zoo",
+      "category": "Eating out",
+      "account": "Costco Visa 3744 due 17th",
+      "amount": 15.98,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263874946950254751",
+      "date": "2026-12-22",
+      "merchant": "Wells Fargo",
+      "category": "Cash & ATM",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 304.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263874946950254750",
+      "date": "2026-12-22",
+      "merchant": "Public Service Enterprise Group",
+      "category": "Gas & Electric",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 127.94,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263874946950254749",
+      "date": "2026-12-22",
+      "merchant": "Venmo",
+      "category": "Self care + Grooming",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 80.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263874946950254748",
+      "date": "2026-12-22",
+      "merchant": "Chase",
+      "category": "Credit Card Payment",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 202.6,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263980402700997222",
+      "date": "2026-12-21",
+      "merchant": "Nordstrom",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 62.91,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263925111561146836",
+      "date": "2026-12-21",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 646.23,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263925111561146835",
+      "date": "2026-12-21",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 2514.21,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263925111561146834",
+      "date": "2026-12-21",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 646.23,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263925111561146833",
+      "date": "2026-12-21",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Ujjaini Dasgupta - Traditional IRA Brokerage Account - ****7008 (Managed) (...7008)",
+      "amount": 2514.21,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263925110912078748",
+      "date": "2026-12-21",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 260.92,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263925110912078747",
+      "date": "2026-12-21",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 1139.09,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263925110912078746",
+      "date": "2026-12-21",
+      "merchant": "Dividend",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 260.92,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263925110912078745",
+      "date": "2026-12-21",
+      "merchant": "Reinvestment",
+      "category": "Dividends & Capital Gains",
+      "account": "Thomas L Healy - Traditional IRA Brokerage Account - ****8017 (Managed) (...8017)",
+      "amount": 1139.09,
+      "isIncome": true,
+      "tags": ""
+    },
+    {
+      "id": "263892647920816705",
+      "date": "2026-12-21",
+      "merchant": "Nordstrom",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 50.0,
+      "isIncome": false,
+      "tags": "",
+      "isRefund": true
+    },
+    {
+      "id": "263874946950254752",
+      "date": "2026-12-21",
+      "merchant": "Karina Oliveira De Araujo",
+      "category": "Home maintenance",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 175.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263826493429797596",
+      "date": "2026-12-21",
+      "merchant": "Aldi",
+      "category": "Groceries",
+      "account": "Costco Visa 3744 due 17th",
+      "amount": 92.17,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263826100383667106",
+      "date": "2026-12-21",
+      "merchant": "Charles Schwab",
+      "category": "Transfer",
+      "account": "360 Performance Savings (...4275)",
+      "amount": 750.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263823503070351398",
+      "date": "2026-12-21",
+      "merchant": "Tony Boy's Sandwich House",
+      "category": "Eating out",
+      "account": "U CSP (...8373) due 15th",
+      "amount": 35.27,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263823501332861825",
+      "date": "2026-12-21",
+      "merchant": "Amazon",
+      "category": "Shopping",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 45.96,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263823501332861824",
+      "date": "2026-12-21",
+      "merchant": "Amazon",
+      "category": "Shopping",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 95.34,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263823501332861823",
+      "date": "2026-12-21",
+      "merchant": "Amazon",
+      "category": "Shopping",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 32.48,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263792233776960184",
+      "date": "2026-12-21",
+      "merchant": "Charles Schwab",
+      "category": "Transfer",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 600.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263980402700997220",
+      "date": "2026-12-20",
+      "merchant": "Nordstrom",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 31.99,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263914741991756703",
+      "date": "2026-12-20",
+      "merchant": "Amazon",
+      "category": "Shopping",
+      "account": "U Amazon 9598 due 15th",
+      "amount": 34.07,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263892647920816707",
+      "date": "2026-12-20",
+      "merchant": "Nordstrom",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 65.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263892647920816706",
+      "date": "2026-12-20",
+      "merchant": "Nordstrom",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 32.95,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263826493429797595",
+      "date": "2026-12-20",
+      "merchant": "CVS",
+      "category": "Medical + Dentist",
+      "account": "Costco Visa 3744 due 17th",
+      "amount": 9.44,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263826493429797594",
+      "date": "2026-12-20",
+      "merchant": "Walgreens",
+      "category": "Medical + Dentist",
+      "account": "Costco Visa 3744 due 17th",
+      "amount": 30.13,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263792233776960186",
+      "date": "2026-12-20",
+      "merchant": "Karina Oliveira De Araujo",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 200.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263792233776960185",
+      "date": "2026-12-20",
+      "merchant": "Carrie DiStefano",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "Primary Checking ...002 (....002)",
+      "amount": 50.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
       "id": "263732513358762524",
       "date": "2026-12-20",
       "merchant": "DSW",
@@ -678,6 +1432,16 @@ const DEFAULT_FINANCE_DATA = {
       "tags": ""
     },
     {
+      "id": "263980402700997221",
+      "date": "2026-12-19",
+      "merchant": "Nordstrom",
+      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
+      "account": "U AMEX Plat 1003 due 6th",
+      "amount": 51.5,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
       "id": "263719547437601175",
       "date": "2026-12-19",
       "merchant": "Aldi",
@@ -688,22 +1452,12 @@ const DEFAULT_FINANCE_DATA = {
       "tags": ""
     },
     {
-      "id": "263673382638736037",
-      "date": "2026-12-19",
-      "merchant": "Nordstrom",
-      "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
-      "account": "U AMEX Plat 1003 due 6th",
-      "amount": 146.4,
-      "isIncome": false,
-      "tags": ""
-    },
-    {
       "id": "263673382638736036",
       "date": "2026-12-19",
       "merchant": "Nordstrom",
       "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
       "account": "U AMEX Plat 1003 due 6th",
-      "amount": 247.9,
+      "amount": 149.95,
       "isIncome": false,
       "tags": ""
     },
@@ -713,7 +1467,57 @@ const DEFAULT_FINANCE_DATA = {
       "merchant": "Pureology",
       "category": "Self care + Grooming",
       "account": "U CSP (...8373) due 15th",
-      "amount": 77.77,
+      "amount": 76.77,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810764",
+      "date": "2026-12-18",
+      "merchant": "Sweet Basil's Cafe",
+      "category": "Eating out",
+      "account": "T CSP 5914 due 15th",
+      "amount": 66.11,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810760",
+      "date": "2026-12-18",
+      "merchant": "Meyer Depew",
+      "category": "Home maintenance",
+      "account": "T CSP 5914 due 15th",
+      "amount": 39.94,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263837572758262409",
+      "date": "2026-12-18",
+      "merchant": "Source to Source/Fund to Fund Transfer In",
+      "category": "Transfer",
+      "account": "GOOGLE LLC 401(K) SAVINGS PLAN (Self-Managed) - **3926 (...3926)",
+      "amount": 900.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263837572758262408",
+      "date": "2026-12-18",
+      "merchant": "Source to Source/Fund to Fund Transfer Out",
+      "category": "Transfer",
+      "account": "GOOGLE LLC 401(K) SAVINGS PLAN (Self-Managed) - **3926 (...3926)",
+      "amount": 900.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "263837572758262407",
+      "date": "2026-12-18",
+      "merchant": "Plan Contribution",
+      "category": "Buy",
+      "account": "GOOGLE LLC 401(K) SAVINGS PLAN (Self-Managed) - **3926 (...3926)",
+      "amount": 2595.0,
       "isIncome": false,
       "tags": ""
     },
@@ -903,7 +1707,7 @@ const DEFAULT_FINANCE_DATA = {
       "merchant": "DSW",
       "category": "C'mas, Bday, India gifts 🎄 🎂 🇮🇳",
       "account": "U CSP (...8373) due 15th",
-      "amount": 104.62,
+      "amount": 86.24,
       "isIncome": false,
       "tags": ""
     },
@@ -992,10 +1796,10 @@ const DEFAULT_FINANCE_DATA = {
       "id": "263481111516565639",
       "date": "2026-12-16",
       "merchant": "Reinvestment (Lt Gain)",
-      "category": "Dividends & Capital Gains",
+      "category": "Transfer",
       "account": "Thomas L Healy - Roth IRA Brokerage Account - ****3746 (Managed) (...3746)",
       "amount": 3321.47,
-      "isIncome": true,
+      "isIncome": false,
       "tags": ""
     },
     {
@@ -1012,10 +1816,10 @@ const DEFAULT_FINANCE_DATA = {
       "id": "263481111516565637",
       "date": "2026-12-16",
       "merchant": "Capital Gain (Lt)",
-      "category": "Transfer",
+      "category": "Dividends & Capital Gains",
       "account": "Thomas L Healy - Roth IRA Brokerage Account - ****3746 (Managed) (...3746)",
       "amount": 573.55,
-      "isIncome": false,
+      "isIncome": true,
       "tags": ""
     },
     {
@@ -1052,20 +1856,20 @@ const DEFAULT_FINANCE_DATA = {
       "id": "263481111516565633",
       "date": "2026-12-16",
       "merchant": "Reinvestment (St Gain)",
-      "category": "Dividends & Capital Gains",
+      "category": "Transfer",
       "account": "Thomas L Healy - Roth IRA Brokerage Account - ****3746 (Managed) (...3746)",
       "amount": 63.58,
-      "isIncome": true,
+      "isIncome": false,
       "tags": ""
     },
     {
       "id": "263481111516565632",
       "date": "2026-12-16",
       "merchant": "Reinvestment (Lt Gain)",
-      "category": "Dividends & Capital Gains",
+      "category": "Transfer",
       "account": "Thomas L Healy - Roth IRA Brokerage Account - ****3746 (Managed) (...3746)",
       "amount": 573.55,
-      "isIncome": true,
+      "isIncome": false,
       "tags": ""
     },
     {
@@ -1195,6 +1999,16 @@ const DEFAULT_FINANCE_DATA = {
       "category": "Eating out",
       "account": "U CSP (...8373) due 15th",
       "amount": 54.9,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810748",
+      "date": "2026-12-15",
+      "merchant": "Chase",
+      "category": "Credit Card Payment",
+      "account": "T CSP 5914 due 15th",
+      "amount": 48.93,
       "isIncome": false,
       "tags": ""
     },
@@ -1557,6 +2371,16 @@ const DEFAULT_FINANCE_DATA = {
       "category": "Child Activities",
       "account": "Primary Checking ...002 (....002)",
       "amount": 357.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810758",
+      "date": "2026-12-10",
+      "merchant": "Aldi",
+      "category": "Groceries",
+      "account": "T CSP 5914 due 15th",
+      "amount": 13.76,
       "isIncome": false,
       "tags": ""
     },
@@ -2471,6 +3295,16 @@ const DEFAULT_FINANCE_DATA = {
       "tags": ""
     },
     {
+      "id": "264423205768810750",
+      "date": "2026-11-30",
+      "merchant": "Dunkin'",
+      "category": "Eating out",
+      "account": "T CSP 5914 due 15th",
+      "amount": 14.31,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
       "id": "262073470938534734",
       "date": "2026-11-30",
       "merchant": "Harrison Garage",
@@ -2771,6 +3605,26 @@ const DEFAULT_FINANCE_DATA = {
       "tags": ""
     },
     {
+      "id": "264423205768810768",
+      "date": "2026-11-29",
+      "merchant": "Best Buy",
+      "category": "Shopping",
+      "account": "T CSP 5914 due 15th",
+      "amount": 32.09,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810754",
+      "date": "2026-11-29",
+      "merchant": "The Home Depot",
+      "category": "Home maintenance",
+      "account": "T CSP 5914 due 15th",
+      "amount": 125.27,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
       "id": "261886042280841898",
       "date": "2026-11-29",
       "merchant": "Aldi",
@@ -2847,6 +3701,46 @@ const DEFAULT_FINANCE_DATA = {
       "category": "Mocha",
       "account": "U AMEX Plat 1003 due 6th",
       "amount": 163.61,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810767",
+      "date": "2026-11-27",
+      "merchant": "Boonton Lanes",
+      "category": "Entertainment & Recreation",
+      "account": "T CSP 5914 due 15th",
+      "amount": 10.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810759",
+      "date": "2026-11-27",
+      "merchant": "Dunkin'",
+      "category": "Eating out",
+      "account": "T CSP 5914 due 15th",
+      "amount": 9.63,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810747",
+      "date": "2026-11-27",
+      "merchant": "Boonton Lanes",
+      "category": "Entertainment & Recreation",
+      "account": "T CSP 5914 due 15th",
+      "amount": 3.1,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810744",
+      "date": "2026-11-27",
+      "merchant": "Boonton Lanes",
+      "category": "Entertainment & Recreation",
+      "account": "T CSP 5914 due 15th",
+      "amount": 30.0,
       "isIncome": false,
       "tags": ""
     },
@@ -2950,6 +3844,56 @@ const DEFAULT_FINANCE_DATA = {
       "isIncome": false,
       "tags": "",
       "isRefund": true
+    },
+    {
+      "id": "264423205768810751",
+      "date": "2026-11-26",
+      "merchant": "ShopRite",
+      "category": "Groceries",
+      "account": "T CSP 5914 due 15th",
+      "amount": 28.74,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810766",
+      "date": "2026-11-25",
+      "merchant": "Last Licks",
+      "category": "Eating out",
+      "account": "T CSP 5914 due 15th",
+      "amount": 4.16,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810763",
+      "date": "2026-11-25",
+      "merchant": "Paris Baguette",
+      "category": "Eating out",
+      "account": "T CSP 5914 due 15th",
+      "amount": 17.93,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810762",
+      "date": "2026-11-25",
+      "merchant": "Last Licks",
+      "category": "Eating out",
+      "account": "T CSP 5914 due 15th",
+      "amount": 12.48,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810755",
+      "date": "2026-11-25",
+      "merchant": "Hanover Baseball Softball",
+      "category": "Child Activities",
+      "account": "T CSP 5914 due 15th",
+      "amount": 36.22,
+      "isIncome": false,
+      "tags": ""
     },
     {
       "id": "261613422165644031",
@@ -3135,6 +4079,16 @@ const DEFAULT_FINANCE_DATA = {
       "tags": ""
     },
     {
+      "id": "264423205768810769",
+      "date": "2026-11-22",
+      "merchant": "85C Bakery Cafe",
+      "category": "Eating out",
+      "account": "T CSP 5914 due 15th",
+      "amount": 16.53,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
       "id": "263011512556736965",
       "date": "2026-11-22",
       "merchant": "Target",
@@ -3171,6 +4125,36 @@ const DEFAULT_FINANCE_DATA = {
       "category": "Eating out",
       "account": "U CSP (...8373) due 15th",
       "amount": 7.66,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810765",
+      "date": "2026-11-20",
+      "merchant": "Bottle King",
+      "category": "Groceries",
+      "account": "T CSP 5914 due 15th",
+      "amount": 47.94,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810752",
+      "date": "2026-11-20",
+      "merchant": "NJ Motor Vehicle",
+      "category": "Transportation",
+      "account": "T CSP 5914 due 15th",
+      "amount": 36.31,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810746",
+      "date": "2026-11-20",
+      "merchant": "Paris Baguette",
+      "category": "Eating out",
+      "account": "T CSP 5914 due 15th",
+      "amount": 8.27,
       "isIncome": false,
       "tags": ""
     },
@@ -3291,6 +4275,16 @@ const DEFAULT_FINANCE_DATA = {
       "category": "Home maintenance",
       "account": "Primary Checking ...002 (....002)",
       "amount": 175.0,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810756",
+      "date": "2026-11-18",
+      "merchant": "Meyer Depew",
+      "category": "Home maintenance",
+      "account": "T CSP 5914 due 15th",
+      "amount": 39.94,
       "isIncome": false,
       "tags": ""
     },
@@ -3455,6 +4449,16 @@ const DEFAULT_FINANCE_DATA = {
       "tags": ""
     },
     {
+      "id": "264423205768810745",
+      "date": "2026-11-16",
+      "merchant": "CVS",
+      "category": "Medical + Dentist",
+      "account": "T CSP 5914 due 15th",
+      "amount": 8.99,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
       "id": "260729466695209268",
       "date": "2026-11-16",
       "merchant": "Dividend Received Apple Inc (Aapl) (Cash)",
@@ -3541,6 +4545,16 @@ const DEFAULT_FINANCE_DATA = {
       "category": "Groceries",
       "account": "U AMEX Plat 1003 due 6th",
       "amount": 40.71,
+      "isIncome": false,
+      "tags": ""
+    },
+    {
+      "id": "264423205768810753",
+      "date": "2026-11-15",
+      "merchant": "Chase",
+      "category": "Credit Card Payment",
+      "account": "T CSP 5914 due 15th",
+      "amount": 600.28,
       "isIncome": false,
       "tags": ""
     },
@@ -18042,7 +19056,7 @@ const DEFAULT_FINANCE_CARDS_ROI = [
     theme: 'violet',
     color: '#7C3AED',
     renewalMonth: 'October',
-    lastUpdated: '12/21/2026',
+    lastUpdated: '12/28/2026',
     benefits: [
       {
         id: 'amex-uber',
@@ -18201,11 +19215,11 @@ const DEFAULT_FINANCE_CARDS_ROI = [
         cadence: 'Annual',
         notes: 'Once per calendar year (renew Dec)',
         trackType: 'annual',
-        periods: { annual: false },
-        realized: false,
-        realizedValue: 0,
+        periods: { annual: true },
+        realized: true,
+        realizedValue: 96,
         matchKeywords: ['uber one', 'uberone'],
-        redemptions: []
+        redemptions: [{ date: '2026-12-24', amount: 96.00, note: 'Platinum Uber One Credit ($96.00 annual membership)' }]
       },
       {
         id: 'amex-ge',
@@ -18633,6 +19647,18 @@ const DEFAULT_FINANCE_SUBSCRIPTIONS = [
     nextRenewal: '2027-12-21',
     status: 'active',
     notes: 'Activated complimentary 1-year Apple TV+ subscription via U CSP on 2026-12-21 (valid thru 2027-12-21)'
+  },
+  {
+    id: 'sub-uber-one',
+    name: 'Uber One Membership',
+    cost: 96.00,
+    cadence: 'annual',
+    category: 'Dining & Delivery',
+    card: 'Amex Platinum',
+    cardPerk: '100% Covered by Amex Platinum',
+    nextRenewal: '2027-12-24',
+    status: 'active',
+    notes: '$96/yr annual membership fully offset by Platinum Uber One Credit (2026-12-24)'
   }
 ];
 

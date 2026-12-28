@@ -1264,6 +1264,7 @@ function renderFinanceCombinedOutOfPocketAndSpikesSection(outlierSpikes, periodL
     if (n.includes('Apple TV')) return 'Apple TV+';
     if (n.includes('New York Times')) return 'NYTimes';
     if (n.includes('Walmart+')) return 'Walmart+';
+    if (n.includes('Uber One')) return 'Uber One';
     return n;
   };
 
@@ -5198,7 +5199,7 @@ function renderFinanceBudget() {
   // Calculate day of month
   let currentDayOfMonth = daysInMonth; // default full month for past months
   if (selectedBudgetMonth === '2026-12') {
-    currentDayOfMonth = 21; // As of Dec 21
+    currentDayOfMonth = 28; // As of Dec 28
   } else if (selectedBudgetMonth > '2026-12') {
     currentDayOfMonth = 1;
   }
