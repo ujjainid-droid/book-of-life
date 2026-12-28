@@ -850,6 +850,9 @@ function renderCoverHubPage() {
     : '';
   const todayCheckedDates = Array.isArray(cv.todayCheckedDates) ? cv.todayCheckedDates : [];
   const todayCheckStats = computeCompassOneADayStats(todayCheckedDates, todayDate);
+  const challengeDoneToday = (Array.isArray(cv.challenges) ? cv.challenges : []).some(
+    ch => ch && Array.isArray(ch.checkedDates) && ch.checkedDates.includes(todayIso)
+  );
 
   // One a Day: 14-day grid starting from oneADay.startDate (2026-12-27), rolling forward once >14 days elapse
   const oneADayStartIso = (cv.oneADay && typeof cv.oneADay.startDate === 'string') ? cv.oneADay.startDate : '2026-12-27';
@@ -888,6 +891,8 @@ function renderCoverHubPage() {
       </button>
     `);
   }
+
+  const dailyDoneCount = (todayCheckStats.todayDone ? 1 : 0) + (challengeDoneToday ? 1 : 0) + (oneADayStats.todayDone ? 1 : 0);
 
   const renderChallengeItem = (ch) => {
     const start = parseDateIso(ch.start || todayIso);
@@ -1091,31 +1096,43 @@ function renderCoverHubPage() {
         </div>
 
         <div class="cv2-col-right">
-          <!-- 2. Grouped Daily Pulse Card: Today · One a Day · Challenge -->
-          <section class="cv2-card cv2-daily-group cv2-m-order-2" aria-label="Daily Pulse">
-        <div class="cv2-group-header">
-          <div class="cv2-group-title-wrap">
-            <span class="cv2-group-dot" aria-hidden="true"></span>
-            <span class="cv2-group-title">Daily Pulse</span>
-          </div>
-          <button type="button" class="cv2-group-graph-btn" onclick="openCompassOneADayGraphModal()" title="View Momentum for Today, One a Day & Challenge">
-            <i data-lucide="trending-up" style="width:13px;height:13px;"></i>
-            <span>Momentum</span>
-          </button>
-        </div>
+          <!-- 2. Grouped Daily Pulse Workspace Tray: Today · Challenge · One a Day -->
+          <section class="cv2-daily-tray ${dailyDoneCount === 3 ? 'is-all-done' : ''} cv2-m-order-2" aria-label="Daily Pulse">
+            <div class="cv2-tray-header">
+              <div class="cv2-group-title-wrap">
+                <span class="cv2-group-dot" aria-hidden="true"></span>
+                <span class="cv2-group-title">Daily Pulse</span>
+                <span class="cv2-daily-badge ${dailyDoneCount === 3 ? 'is-complete' : ''}" title="Daily check-in progress across Today, Challenge & One a Day">
+                  ${dailyDoneCount === 3 ? '✓ 3/3 today' : `${dailyDoneCount}/3 today`}
+                </span>
+              </div>
+              <button type="button" class="cv2-group-graph-btn" onclick="openCompassOneADayGraphModal()" title="View Momentum for Today, Challenge & One a Day">
+                <i data-lucide="trending-up" style="width:13px;height:13px;"></i>
+                <span>Momentum</span>
+              </button>
+            </div>
+            <div class="cv2-card cv2-daily-group">
 
-        <!-- 2a. Today Widget (1 date + bulleted free text box + side check-off) -->
+        <!-- 2a. Today Widget (1 date + stretch-goal quick picks + bulleted box + side check-off) -->
         <div class="cv2-group-section" aria-label="Today">
-          <div class="cv2-card-head" style="margin-bottom:10px;">
+          <div class="cv2-card-head" style="margin-bottom:8px;">
             <span class="cv2-section-label">Today</span>
             <span class="cv2-date-pill">${escapeHtml(todayLabels.full)}</span>
+          </div>
+          <div class="cv2-today-guide">
+            <span class="cv2-today-guide-text">Stretch beyond Challenge — pick from:</span>
+            <div class="cv2-today-picks" role="group" aria-label="Quick pick stretch goal category">
+              ${['Steps', 'Rings', 'Food', 'Exercise'].map(cat => `
+                <button type="button" class="cv2-today-pick-chip" onclick="insertCompassTodayCategory('${cat}', '${todayIso}')">+ ${cat}</button>
+              `).join('')}
+            </div>
           </div>
           <div class="cv2-today-row">
             <textarea
               id="cv2-today-textarea"
               class="cv2-today-textarea ${todayCheckStats.todayDone ? 'is-done' : ''}"
               rows="3"
-              placeholder="• Tap to jot today's bullets…"
+              placeholder="• Stretch goal for today (e.g. 15k steps, close all rings)…"
               onfocus="handleCompassTodayFocus(this)"
               onkeydown="handleCompassTodayKeydown(event)"
               oninput="handleCompassTodayInput(this, '${todayIso}', event)"
@@ -1206,7 +1223,8 @@ function renderCoverHubPage() {
             <span>${oneADayDoneSinceStart} of ${oneADayElapsedDays} ${oneADayElapsedDays === 1 ? 'day' : 'days'} logged · ${oneADayRateSinceStart}% since ${monthNamesShort[oneADayStartDate.getMonth()]} ${oneADayStartDate.getDate()}</span>
           </div>
         </div>
-      </section>
+            </div>
+          </section>
         </div>
       </div>
 
@@ -1307,6 +1325,26 @@ function handleCompassTodayBlur(el, todayIso) {
   resizeCompassTodayTextarea(el);
 }
 window.handleCompassTodayBlur = handleCompassTodayBlur;
+
+function insertCompassTodayCategory(category, todayIso) {
+  const el = document.getElementById('cv2-today-textarea');
+  if (!el) return;
+  const val = el.value;
+  const prefix = `• ${category}: `;
+  if (!val.trim() || val.trim() === '•') {
+    el.value = prefix;
+  } else if (val.endsWith('• ')) {
+    el.value = val + `${category}: `;
+  } else if (val.endsWith('\n')) {
+    el.value = val + prefix;
+  } else {
+    el.value = val + '\n' + prefix;
+  }
+  el.focus();
+  try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {}
+  handleCompassTodayInput(el, todayIso);
+}
+window.insertCompassTodayCategory = insertCompassTodayCategory;
 
 function addCompassTodayBullet(todayIso) {
   const el = document.getElementById('cv2-today-textarea');
