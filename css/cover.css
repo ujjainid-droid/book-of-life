@@ -18078,10 +18078,10 @@ body:has(.margo-compass-wrap) {
 }
 
 .cv2-ch-title {
-  font-size: 17px;
-  font-weight: 800;
+  font-size: 14.5px;
+  font-weight: 700;
   color: var(--cv2-text);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 .cv2-ch-badges {
@@ -18186,8 +18186,10 @@ body:has(.margo-compass-wrap) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--cv2-muted);
+  line-height: 1.4;
 }
 
 .cv2-ch-del {
@@ -18423,10 +18425,10 @@ body:has(.margo-compass-wrap) {
   padding: 2.5px 9px;
   border-radius: 999px;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.02em;
-  background: var(--cv2-glow-bg);
-  color: var(--cv2-glow-accent);
+  background: var(--cv2-brand-soft);
+  color: var(--cv2-brand);
   white-space: nowrap;
 }
 
@@ -18435,17 +18437,27 @@ body:has(.margo-compass-wrap) {
   color: #FFFFFF;
 }
 
+.cv2-pulse-heading {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--cv2-text);
+}
+
 .cv2-today-guide {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 9px;
+  gap: 7px;
+  margin-bottom: 10px;
 }
 
 .cv2-today-guide-text {
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--cv2-muted);
+  line-height: 1.4;
 }
 
 .cv2-today-picks {
@@ -18455,22 +18467,22 @@ body:has(.margo-compass-wrap) {
 }
 
 .cv2-today-pick-chip {
-  padding: 3.5px 10px;
+  padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid var(--cv2-glow-card-border);
-  background: var(--cv2-glow-bg);
-  color: var(--cv2-glow-accent);
+  border: 1px solid var(--cv2-card-border);
+  background: var(--cv2-surface-sub);
+  color: var(--cv2-muted);
   font-family: inherit;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.14s ease;
 }
 
 .cv2-today-pick-chip:hover {
-  background: var(--cv2-glow-accent);
-  border-color: var(--cv2-glow-accent);
-  color: #FFFFFF;
+  background: var(--cv2-glow-bg);
+  border-color: var(--cv2-glow-card-border);
+  color: var(--cv2-glow-accent);
 }
 
 .cv2-group-header {
@@ -18662,8 +18674,10 @@ body:has(.margo-compass-wrap) {
   justify-content: space-between;
   gap: 8px;
   margin-top: 8px;
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--cv2-muted);
+  line-height: 1.4;
 }
 
 .cv2-text-action {
@@ -18689,9 +18703,10 @@ body:has(.margo-compass-wrap) {
 
 /* One a Day Widget */
 .cv2-oad-sub {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--cv2-muted);
+  line-height: 1.4;
   margin-bottom: 9px;
 }
 
@@ -18742,9 +18757,9 @@ body:has(.margo-compass-wrap) {
 .cv2-oad-today-btn {
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid var(--cv2-card-border);
-  background: transparent;
-  color: var(--cv2-text);
+  border: 1px solid rgba(51, 78, 104, 0.28);
+  background: var(--cv2-teal-soft);
+  color: var(--cv2-teal);
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -18754,7 +18769,8 @@ body:has(.margo-compass-wrap) {
 
 .cv2-oad-today-btn:hover {
   border-color: var(--cv2-teal-solid);
-  color: var(--cv2-teal);
+  background: var(--cv2-teal-solid);
+  color: #FFFFFF;
 }
 
 .cv2-oad-today-btn.is-done {

@@ -1115,8 +1115,8 @@ function renderCoverHubPage() {
 
         <!-- 2a. Today Widget (1 date + stretch-goal quick picks + bulleted box + side check-off) -->
         <div class="cv2-group-section" aria-label="Today">
-          <div class="cv2-card-head" style="margin-bottom:8px;">
-            <span class="cv2-section-label">Today</span>
+          <div class="cv2-card-head" style="margin-bottom:6px;">
+            <h3 class="cv2-pulse-heading">Today</h3>
             <span class="cv2-date-pill">${escapeHtml(todayLabels.full)}</span>
           </div>
           <div class="cv2-today-guide">
@@ -1157,8 +1157,8 @@ function renderCoverHubPage() {
 
         <!-- 2b. Personal Challenges -->
         <div class="cv2-group-section" aria-label="Personal Challenges">
-          <div class="cv2-card-head">
-            <span class="cv2-section-label">Challenge</span>
+          <div class="cv2-card-head" style="margin-bottom:10px;">
+            <h3 class="cv2-pulse-heading">Challenge</h3>
             <button type="button" class="cv2-add-btn" onclick="toggleCompassChallengeForm()">
               ${compassChallengeFormOpen ? 'Close' : '+ Add'}
             </button>
@@ -1207,7 +1207,7 @@ function renderCoverHubPage() {
         <div class="cv2-group-section" aria-label="One a Day">
           <div class="cv2-card-head" style="margin-bottom:6px;">
             <div class="cv2-oad-head-left">
-              <span class="cv2-section-label">One a Day</span>
+              <h3 class="cv2-pulse-heading">One a Day</h3>
               <span class="cv2-oad-streak-pill">${oneADayStats.currentStreak}d streak</span>
             </div>
             <div class="cv2-oad-head-actions">
