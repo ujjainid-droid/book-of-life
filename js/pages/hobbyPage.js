@@ -52,7 +52,8 @@ const HOBBY_DATA = {
       'Fashion',
       'Travel',
       'New cuisines',
-      'Food & nutrition'
+      'Food & nutrition',
+      'Watching movies'
     ]
   }
 };
